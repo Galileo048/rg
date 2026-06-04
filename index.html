@@ -528,6 +528,263 @@
             margin-top: 24px;
         }
 
+        /* ===== RANDOM QUOTE ===== */
+        .quote-box {
+            background: var(--black);
+            color: var(--white);
+            border: 8px solid var(--yellow);
+            padding: 40px;
+            text-align: center;
+            margin: 0 auto;
+            max-width: 700px;
+        }
+
+        .quote-text {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.4;
+            margin-bottom: 16px;
+            min-height: 80px;
+        }
+
+        .quote-author {
+            font-size: 14px;
+            opacity: 0.6;
+            margin-bottom: 24px;
+        }
+
+        .quote-btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 900;
+            font-family: var(--font);
+            cursor: pointer;
+            background: var(--red);
+            color: var(--white);
+            border: 4px solid var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .quote-btn:hover { background: var(--yellow); color: var(--black); border-color: var(--yellow); }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .dash-card {
+            border-right: var(--border);
+            border-bottom: var(--border);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .dash-card:nth-child(4n) { border-right: none; }
+
+        .dash-number {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .dash-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .dash-desc {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .dash-card:nth-child(odd) { background: var(--black); color: var(--white); }
+        .dash-card:nth-child(odd) .dash-desc { color: #999; }
+
+        /* ===== QUIZ ===== */
+        .quiz-box {
+            background: var(--yellow);
+            border: 8px solid var(--black);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-question {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-opt {
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: var(--font);
+            cursor: pointer;
+            background: var(--white);
+            color: var(--black);
+            border: var(--border);
+            text-align: left;
+        }
+
+        .quiz-opt:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+
+        .quiz-result {
+            display: none;
+            margin-top: 24px;
+            padding: 24px;
+            background: var(--black);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .quiz-result.show { display: block; }
+
+        /* ===== COMPLAINT WALL ===== */
+        .complaint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 800px;
+        }
+
+        .complaint-item {
+            border: var(--border);
+            padding: 20px;
+            background: var(--white);
+            position: relative;
+        }
+
+        .complaint-item::before {
+            content: '🗣️';
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            font-size: 24px;
+        }
+
+        .complaint-text {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .complaint-author {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .complaint-input-area {
+            margin-top: 24px;
+            display: flex;
+            gap: 0;
+        }
+
+        .complaint-input {
+            flex: 1;
+            padding: 16px;
+            font-size: 16px;
+            font-family: var(--font);
+            border: var(--border);
+            border-right: none;
+        }
+
+        .complaint-submit {
+            padding: 16px 24px;
+            font-size: 14px;
+            font-weight: 900;
+            font-family: var(--font);
+            cursor: pointer;
+            background: var(--black);
+            color: var(--white);
+            border: var(--border);
+            text-transform: uppercase;
+        }
+
+        .complaint-submit:hover { background: var(--red); }
+
+        /* ===== TIME CAPSULE ===== */
+        .capsule-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+        }
+
+        .capsule-card {
+            border: var(--border);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .capsule-year {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .capsule-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ===== COUNTERCHAOS ===== */
+        .counter-row {
+            display: flex;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            flex: 1;
+            min-width: 200px;
+            border-right: var(--border);
+            border-bottom: var(--border);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .counter-num {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .counter-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .counter-item:nth-child(odd) { background: var(--red); color: var(--white); }
+        .counter-item:nth-child(3n) { background: var(--blue); color: var(--yellow); }
+
+        @media (max-width: 768px) {
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+            .dash-card:nth-child(2n) { border-right: none; }
+            .capsule-grid { grid-template-columns: 1fr; }
+            .counter-row { flex-direction: column; }
+            .counter-item { border-right: none; min-width: auto; }
+        }
+
         /* ===== ANIMATIONS ===== */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
@@ -582,9 +839,9 @@
         <ul class="nav-links">
             <li><a href="#hero">首页</a></li>
             <li><a href="#qr">捐款</a></li>
-            <li><a href="#meme">梗图</a></li>
-            <li><a href="#errors">错误</a></li>
-            <li><a href="#form">联系</a></li>
+            <li><a href="#quote">名言</a></li>
+            <li><a href="#quiz">测试</a></li>
+            <li><a href="#complaints">吐槽</a></li>
         </ul>
     </nav>
 
@@ -746,6 +1003,147 @@
                 <button type="submit" class="form-submit">发送消息 →</button>
             </form>
             <div class="form-message" id="form-msg"></div>
+        </div>
+    </section>
+
+    <!-- RANDOM QUOTE GENERATOR -->
+    <section class="section" id="quote">
+        <span class="section-title">随机名言生成器 // Random Quote</span>
+        <div class="quote-box">
+            <div class="quote-text" id="quote-text">点击按钮获取灵感</div>
+            <div class="quote-author" id="quote-author">— 未知</div>
+            <button class="quote-btn" id="quote-btn">生成名言 →</button>
+        </div>
+    </section>
+
+    <!-- ABSTRACT DASHBOARD -->
+    <section class="section">
+        <span class="section-title">数据中心 // Data Center</span>
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <div class="dash-number" id="dash-visitors">0</div>
+                <div class="dash-label">今日访客</div>
+                <div class="dash-desc">其中3个是机器人</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number" id="dash-clicks">0</div>
+                <div class="dash-label">总点击量</div>
+                <div class="dash-desc">大部分是误触</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number" id="dash-errors">0</div>
+                <div class="dash-label">错误次数</div>
+                <div class="dash-desc">故意的，别慌</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number">∞</div>
+                <div class="dash-label">抽象指数</div>
+                <div class="dash-desc">爆表了</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number" id="dash-time">00:00</div>
+                <div class="dash-label">你在本站的时间</div>
+                <div class="dash-desc">青春就这样浪费了</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number">99%</div>
+                <div class="dash-label">用户流失率</div>
+                <div class="dash-desc">剩下1%在截图</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number">0</div>
+                <div class="dash-label">广告收入</div>
+                <div class="dash-desc">负数，倒贴钱</div>
+            </div>
+            <div class="dash-card">
+                <div class="dash-number">1</div>
+                <div class="dash-label">站长头发</div>
+                <div class="dash-desc">写代码掉的</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOUL QUIZ -->
+    <section class="section" id="quiz">
+        <span class="section-title">灵魂测试 // Soul Test</span>
+        <div class="quiz-box">
+            <div class="quiz-question" id="quiz-q">你打开这个网站时，第一反应是？</div>
+            <div class="quiz-options" id="quiz-opts">
+                <button class="quiz-opt" data-result="混沌之子">"这什么鬼？"然后继续看</button>
+                <button class="quiz-opt" data-result="抽象艺术家">"有点意思"然后截图发朋友圈</button>
+                <button class="quiz-opt" data-result="哲学家">"这反映了当代互联网的荒诞"然后陷入沉思</button>
+                <button class="quiz-opt" data-result="正常人">立即关闭网页，去喝水</button>
+            </div>
+            <div class="quiz-result" id="quiz-result"></div>
+        </div>
+    </section>
+
+    <!-- COMPLAINT WALL -->
+    <section class="section" id="complaints">
+        <span class="section-title">吐槽墙 // Complaint Wall</span>
+        <div class="complaint-list" id="complaint-list">
+            <div class="complaint-item">
+                <div class="complaint-text">我扫了二维码，结果什么也没发生。投诉！</div>
+                <div class="complaint-author">— 匿名用户 #0042</div>
+            </div>
+            <div class="complaint-item">
+                <div class="complaint-text">为什么"返回顶部"会往下滚？我的世界观崩塌了。</div>
+                <div class="complaint-author">— 一个迷茫的访客</div>
+            </div>
+            <div class="complaint-item">
+                <div class="complaint-text">这个网站让我重新思考了人生的意义。然后我发现人生意义不存在。</div>
+                <div class="complaint-author">— 哲学系学生</div>
+            </div>
+        </div>
+        <div class="complaint-input-area">
+            <input type="text" class="complaint-input" id="complaint-input" placeholder="输入你的吐槽...">
+            <button class="complaint-submit" id="complaint-submit">提交吐槽</button>
+        </div>
+    </section>
+
+    <!-- TIME CAPSULE -->
+    <section class="section">
+        <span class="section-title">时间胶囊 // Time Capsule</span>
+        <div class="capsule-grid">
+            <div class="capsule-card">
+                <div class="capsule-year" style="color: var(--red);">2024</div>
+                <div class="capsule-text">这个网站被创建。<br>人类文明从此改变。</div>
+            </div>
+            <div class="capsule-card">
+                <div class="capsule-year" style="color: var(--blue);">2077</div>
+                <div class="capsule-text">赛博朋克时代。<br>这个网站仍然在运行，但没人记得为什么。</div>
+            </div>
+            <div class="capsule-card">
+                <div class="capsule-year" style="color: var(--yellow);">3000</div>
+                <div class="capsule-text">外星人发现了这个网站。<br>他们决定不接触地球文明。</div>
+            </div>
+            <div class="capsule-card">
+                <div class="capsule-year" style="color: var(--black);">∞</div>
+                <div class="capsule-text">宇宙热寂。<br>但这个网站还在loading。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTERCHAOS -->
+    <section class="section">
+        <span class="section-title">混沌计数器 // Counter Chaos</span>
+        <div class="counter-row">
+            <div class="counter-item">
+                <div class="counter-num" id="counter-1">0</div>
+                <div class="counter-label">你滚动的距离(像素)</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-num" id="counter-2">0</div>
+                <div class="counter-label">你点击的次数</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-num" id="counter-3">0</div>
+                <div class="counter-label">你浪费的秒数</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-num" id="counter-4">0</div>
+                <div class="counter-label">你发出的"卧槽"</div>
+            </div>
         </div>
     </section>
 
@@ -1133,6 +1531,139 @@
         }
 
         window.addEventListener('scroll', onScroll, { passive: true });
+
+        // ===== RANDOM QUOTE =====
+        const quotes = [
+            { text: '人生就像这个网站，你永远不知道下一个转角是什么。', author: '鲁迅（大概）' },
+            { text: '我不是在写代码，我是在创造艺术。', author: '某个程序员' },
+            { text: '如果你觉得这个网站没用，那你还没看到底部。', author: '站长本人' },
+            { text: '真正的勇士，敢于直面惨淡的404页面。', author: '鲁迅（这次是真的）' },
+            { text: '世界上最远的距离，不是生与死，而是二维码扫不出来。', author: '互联网哲学家' },
+            { text: '我曾经以为人生有意义，直到我打开了这个网站。', author: '匿名访客' },
+            { text: '代码写得好，头发掉得少。代码写得妙，头发全没了。', author: '秃头程序员联盟' },
+            { text: '不要问这个网站能为你做什么，要问你能为这个网站贡献多少流量。', author: '肯尼迪（魔改版）' },
+            { text: '生活不止眼前的苟且，还有这个网站的荒诞。', author: '高尔基（才不是）' },
+            { text: '每一个伟大的网站背后，都有一个熬夜写代码的程序员。', author: '站长的妈妈' },
+            { text: '如果这个网站让你困惑，那目的就达到了。', author: '设计哲学' },
+            { text: '世界上最美的风景，是有人还在看这个网站的风景。', author: '诗人（失业了）' }
+        ];
+
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+        const quoteBtn = document.getElementById('quote-btn');
+
+        quoteBtn.addEventListener('click', function() {
+            const q = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteText.textContent = '「' + q.text + '」';
+            quoteAuthor.textContent = '— ' + q.author;
+        });
+
+        // ===== ABSTRACT DASHBOARD =====
+        const startTime = Date.now();
+        let totalClicks = 0;
+        let totalErrors = 0;
+
+        function updateDashboard() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const secs = (elapsed % 60).toString().padStart(2, '0');
+
+            document.getElementById('dash-visitors').textContent = Math.floor(Math.random() * 5 + 1);
+            document.getElementById('dash-clicks').textContent = totalClicks;
+            document.getElementById('dash-errors').textContent = totalErrors;
+            document.getElementById('dash-time').textContent = mins + ':' + secs;
+        }
+
+        document.addEventListener('click', function() { totalClicks++; });
+        document.addEventListener('error', function() { totalErrors++; }, true);
+
+        setInterval(updateDashboard, 1000);
+        updateDashboard();
+
+        // ===== SOUL QUIZ =====
+        const quizResults = {
+            '混沌之子': '你是天生的混沌使者。你能在混乱中找到乐趣。推荐：继续浏览这个网站，直到你的理性完全崩溃。',
+            '抽象艺术家': '你有艺术眼光。这个网站对你来说是灵感来源。推荐：截图发朋友圈，配文"当代艺术"。',
+            '哲学家': '你把一切都上升到了哲学高度。推荐：去读尼采，然后回来重新审视这个网站。',
+            '正常人': '你是个正常人，这在这个网站里是稀缺品质。推荐：关掉这个网站，去拥抱真实世界。但你会回来的。'
+        };
+
+        document.querySelectorAll('.quiz-opt').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const result = this.getAttribute('data-result');
+                const resultDiv = document.getElementById('quiz-result');
+                resultDiv.textContent = '你的灵魂类型：' + result + '\n\n' + quizResults[result];
+                resultDiv.classList.add('show');
+            });
+        });
+
+        // ===== COMPLAINT WALL =====
+        const complaintList = document.getElementById('complaint-list');
+        const complaintInput = document.getElementById('complaint-input');
+        const complaintSubmit = document.getElementById('complaint-submit');
+        let complaintCount = 3;
+
+        complaintSubmit.addEventListener('click', function() {
+            const text = complaintInput.value.trim();
+            if (!text) return;
+
+            complaintCount++;
+            const item = document.createElement('div');
+            item.className = 'complaint-item';
+            item.innerHTML = '<div class="complaint-text">' + text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
+                '<div class="complaint-author">— 匿名用户 #' + complaintCount.toString().padStart(4, '0') + '</div>';
+            complaintList.appendChild(item);
+
+            complaintInput.value = '';
+
+            // 随机回复
+            const replies = ['已收到，但不会处理。', '感谢吐槽，已加入豪华午餐。', '你的吐槽已被系统自动忽略。', '收到！正在生成吐槽编号...编号生成失败。'];
+            setTimeout(() => {
+                const reply = document.createElement('div');
+                reply.className = 'complaint-item';
+                reply.style.background = 'var(--yellow)';
+                reply.innerHTML = '<div class="complaint-text">🤖 系统回复：' + replies[Math.floor(Math.random() * replies.length)] + '</div>' +
+                    '<div class="complaint-author">— 系统自动回复</div>';
+                complaintList.appendChild(reply);
+            }, 1000);
+        });
+
+        complaintInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') complaintSubmit.click();
+        });
+
+        // ===== COUNTERCHAOS =====
+        let scrollDist = 0;
+        let clickCount = 0;
+        let wocaoCount = 0;
+
+        window.addEventListener('scroll', function() {
+            scrollDist += Math.abs(window.scrollY - (window._lastScrollY || 0));
+            window._lastScrollY = window.scrollY;
+            document.getElementById('counter-1').textContent = scrollDist;
+        }, { passive: true });
+
+        document.addEventListener('click', function() {
+            clickCount++;
+            document.getElementById('counter-2').textContent = clickCount;
+        });
+
+        setInterval(function() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('counter-3').textContent = elapsed;
+        }, 1000);
+
+        // 随机触发"卧槽"计数
+        document.addEventListener('click', function(e) {
+            if (Math.random() < 0.15) {
+                wocaoCount++;
+                document.getElementById('counter-4').textContent = wocaoCount;
+                document.getElementById('counter-4').style.animation = 'shake 0.3s ease-in-out';
+                setTimeout(() => {
+                    document.getElementById('counter-4').style.animation = '';
+                }, 300);
+            }
+        });
 
         // ===== FOOTER =====
         const backToTop = document.querySelector('.footer a[href="#hero"]');
