@@ -563,6 +563,7 @@
             <li><a href="#qr">捐款</a></li>
             <li><a href="#meme">梗图</a></li>
             <li><a href="#errors">错误</a></li>
+            <li><a href="#form">联系</a></li>
         </ul>
     </nav>
 
@@ -681,6 +682,40 @@
         </div>
     </section>
 
+    <!-- ABSTRACT FORM -->
+    <section class="form-section" id="form">
+        <div class="form-left">
+            <span class="section-title">联系表单</span>
+            <h2 style="font-size: 48px; font-weight: 900; line-height: 1; margin-bottom: 24px; letter-spacing: -2px;">
+                给我发消息
+            </h2>
+            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 24px;">
+                填写下面的表单，我会在某个平行宇宙回复你。
+            </p>
+            <p style="font-size: 14px; color: #666;">
+                ⚠️ 注意：所有验证都是荒诞的。不要认真。
+            </p>
+        </div>
+        <div class="form-right">
+            <form id="chaos-form">
+                <div class="form-group">
+                    <label class="form-label">你的人生意义</label>
+                    <input type="text" class="form-input" placeholder="输入你的人生意义..." id="form-meaning">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">你的邮箱（必须是QQ邮箱）</label>
+                    <input type="text" class="form-input" placeholder="example@qq.com" id="form-email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">你想说什么</label>
+                    <input type="text" class="form-input" placeholder="随便说点什么..." id="form-message">
+                </div>
+                <button type="submit" class="form-submit">发送消息 →</button>
+            </form>
+            <div class="form-message" id="form-msg"></div>
+        </div>
+    </section>
+
     <script>
         // ===== HERO SECTION =====
         const heroSubtitles = [
@@ -790,6 +825,36 @@
                     this.style.animation = '';
                 }, 500);
             });
+        });
+
+        // ===== ABSTRACT FORM =====
+        const chaosForm = document.getElementById('chaos-form');
+        const formMsg = document.getElementById('form-msg');
+
+        const validationErrors = [
+            '错误：人生意义不存在',
+            '错误：你的人生意义太短了，至少要写一篇论文',
+            '错误：系统检测到你在思考人生，请先付思考费 ¥99.99',
+            '错误：你的邮箱不是QQ邮箱（其实我们不接受任何邮箱）',
+            '错误：你发送的内容包含违禁词：「的」「了」「是」',
+            '错误：系统正在维护，请在公元3000年后重试',
+            '错误：你发送的消息已被隔壁老王签收',
+            '错误：消息已发送！（并没有）',
+            '验证成功！你是人类吗？\n\n请选择：1+1=? \nA) 2 \nB) 11 \nC) 1 \nD) 鱼',
+            '验证失败：你滑得太快了（虽然你根本没滑）'
+        ];
+
+        chaosForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const error = validationErrors[Math.floor(Math.random() * validationErrors.length)];
+            formMsg.textContent = error;
+            formMsg.style.background = 'var(--yellow)';
+            formMsg.style.color = 'var(--black)';
+            formMsg.classList.add('show');
+
+            setTimeout(() => {
+                formMsg.classList.remove('show');
+            }, 3000);
         });
     </script>
 </body>
