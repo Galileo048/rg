@@ -644,6 +644,12 @@
             .footer-inner { grid-template-columns: 1fr; }
             .cta-glass { padding: 40px 24px; }
         }
+
+        @keyframes luxSpin {
+            0% { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); }
+            50% { transform: rotate(180deg) scale(1.1); filter: hue-rotate(180deg); }
+            100% { transform: rotate(360deg) scale(1); filter: hue-rotate(360deg); }
+        }
     </style>
 </head>
 <body>
@@ -870,6 +876,190 @@
     </div>
 </div>
 
+<!-- ===== 以下为抽象恶搞新增内容 ===== -->
+
+<!-- ABSTRACT PRODUCTS -->
+<section class="section">
+    <div class="section-label">Exclusive Absurdity</div>
+    <h2 class="section-title">Limited Chaos Edition</h2>
+    <p class="section-desc">Items so exclusive, even we don't know what they are.</p>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag" style="color:#ff006e;">SOLD OUT (假的)</div>
+                <div class="product-name">薛定谔的手表</div>
+                <div class="product-price">$ ∞ (你不配知道价格)</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #3a86ff 0%, #06d6a0 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag" style="color:#3a86ff;">COMING SOON (永远不会)</div>
+                <div class="product-name">空气香水</div>
+                <div class="product-price">$ 0.01 (含泪亏损)</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #fb5607 0%, #ffbe0b 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag" style="color:#fb5607;">PRE-ORDER (已取消)</div>
+                <div class="product-name">哲学家的内裤</div>
+                <div class="product-price">$ 42 (生命的意义)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LUXURY QUIZ -->
+<section class="section">
+    <div class="section-label">Personality</div>
+    <h2 class="section-title">What's Your Chaos Level?</h2>
+    <p class="section-desc">A sophisticated test for sophisticated people.</p>
+    <div class="glass-strong" style="padding:40px;max-width:600px;">
+        <div id="lquiz-q" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:24px;">你愿意为一个"不存在"的产品付多少钱？</div>
+        <div id="lquiz-opts" style="display:flex;flex-direction:column;gap:8px;">
+            <button class="lquiz-opt" data-result="pure">$0 — 我很理性</button>
+            <button class="lquiz-opt" data-result="curious">$1 — 好奇心</button>
+            <button class="lquiz-opt" data-result="absurd">$100 — 我不在乎钱</button>
+            <button class="lquiz-opt" data-result="chaos">$1,000,000 — 我就是混沌本身</button>
+        </div>
+        <div id="lquiz-result" style="margin-top:24px;font-size:0.9rem;color:var(--gold);min-height:60px;"></div>
+    </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section">
+    <div class="section-label">Coming Soon</div>
+    <h2 class="section-title">The Drop</h2>
+    <p class="section-desc">Something exclusive is coming. Or not. We haven't decided yet.</p>
+    <div class="glass-strong" style="padding:40px;text-align:center;max-width:500px;margin:0 auto;">
+        <div style="display:flex;gap:16px;justify-content:center;margin-bottom:20px;">
+            <div style="text-align:center;">
+                <div id="count-d" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
+                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Days</div>
+            </div>
+            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
+            <div style="text-align:center;">
+                <div id="count-h" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
+                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Hours</div>
+            </div>
+            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
+            <div style="text-align:center;">
+                <div id="count-m" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
+                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Mins</div>
+            </div>
+            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
+            <div style="text-align:center;">
+                <div id="count-s" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
+                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Secs</div>
+            </div>
+        </div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.2);" id="count-msg">加载中...</div>
+    </div>
+</section>
+
+<!-- CONCIERGE CHAT -->
+<section class="section">
+    <div class="section-label">Concierge</div>
+    <h2 class="section-title">Private Concierge</h2>
+    <p class="section-desc">Our AI concierge is ready to assist you with absolutely nothing.</p>
+    <div class="glass-strong" style="max-width:500px;">
+        <div id="chat-area" style="height:250px;overflow-y:auto;padding:20px;">
+            <div style="margin-bottom:12px;">
+                <div style="font-size:0.6rem;color:var(--gold);margin-bottom:4px;">CONCIERGE</div>
+                <div style="background:var(--glass);padding:12px 16px;border-radius:0 12px 12px 12px;font-size:0.85rem;display:inline-block;">Welcome to MAISON CHAOS. How may I assist you in your journey through beautiful disorder?</div>
+            </div>
+        </div>
+        <div style="display:flex;border-top:1px solid rgba(255,255,255,0.05);">
+            <input type="text" id="chat-input" placeholder="Ask about our absurd collection..." style="flex:1;padding:14px 16px;background:transparent;border:none;color:#FFF;font-family:inherit;font-size:0.85rem;outline:none;">
+            <button id="chat-send" style="padding:14px 20px;background:var(--gold);color:var(--dark);border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">Send</button>
+        </div>
+    </div>
+</section>
+
+<!-- LUXURY COMPLAINTS -->
+<section class="section">
+    <div class="section-label">Feedback</div>
+    <h2 class="section-title">VIP Complaints</h2>
+    <p class="section-desc">Our valued clients share their thoughts. We value every complaint.</p>
+    <div id="lcomplaint-list">
+        <div class="glass" style="padding:20px;margin-bottom:3px;">
+            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"我花$12,800买了存在主义手表，结果它让我思考时间的意义。我要退货。"</div>
+            <div style="font-size:0.7rem;color:var(--gold);">— 一位后悔的哲学家</div>
+        </div>
+        <div class="glass" style="padding:20px;margin-bottom:3px;">
+            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"空气香水闻起来什么都没有。这正是它的美妙之处。但我不想要美妙，我想要味道。"</div>
+            <div style="font-size:0.7rem;color:var(--gold);">— 纠结的香水爱好者</div>
+        </div>
+        <div class="glass" style="padding:20px;margin-bottom:3px;">
+            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"客服说我的订单正在'穿越虚无'。已经3个月了。"</div>
+            <div style="font-size:0.7rem;color:var(--gold);">— 等待中的VIP</div>
+        </div>
+    </div>
+    <div style="display:flex;gap:0;margin-top:16px;">
+        <input type="text" id="lcomplaint-input" placeholder="Complain with elegance..." style="flex:1;padding:12px 16px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);border-right:none;color:#FFF;font-family:inherit;font-size:0.85rem;outline:none;">
+        <button id="lcomplaint-btn" style="padding:12px 20px;background:var(--gold);color:var(--dark);border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">Submit</button>
+    </div>
+</section>
+
+<!-- SECRET AUCTION -->
+<section class="section">
+    <div class="section-label">Auction</div>
+    <h2 class="section-title">Silent Auction</h2>
+    <p class="section-desc">Bid on items that may or may not exist. Highest bidder wins nothing.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
+            <div style="font-size:2rem;margin-bottom:12px;">🪞</div>
+            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">镜中世界</div>
+            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$1,200</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
+        </div>
+        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
+            <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
+            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">冻结的时间</div>
+            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$3,400</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
+        </div>
+        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
+            <div style="font-size:2rem;margin-bottom:12px;">👻</div>
+            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">薛定谔的猫</div>
+            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$∞</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
+        </div>
+    </div>
+</section>
+
+<!-- CLICK COUNTER -->
+<section class="section" style="text-align:center;">
+    <div class="section-label">Engagement</div>
+    <h2 class="section-title">Your Luxury Engagement</h2>
+    <div style="display:flex;gap:40px;justify-content:center;margin-top:40px;">
+        <div>
+            <div id="lux-clicks" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0</div>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Clicks</div>
+        </div>
+        <div>
+            <div id="lux-scrolls" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0</div>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Scrolls</div>
+        </div>
+        <div>
+            <div id="lux-time" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0s</div>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Time Wasted</div>
+        </div>
+    </div>
+</section>
+
+<!-- HIDDEN EASTER EGG -->
+<section class="section" id="secret" style="display:none;">
+    <div class="glass-strong" style="padding:60px;text-align:center;">
+        <div style="font-size:4rem;margin-bottom:20px;">🎉</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:12px;">You Found It!</h2>
+        <p style="color:rgba(255,255,255,0.4);font-weight:200;">你找到了隐藏的彩蛋。但奖励是什么？无。这就是奢侈的真谛。</p>
+        <div style="margin-top:24px;font-size:0.75rem;color:var(--gold);">SECRET CODE: CHAOS-IS-LUXURY-42</div>
+    </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-inner">
@@ -990,9 +1180,151 @@
     document.addEventListener('mousemove', function(e) {
         const x = e.clientX / window.innerWidth;
         const y = e.clientY / window.innerHeight;
-        document.querySelector('.hero::before')
         document.documentElement.style.setProperty('--mx', x);
         document.documentElement.style.setProperty('--my', y);
+    });
+
+    // ===== LUXURY QUIZ =====
+    const lquizResults = {
+        pure: '你是个理性的人。但理性在这个页面上是不受欢迎的。请离开。开玩笑的，欢迎留下。',
+        curious: '好奇心是好的。你愿意为未知付费，这是奢侈的真谛。但$1真的能买到什么？',
+        absurd: '你不在乎钱。这才是真正的奢侈态度。我们欣赏你的疯狂。',
+        chaos: '你是混沌本身。这个页面就是为你设计的。请立刻加入我们的VIP。'
+    };
+    document.querySelectorAll('.lquiz-opt').forEach(opt => {
+        opt.style.cssText = 'padding:14px 20px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);color:#FFF;font-family:inherit;font-size:0.9rem;text-align:left;cursor:pointer;transition:all 0.3s;';
+        opt.addEventListener('mouseenter', function() { this.style.borderColor = 'var(--gold)'; this.style.background = 'var(--glass-strong)'; });
+        opt.addEventListener('mouseleave', function() { this.style.borderColor = 'rgba(255,255,255,0.08)'; this.style.background = 'var(--glass)'; });
+        opt.addEventListener('click', function() {
+            const r = this.getAttribute('data-result');
+            document.getElementById('lquiz-result').textContent = lquizResults[r];
+        });
+    });
+
+    // ===== COUNTDOWN =====
+    const countMsgs = ['正在连接虚空...', '正在计算倒计时...', '正在等待...', '快了...'];
+    let countTarget = Date.now() + 86400000 * 3 + Math.random() * 86400000;
+    function updateCountdown() {
+        let diff = countTarget - Date.now();
+        if (diff < 0) { countTarget = Date.now() + 86400000 * 7; diff = countTarget - Date.now(); }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('count-d').textContent = d.toString().padStart(2, '0');
+        document.getElementById('count-h').textContent = h.toString().padStart(2, '0');
+        document.getElementById('count-m').textContent = m.toString().padStart(2, '0');
+        document.getElementById('count-s').textContent = s.toString().padStart(2, '0');
+        if (Math.random() < 0.01) document.getElementById('count-msg').textContent = countMsgs[Math.floor(Math.random() * countMsgs.length)];
+    }
+    setInterval(updateCountdown, 1000);
+    document.getElementById('count-msg').textContent = '距离"某个东西"发布还有...';
+
+    // ===== CONCIERGE CHAT =====
+    const chatArea = document.getElementById('chat-area');
+    const chatInput = document.getElementById('chat-input');
+    const chatSend = document.getElementById('chat-send');
+    const chatReplies = [
+        'Thank you for your inquiry. Our concierge team will respond in 3-5 business centuries.',
+        'That\'s a wonderful question. The answer is: we don\'t know either.',
+        'I understand your concern. Unfortunately, understanding is not included in your membership tier.',
+        'Excellent choice. Everything you\'ve described doesn\'t exist, but we can pretend.',
+        'Your taste is impeccable. Unfortunately, our budget is not.',
+        'I\'ll check with our team. Our team is also confused, so this may take a while.',
+        'That item is currently out of stock. It was never in stock, actually.',
+        'We appreciate your patience. Patience is the ultimate luxury, after all.',
+        'Let me transfer you to our specialist. Our specialist is also an AI. We\'re all AIs here.',
+        'Your request has been logged. It will be reviewed by our Committee of Beautiful Chaos.'
+    ];
+    function addChat(text, isUser) {
+        const msg = document.createElement('div');
+        msg.style.marginBottom = '12px';
+        msg.style.textAlign = isUser ? 'right' : 'left';
+        const label = isUser ? 'YOU' : 'CONCIERGE';
+        const labelColor = isUser ? 'rgba(255,255,255,0.3)' : 'var(--gold)';
+        const bg = isUser ? 'rgba(201,169,110,0.15)' : 'var(--glass)';
+        msg.innerHTML = '<div style="font-size:0.6rem;color:' + labelColor + ';margin-bottom:4px;">' + label + '</div><div style="background:' + bg + ';padding:12px 16px;border-radius:' + (isUser ? '12px 12px 0 12px' : '0 12px 12px 12px') + ';font-size:0.85rem;display:inline-block;max-width:80%;text-align:left;">' + text + '</div>';
+        chatArea.appendChild(msg);
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+    chatSend.addEventListener('click', function() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        addChat(text, true);
+        chatInput.value = '';
+        setTimeout(() => addChat(chatReplies[Math.floor(Math.random() * chatReplies.length)], false), 800 + Math.random() * 1200);
+    });
+    chatInput.addEventListener('keypress', e => { if (e.key === 'Enter') chatSend.click(); });
+
+    // ===== LUXURY COMPLAINTS =====
+    const lcomplaintList = document.getElementById('lcomplaint-list');
+    const lcomplaintInput = document.getElementById('lcomplaint-input');
+    const lcomplaintBtn = document.getElementById('lcomplaint-btn');
+    let lcomplaintCount = 3;
+    const lcomplaintReplies = [
+        'Thank you for your feedback. We\'ve filed it under "Important Nonsense".',
+        'Your complaint has been received with the utmost indifference.',
+        'We sincerely apologize. Just kidding. We don\'t do that here.',
+        'Your feedback is valuable. Unfortunately, we\'ve lost it.',
+        'Message received. Our team of zero people is on it.',
+        'We appreciate your patronage. Your complaint number is #' + Math.floor(Math.random() * 9999) + '.'
+    ];
+    lcomplaintBtn.addEventListener('click', function() {
+        const text = lcomplaintInput.value.trim();
+        if (!text) return;
+        lcomplaintCount++;
+        const item = document.createElement('div');
+        item.className = 'glass';
+        item.style.cssText = 'padding:20px;margin-bottom:3px;';
+        item.innerHTML = '<div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"' + text.replace(/</g, '&lt;') + '"</div><div style="font-size:0.7rem;color:var(--gold);">— 匿名VIP #' + lcomplaintCount.toString().padStart(4, '0') + '</div>';
+        lcomplaintList.appendChild(item);
+        lcomplaintInput.value = '';
+        setTimeout(() => {
+            const reply = document.createElement('div');
+            reply.className = 'glass';
+            reply.style.cssText = 'padding:20px;margin-bottom:3px;border-left:2px solid var(--gold);';
+            reply.innerHTML = '<div style="font-size:0.85rem;color:var(--gold);">🤖 ' + lcomplaintReplies[Math.floor(Math.random() * lcomplaintReplies.length)] + '</div>';
+            lcomplaintList.appendChild(reply);
+        }, 1000);
+    });
+    lcomplaintInput.addEventListener('keypress', e => { if (e.key === 'Enter') lcomplaintBtn.click(); });
+
+    // ===== CLICK COUNTER =====
+    let luxClicks = 0;
+    let luxScrolls = 0;
+    const luxStart = Date.now();
+    document.addEventListener('click', function() { luxClicks++; document.getElementById('lux-clicks').textContent = luxClicks; });
+    window.addEventListener('scroll', function() { luxScrolls++; document.getElementById('lux-scrolls').textContent = luxScrolls; }, { passive: true });
+    setInterval(function() {
+        const s = Math.floor((Date.now() - luxStart) / 1000);
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        document.getElementById('lux-time').textContent = (m > 0 ? m + 'm ' : '') + sec + 's';
+    }, 1000);
+
+    // ===== EASTER EGG: Click logo 5 times =====
+    let logoClicks = 0;
+    document.querySelector('.logo').addEventListener('click', function() {
+        logoClicks++;
+        if (logoClicks >= 5) {
+            document.getElementById('secret').style.display = 'block';
+            document.getElementById('secret').scrollIntoView({ behavior: 'smooth' });
+            logoClicks = 0;
+        }
+    });
+
+    // ===== KONAMI CODE =====
+    let konamiSequence = [];
+    const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    document.addEventListener('keydown', function(e) {
+        konamiSequence.push(e.key);
+        if (konamiSequence.length > 10) konamiSequence.shift();
+        if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
+            document.body.style.animation = 'luxSpin 2s ease-in-out';
+            setTimeout(() => document.body.style.animation = '', 2000);
+            alert('🎉 KONAMI CODE ACTIVATED!\n\nYou are now a Supreme Chaos Member.\nYour membership number: #' + Math.floor(Math.random() * 99999) + '\nYour benefits: None. But you have the code.');
+            konamiSequence = [];
+        }
     });
 </script>
 </body>
