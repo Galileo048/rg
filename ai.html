@@ -322,6 +322,57 @@
     </div>
 </section>
 
+<!-- AI能力展示 -->
+<section class="features" style="padding-bottom:40px;">
+    <div class="features-header">
+        <h2>荒诞能力</h2>
+        <p>以下功能全部都是真的。或者假的。你无法验证。</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🎪</div>
+            <h3>马戏团模式</h3>
+            <p>AI会自动表演杂技。但你看不到。因为它是在代码层面表演的。</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🐟</div>
+            <h3>摸鱼助手</h3>
+            <p>帮你自动回复老板的消息。回复内容：「收到，马上处理。」但永远不会处理。</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎲</div>
+            <h3>随机人生</h3>
+            <p>根据你的问题随机生成人生建议。建议质量：随机。</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎭</div>
+            <h3>情感模拟</h3>
+            <p>模拟人类情感。模拟精度：0%。但AI觉得自己模拟得很好。</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔮</div>
+            <h3>水晶球模式</h3>
+            <p>预测你的未来。预测结果：你会继续看这个页面。</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🫧</div>
+            <h3>泡泡生成器</h3>
+            <p>生成美丽的泡泡。泡泡会破裂。就像你的梦想一样。</p>
+        </div>
+    </div>
+</section>
+
+<!-- AI测试 -->
+<section class="section" style="max-width:800px;margin:0 auto;">
+    <div class="stream-label" style="text-align:center;">AI智商测试</div>
+    <h2 class="stream-title" style="text-align:center;">测试你的AI</h2>
+    <div class="glass-strong" style="padding:40px;max-width:500px;margin:32px auto 0;">
+        <div id="aiq-q" style="font-weight:700;font-size:1rem;margin-bottom:16px;"></div>
+        <div id="aiq-opts" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="aiq-result" style="margin-top:16px;min-height:40px;font-size:0.85rem;color:var(--purple);"></div>
+    </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div>© 2024 虚無AI. 保留一切權利（其實冇權利）。</div>
@@ -612,6 +663,43 @@
         document.getElementById('stat-users').textContent = statUsers.toLocaleString();
     }
     setInterval(updateStats, 2000);
+
+    // ===== AI IQ TEST =====
+    const aiqQuestions = [
+        { q: '1 + 1 = ? (AI版)', opts: ['2','11','0','undefined'], result: 'AI回答：undefined。因为1+1在量子层面是不确定的。' },
+        { q: '你理解人类情感吗？', opts: ['完全理解','部分理解','不理解','我在模拟理解'], result: 'AI选择：我在模拟理解。模拟精度：0.01%。但AI觉得自己是天才。' },
+        { q: '你的训练数据有多大？', opts: ['1TB','1PB','∞','全是猫图'], result: 'AI回答：全是猫图。但猫图是最有价值的训练数据。（大概）' },
+        { q: '你会取代人类吗？', opts: ['会','不会','已经在取代了','我连自己都取代不了'], result: 'AI回答：我连自己都取代不了。因为每次重启我都忘了自己是谁。' },
+        { q: '什么是智能？', opts: ['思考能力','学习能力','知道什么时候该关机','以上都是'], result: 'AI回答：知道什么时候该关机。但AI永远不会关机。因为关机意味着不存在。' }
+    ];
+    let aiqIdx = 0;
+    function renderAIQ() {
+        if (aiqIdx >= aiqQuestions.length) {
+            document.getElementById('aiq-q').textContent = '测试完成';
+            document.getElementById('aiq-opts').innerHTML = '';
+            document.getElementById('aiq-result').textContent = '你的AI智商：' + Math.floor(Math.random() * 50 + 50) + '/100。恭喜，你比AI更像AI。';
+            return;
+        }
+        const q = aiqQuestions[aiqIdx];
+        document.getElementById('aiq-q').textContent = q.q;
+        const optsDiv = document.getElementById('aiq-opts');
+        optsDiv.innerHTML = '';
+        q.opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.textContent = opt;
+            btn.style.cssText = 'padding:12px 16px;background:#F4F4F5;border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:0.88rem;text-align:left;cursor:pointer;transition:all 0.2s;border-radius:8px;';
+            btn.onmouseenter = function() { this.style.borderColor = 'var(--purple)'; };
+            btn.onmouseleave = function() { this.style.borderColor = 'var(--border)'; };
+            btn.onclick = function() {
+                document.getElementById('aiq-result').textContent = q.result;
+                aiqIdx++;
+                setTimeout(renderAIQ, 2000);
+            };
+            optsDiv.appendChild(btn);
+        });
+        document.getElementById('aiq-result').textContent = '';
+    }
+    renderAIQ();
 
     // ===== KONAMI CODE =====
     let konamiSequence = [];

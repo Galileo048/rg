@@ -540,6 +540,74 @@
     </div>
 </div>
 
+<!-- 空投骗局 -->
+<section class="section" style="background:rgba(139,92,246,0.05);margin:0;max-width:100%;">
+    <div style="max-width:1100px;margin:0 auto;">
+        <div class="section-label" style="color:#8B5CF6;">🎁 空投活动</div>
+        <h2 class="section-title">免费领取1000 VOID</h2>
+        <p style="color:var(--text-sub);margin-bottom:24px;">只需要连接钱包即可领取。领取后你的钱包会被清空。（开玩笑的，你的钱包本来就是空的）</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button onclick="notifyConfetti();notifyFlash('🎁 空投领取成功！')" style="padding:12px 28px;background:#8B5CF6;color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">领取空投</button>
+            <button onclick="notifyTerminal(['checking wallet...','wallet: empty','just kidding: wallet is always empty','airdrop: 1000 VOID (not really)'])" style="padding:12px 28px;background:transparent;color:#8B5CF6;border:1px solid #8B5CF6;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">查看详情</button>
+        </div>
+    </div>
+</section>
+
+<!-- 挖矿模拟 -->
+<section class="section">
+    <div class="section-label">⛏️ 云挖矿</div>
+    <h2 class="section-title">一键挖矿</h2>
+    <p class="section-desc">不需要矿机。不需要电费。只需要你的想象力。</p>
+    <div class="glass-strong" style="max-width:500px;padding:30px;text-align:center;">
+        <div id="mining-hash" style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;color:var(--cyan);margin-bottom:16px;">0 H/s</div>
+        <div id="mining-bar" style="height:8px;background:rgba(255,255,255,0.05);border-radius:4px;margin-bottom:16px;overflow:hidden;">
+            <div id="mining-fill" style="height:100%;background:linear-gradient(90deg,var(--cyan),#8B5CF6);width:0%;transition:width 0.3s;border-radius:4px;"></div>
+        </div>
+        <div id="mining-void" style="font-size:0.8rem;color:var(--text-sub);margin-bottom:16px;">已挖矿: 0 VOID</div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+            <button id="mining-btn" onclick="startMining()" style="padding:10px 24px;background:var(--cyan);color:var(--bg);border:none;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">开始挖矿</button>
+            <button onclick="stopMining()" style="padding:10px 24px;background:transparent;color:var(--text-sub);border:1px solid rgba(255,255,255,0.1);border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;">停止</button>
+        </div>
+    </div>
+</section>
+
+<!-- 合约审计 -->
+<section class="section">
+    <div class="section-label">🔍 合约审计</div>
+    <h2 class="section-title">安全审计报告</h2>
+    <p class="section-desc">由「虚空安全实验室」审计。审计结果：全部通过。（因为我们自己审自己）</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div class="glass" style="padding:20px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+            <div style="font-weight:700;margin-bottom:4px;">无漏洞</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">我们没找到任何漏洞</div>
+            <div style="font-size:0.6rem;color:var(--text-sub);">（因为我们没找）</div>
+        </div>
+        <div class="glass" style="padding:20px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+            <div style="font-weight:700;margin-bottom:4px;">资金安全</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">你的资金很安全</div>
+            <div style="font-size:0.6rem;color:var(--text-sub);">（因为没有资金）</div>
+        </div>
+        <div class="glass" style="padding:20px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:8px;">✅</div>
+            <div style="font-weight:700;margin-bottom:4px;">通过审计</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">审计得分：100分</div>
+            <div style="font-size:0.6rem;color:var(--text-sub);">（满分1000分）</div>
+        </div>
+    </div>
+</section>
+
+<!-- 推荐返利 -->
+<section class="section" style="background:rgba(245,158,11,0.05);margin:0;max-width:100%;">
+    <div style="max-width:1100px;margin:0 auto;text-align:center;">
+        <div class="section-label" style="color:#F59E0B;">💰 推荐返利</div>
+        <h2 class="section-title">邀请好友，双方各得500 VOID</h2>
+        <p style="color:var(--text-sub);margin-bottom:24px;">分享你的邀请链接。每邀请一人，你和好友各得500 VOID。但VOID不存在。所以你们得到的也是不存在的。</p>
+        <div style="display:inline-block;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--cyan);cursor:pointer;" onclick="navigator.clipboard.writeText('https://void.chain/invite/' + Math.random().toString(36).slice(2,10));toast('📋 链接已复制！（虽然没人在乎）')">https://void.chain/invite/<span style="color:var(--text-sub);" id="invite-code">点击复制</span></div>
+    </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div>© 2024 虚空链. 保留一切权利（其实没有权利）。</div>
@@ -667,6 +735,8 @@
         const style = notifyStyles[Math.floor(Math.random() * notifyStyles.length)];
         style(msg);
     }
+    // toast兼容
+    function toast(msg) { notifyBanner(msg); }
 
     // ===== FAKE INVESTMENT RETURNS =====
     function updateReturns() {
@@ -831,6 +901,38 @@
     // Phantom fails with absurd error
     // Trust Wallet connects but to wrong network
     // Rainbow takes forever
+
+    // ===== MINING SIMULATION =====
+    let miningInterval = null;
+    let miningVoid = 0;
+    function startMining() {
+        if (miningInterval) return;
+        document.getElementById('mining-btn').textContent = '挖矿中...';
+        document.getElementById('mining-btn').style.background = 'var(--green)';
+        miningInterval = setInterval(() => {
+            const hash = Math.floor(Math.random() * 1000000);
+            const mined = Math.random() * 10;
+            miningVoid += mined;
+            document.getElementById('mining-hash').textContent = hash.toLocaleString() + ' H/s';
+            document.getElementById('mining-fill').style.width = Math.min(100, miningVoid / 10) + '%';
+            document.getElementById('mining-void').textContent = '已挖矿: ' + miningVoid.toFixed(2) + ' VOID';
+            // 偶尔显示假错误
+            if (Math.random() < 0.05) {
+                notifyBanner('⚠️ 挖矿遇到错误：虚空溢出');
+            }
+        }, 500);
+    }
+    function stopMining() {
+        if (miningInterval) {
+            clearInterval(miningInterval);
+            miningInterval = null;
+            document.getElementById('mining-btn').textContent = '开始挖矿';
+            document.getElementById('mining-btn').style.background = 'var(--cyan)';
+            if (miningVoid > 0) {
+                notifyTerminal(['mining stopped', 'total mined: ' + miningVoid.toFixed(2) + ' VOID', 'converting to real money...', 'error: VOID has no value', 'sorry about that']);
+            }
+        }
+    }
 
     // ===== KONAMI CODE =====
     let konamiSequence = [];

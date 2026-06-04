@@ -1275,6 +1275,73 @@
         </div>
     </section>
 
+    <!-- 反色测试 -->
+    <section class="section">
+        <span class="section-title">反色测试 // Color Test</span>
+        <p style="font-size:14px;color:#666;margin-bottom:16px;">如果你能在3秒内选出正确的颜色，你的大脑就赢了</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;" id="color-test-area"></div>
+        <div id="color-test-result" style="font-size:14px;font-weight:900;margin-top:16px;min-height:20px;"></div>
+    </section>
+
+    <!-- 精神状态检测 -->
+    <section class="section">
+        <span class="section-title">精神状态检测 // Mental Health Check</span>
+        <div style="max-width:500px;">
+            <div style="height:20px;background:#333;border:4px solid var(--black);margin-bottom:16px;">
+                <div id="mental-bar" style="height:100%;background:linear-gradient(90deg,var(--green),var(--yellow),var(--red));width:100%;transition:width 0.5s;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#666;">
+                <span>正常</span><span>有点抽象</span><span>非常抽象</span><span>完全抽象</span>
+            </div>
+            <div style="text-align:center;margin-top:16px;">
+                <button onclick="document.getElementById('mental-bar').style.width=Math.random()*100+'%';document.getElementById('mental-text').textContent=['你的精神状态：正常','你的精神状态：有点抽象','你的精神状态：非常抽象','你的精神状态：完全抽象','你的精神状态：薛定谔的正常'][Math.floor(Math.random()*5)]" style="padding:10px 24px;background:var(--black);color:var(--white);border:4px solid var(--black);font-family:var(--font);font-size:14px;font-weight:900;cursor:pointer;">检测</button>
+                <div id="mental-text" style="font-size:14px;font-weight:900;margin-top:8px;min-height:20px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 抽象排行榜 -->
+    <section class="section">
+        <span class="section-title">全球抽象指数排行 // Global Abstract Index</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+            <div style="border-right:var(--border);border-bottom:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;">#1 最抽象的网站</div>
+                <div style="font-size:18px;font-weight:900;">这个网站</div>
+                <div style="font-size:12px;color:var(--red);">抽象指数: 9999</div>
+            </div>
+            <div style="border-bottom:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;">#2</div>
+                <div style="font-size:18px;font-weight:900;">互联网本身</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 8888</div>
+            </div>
+            <div style="border-right:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;">#3</div>
+                <div style="font-size:18px;font-weight:900;">你的浏览器历史</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 7777</div>
+            </div>
+            <div style="padding:20px;">
+                <div style="font-size:12px;color:#666;">#4</div>
+                <div style="font-size:18px;font-weight:900;">你的朋友圈</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 6666</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 抽象测试题 -->
+    <section class="section">
+        <span class="section-title">抽象测试 // Abstract Test</span>
+        <div id="abs-test" style="max-width:600px;">
+            <div id="abs-q" style="font-size:18px;font-weight:900;margin-bottom:16px;"></div>
+            <div id="abs-opts" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div id="abs-result" style="font-size:14px;font-weight:900;margin-top:16px;min-height:20px;"></div>
+        </div>
+    </section>
+
+    <!-- 隐藏名言 -->
+    <section class="section" style="text-align:center;">
+        <div style="font-size:11px;color:#999;letter-spacing:2px;cursor:pointer;" onclick="this.textContent=['你看到这里说明你真的很闲','这句话是假的','这句话也是假的','所有话都是假的','但假话也是话','话也是假的'][Math.floor(Math.random()*6)]">点击获取人生真谛</div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">CHAOS<span>.</span></div>
@@ -1848,6 +1915,87 @@
             fakeLoadText.textContent = loadMsgs[Math.floor(Math.random() * loadMsgs.length)] + ' ' + Math.floor(loadProgress) + '%';
         }
         setInterval(updateLoad, 1800);
+
+        // ===== 颜色测试 =====
+        const colorTestArea = document.getElementById('color-test-area');
+        const colorTestResult = document.getElementById('color-test-result');
+        const colorPairs = [
+            { name: '红色', display: '蓝色' },
+            { name: '蓝色', display: '绿色' },
+            { name: '绿色', display: '红色' },
+            { name: '黄色', display: '紫色' },
+            { name: '黑色', display: '白色' },
+        ];
+        let colorScore = 0;
+        function renderColorTest() {
+            const pair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+            const correctIdx = Math.floor(Math.random() * 4);
+            const colors = ['var(--red)','var(--blue)','var(--green)','var(--yellow)','var(--black)'];
+            const colorNames = ['红色','蓝色','绿色','黄色','黑色'];
+            colorTestArea.innerHTML = '';
+            colorTestResult.textContent = '';
+            const q = document.createElement('div');
+            q.style.cssText = 'width:100%;font-size:14px;font-weight:900;margin-bottom:8px;';
+            q.textContent = '哪个是"' + pair.name + '"？（文字显示的是"' + pair.display + '）';
+            colorTestArea.appendChild(q);
+            colors.forEach((c, i) => {
+                const btn = document.createElement('button');
+                btn.style.cssText = 'flex:1;min-width:60px;padding:12px;background:' + c + ';color:' + (i===4?'white':'white') + ';border:4px solid var(--black);font-family:var(--font);font-size:14px;font-weight:900;cursor:pointer;';
+                btn.textContent = colorNames[i];
+                btn.onclick = function() {
+                    if (colorNames[i] === pair.name) {
+                        colorScore++;
+                        colorTestResult.textContent = '✓ 对了！得分: ' + colorScore;
+                        colorTestResult.style.color = 'var(--green)';
+                    } else {
+                        colorScore = 0;
+                        colorTestResult.textContent = '✗ 错了！文字说的是"' + pair.name + '"，你选了"' + colorNames[i] + '"';
+                        colorTestResult.style.color = 'var(--red)';
+                    }
+                    setTimeout(renderColorTest, 1500);
+                };
+                colorTestArea.appendChild(btn);
+            });
+        }
+        renderColorTest();
+
+        // ===== 抽象测试题 =====
+        const absQuestions = [
+            { q: '1 + 1 = ?', opts: ['2','11','鱼','这个宇宙中不存在答案'], correct: 2 },
+            { q: '你打开这个页面多久了？', opts: ['1分钟','10分钟','1小时','时间是幻觉'], correct: 3 },
+            { q: '这个网站的目的是什么？', opts: ['教育','娱乐','测试你的耐心','没有目的'], correct: 3 },
+            { q: '什么是"抽象"？', opts: ['一种艺术风格','互联网文化','一种精神状态','以上都是'], correct: 3 },
+            { q: '你现在应该做什么？', opts: ['关掉页面','继续看','截图发朋友圈','思考人生'], correct: 3 },
+        ];
+        let absIdx = 0;
+        function renderAbsTest() {
+            if (absIdx >= absQuestions.length) {
+                document.getElementById('abs-q').textContent = '测试完成';
+                document.getElementById('abs-opts').innerHTML = '';
+                document.getElementById('abs-result').textContent = '恭喜你完成了这个完全没用的测试。你的抽象指数: ' + Math.floor(Math.random()*50+50) + '%';
+                return;
+            }
+            const q = absQuestions[absIdx];
+            document.getElementById('abs-q').textContent = q.q;
+            const optsDiv = document.getElementById('abs-opts');
+            optsDiv.innerHTML = '';
+            q.opts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.style.cssText = 'padding:12px 16px;background:#F8F8F8;border:4px solid var(--black);font-family:var(--font);font-size:14px;font-weight:700;text-align:left;cursor:pointer;';
+                btn.onmouseover = function() { this.style.background = 'var(--yellow)'; };
+                btn.onmouseout = function() { this.style.background = '#F8F8F8'; };
+                btn.onclick = function() {
+                    document.getElementById('abs-result').textContent = '✓ 正确。但正确有什么意义？';
+                    document.getElementById('abs-result').style.color = 'var(--green)';
+                    absIdx++;
+                    setTimeout(renderAbsTest, 1500);
+                };
+                optsDiv.appendChild(btn);
+            });
+            document.getElementById('abs-result').textContent = '';
+        }
+        renderAbsTest();
 
         // ===== KONAMI CODE =====
         let konamiSequence = [];
