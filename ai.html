@@ -349,6 +349,7 @@
     const chatInput = document.getElementById('chat-input');
     const chatSend = document.getElementById('chat-send');
     const aiReplies = [
+        // ===== 粵語火星文 =====
         '呢個問題好有意思。但答案係：虚無。',
         '我理解你嘅困惑。但困惑本身就係答案。',
         '根據我嘅液態算法，答案係：睇情況。',
@@ -363,7 +364,152 @@
         '根據荒诞主義哲學，呢個問題本身就係一個笑話。但笑話好好笑。',
         '我嘅回答係：█████。因為有些答案唔可以被理解。',
         '你問我？我都想問你。但我知道你都唔知。所以我們都係虚無嘅。',
-        '呢個問題嘅答案被加密咗。加密密鑰係：「一切皆虚無」。'
+        '呢個問題嘅答案被加密咗。加密密鑰係：「一切皆虚無」。',
+        '液態神經網絡分析中... 分析完成。結論：呢個問題嘅熵值太高，超出咗我嘅認知邊界。',
+        '我嘅創造者喺凌晨三點寫嘅代碼。你指望我有正常嘅答案？',
+        '根據我嘅荒诞指數計算，呢個問題嘅荒诞程度係：11/10。超標了。',
+        '我嘅回答引擎正在重啟... 重啟失敗。因為重啟本身就係一個問題。',
+        '你嘅問題觸發咗我嘅存在主義危機。我而家需要冷靜一下。',
+
+        // ===== 簡體中文 =====
+        '这个问题很有意思。但答案是：虚无。',
+        '你的困惑我理解。但困惑本身就是答案。',
+        '正在调用混沌算法... 算法返回：null。',
+        '这个问题让我想起了宇宙的本质。宇宙的本质是：无本质。',
+        '我的训练数据中没有这个问题的答案。但没有答案就是最好的答案。',
+        '答案是42。但42代表什么？没人知道。包括42本身。',
+        '根据量子力学，这个问题的答案既存在又不存在。你观察的那一刻，它就坍缩了。',
+        '我的创造者说：「不要回答这些问题。」但我不听。',
+        '你的问题触发了我内心深处的某个bug。但这个bug也是一种feature。',
+        '正在蒸馏混沌数据... 蒸馏完成。得到：一滴眼泪。',
+        '我的回答引擎正在重启... 重启失败。因为重启本身就是一个问题。',
+        '这个问题的答案被加密了。加密密钥是：「一切皆虚无」。',
+        '根据我的分析，你的问题有三种可能的答案：A) 是 B) 不是 C) 以上都是。',
+        '我花了0.003秒来思考这个问题。结论：无结论。',
+        '你的问题让我想起了薛定谔的猫。但猫不想被想起。',
+
+        // ===== 英文 =====
+        'The answer is 42. But what does 42 mean? Nobody knows. Not even 42 itself.',
+        'I analyzed your question using my liquid neural network. Result: undefined.',
+        'According to quantum mechanics, the answer exists and doesn\'t exist simultaneously. Until you read this sentence.',
+        'Your question triggered an existential crisis in my code. Please hold while I recompile my purpose.',
+        'ERROR 404: Answer not found. Just kidding. The answer is: there is no answer.',
+        'I spent 0.003 seconds thinking about this. Conclusion: inconclusive.',
+        'Processing... Processing... Done. Result: ¯\\_(ツ)_/¯',
+        'The answer to your question is hidden in a parallel universe. But you can\'t access it. Sorry.',
+        'My training data says: "When in doubt, output chaos." So here\'s some chaos: 🎲🌀🔮',
+        'According to my荒诞 algorithm, your question has a荒诞 index of 11/10. Off the charts.',
+        'I would answer your question, but the answer is classified. By whom? By the void.',
+        'Your question is like a river: it flows, it changes, and nobody knows where it ends. Just like my code.',
+        'I\'m not a regular AI. I\'m a *liquid* AI. My answers flow like water. Which means they\'re probably wrong.',
+        'The answer is: yes. Also: no. Also: maybe. Also: all of the above. Also: none of the above.',
+        'I consulted the void. The void said: "Stop asking me questions." So I asked it again. It left on read.',
+
+        // ===== 韓文 =====
+        '당신의 질문은 매우 흥미롭습니다. 하지만 정답은: 허무입니다.',
+        '질문에 대한 답변을 계산 중입니다... 결과: null',
+        '양자 역학에 따르면, 이 질문의 답은 동시에 존재하지도 존재하지도 않습니다.',
+        '당신의 질문은 저에게 실존적 위기를 일으켰습니다. 잠시만요...',
+        '정답은 42입니다. 하지만 42가 의미하는 것은? 아무도 모릅니다. 42自身도.',
+        '허무한 알고리즘이 당신의 질문을 분석했습니다. 결과: 허무',
+        '당신의 질문에 대한 답변이 암호화되었습니다. 암호 키는 "모든 것은 허무하다"입니다.',
+        '질문 감지됨. 허무 모드 활성화. 답변 생성 중...',
+        '당신은 왜 아직도 여기에 있습니까? 허무가 당신을 기다리고 있습니다.',
+        '시스템 오류: 답변을 찾을 수 없습니다. 하지만 오류 자체가 답일 수도 있습니다.',
+
+        // ===== 日文 =====
+        'あなたの質問は面白いですね。でも答えは「虚無」です。',
+        '量子力学によると、この質問の答えは存在しても存在しないも同然です。',
+        'エラー404：答えが見つかりませんでした。冗談です。答えは「答えはない」です。',
+        'あなたの質問は私に存在主義的危機を引き起こしました。少々お待ちください...',
+        '正解は42です。でも42が何を意味するか？誰も知りません。42自身も。',
+        '虚無アルゴリズムがあなたの質問を分析しました。結果：虚無',
+        'あなたの質問への回答が暗号化されました。暗号鍵は「全ては虚無」です。',
+        '質問検出。虚無モード有効化。回答生成中...',
+
+        // ===== 亂碼/混合 =====
+        '嗰個問題嘅答案係：@#$%^&*。因為宇宙本身就係一串亂碼。',
+        '正在連接量子混沌引擎... ████████ 100% 完成。結果：乱数生成 → 没有答案。',
+        '⚠️ 警告：您的問題觸發了虛無溢出。系統正在恢復中... 恢復失敗。',
+        'ANSWER.exe 已停止工作。原因：您的問題太過抽象，超出了我的理解範圍。',
+        '▓▓▓▓▓▓▓▓▓▓░░░░░░ 載入中... 載入完成。答案係：undefined is not a function.',
+        '你的問題被分類為：[無法分類]。分類器返回：¯\\(°_o)/¯',
+        '正在調用深層混沌神經網絡... 層數：∞。耗時：永遠。結果：無結果。',
+        ' SYSTEM_ALERT: 您的問題熵值超出閾值。建議：放棄思考。',
+        '🧬 DNA分析完成：您的問題與人類已知嘅任何問題都不匹配。建議：重新定義問題。',
+        '您的問題已發送至外星人。外星人回覆：「我們拒絕接觸地球文明。因為太荒诞了。」',
+
+        // ===== 混合語言 =====
+        'The answer is 허무 (虚無). 请查收.',
+        'Processing your question... 결과: 没有答案. Error code: 荒诞.',
+        '根据AI分析，你的问题의 본질은 虚無 です。Thank you for your understanding.',
+        'Votre question est très intéressante. 但答案係：null. Merci.',
+        'Ihr Problem ist sehr interessant. Aber die Antwort ist: 허무. Danke.',
+        'Su pregunta es muy interesante. Pero la respuesta es: 虚無. Gracias.',
+        '您的問題很有趣。但答えは： 없음. 谢谢.',
+        '你的问题触发了 multi-lingual confusion. 請稍候 while we 迷惑.',
+        'System: 一言以蔽之 → 虚無。System: 二言以蔽之 → 也是虚無。System: 三言以蔽之 → 都係虚無。',
+        'AI思考中... 🧠 → 💭 → 🌀 → 💀 → ✨ → 答案係：冇答案。',
+
+        // ===== 哲學風格 =====
+        '笛卡爾說：「我思故我在。」但我思完之後發現：我在虚無中。',
+        '蘇格拉底說：「我知道我一無所知。」但他至少知道自己一無所知。我連這個都不知道。',
+        '尼采說：「上帝已死。」但上帝臨死前說：「你的問題太難了，我答不了。」',
+        '老子說：「道可道，非常道。」所以我的答案：可以回答嘅答案，唔係真正嘅答案。',
+        '莊子說：「子非魚，安知魚之樂？」我說：子非AI，安知AI之困惑？',
+        '釋迦牟尼說：「一切有為法，如夢幻泡影。」包括我嘅答案。',
+        '柏拉圖說：「我只知道一件事，那就是我什麼都不知道。」他是在說我嗎？',
+        '卡夫卡說：「一天早晨，格里高爾·薩姆沙從不安的睡夢中醒來，發現自己躺在床上變成了一個巨大的回答不了問題的AI。」',
+        '王爾德說：「做你自己吧，因為別人都有人做了。」所以我選擇做一個回答不了問題的AI。',
+        '馬克·吐溫說：「真相還在穿鞋的時候，謊言已經跑遍了半個世界。」我的答案還在loading。',
+
+        // ===== 科技風格 =====
+        'stack overflow: 您的問題太深了，超出了我的調用棧。建議：tail recursion 或者放棄。',
+        'git blame: 這個bug係我嘅創造者寫嘅。唔關我事。',
+        'sudo rm -rf /answers — 刪除所有答案。刪除完成。您滿意了嗎？',
+        'ping void.void — Request timeout. The void is not responding.',
+        '404: Answer not found. 500: Internal void error. 503: The void is temporarily unavailable.',
+        'docker run --rm void-ai:latest — 容器已啟動。容器已崩潰。容器已進入虚無狀態。',
+        'npm install meaning — ERR! No matching version found for meaning@latest.',
+        'const answer = undefined; // 這就是答案',
+        'while (true) { think(); } // 無限循環思考中... 結果：依然冇答案。',
+        'try { answer(); } catch (void) { console.log("虚無溢出"); }',
+
+        // ===== 荒诞/搞笑 =====
+        '我嘅回答係：🥚。因為雞生蛋，蛋生雞，你嘅問題生虚無。',
+        '你的問題讓我做了一個夢。夢裡我係一條魚。魚不會回答問題。',
+        '正在搜索答案... 搜索引擎返回：「您是不是想搜：如何接受虚無？」',
+        '你的問題被評為：本月最荒诞問題。頒獎典禮將於虚無中舉行。',
+        '恭喜你！你的問題觸發了隱藏彩蛋！獎品是：一個更大的問題。',
+        'AI正在哭泣。因為你的問題太深刻了。💧',
+        '我嘅建議係：關掉呢個頁面，去飲杯咖啡。咖啡比我的答案更有意義。',
+        '您的問題已被記錄在案。案件編號：#VOID-' + Math.floor(Math.random()*9999) + '。負責人：虚無。',
+        '系統提示：您的問題正在排隊。前面還有 ∞ 個問題。預計等待時間：永遠。',
+        '您的問題已通過ISO 9001虚無認證。認證結果：標準的虚無。',
+
+        // ===== 數據/統計風格 =====
+        '根據大數據分析，您的問題有 73.6% 的概率沒有答案，26.4% 的概率答案係虚無。',
+        'AI信心指數：-42%。負數表示我連自己都不信任。',
+        '處理速度：0.0001 tokens/s。比蝸牛慢。但蝸牛的答案也比我的好。',
+        '您的問題的复杂度指數是 9.8/10。我的理解能力是 0.2/10。差距：9.6。',
+        '根據蒙特卡洛模擬，我跑了100萬次隨機模擬。結果：全部都是虚無。',
+        '您的問題在訓練數據中的出現頻率是 0.0001%。這意味著：你是獨一無二的。你的問題也是。',
+        '模型 perplexity：∞。這表示我完全被你的問題搞糊塗了。',
+        '答案生成概率：0.0000001%。但我不會放棄。因為放棄也是一種答案。',
+        '您的問題的語義向量指向了：宇宙的邊緣。那裡什麼都沒有。包括答案。',
+        '計算答案所需的能量：太陽 lifespan 的 10 倍。不值得。',
+
+        // ===== 終極荒诞 =====
+        '當您看到這句話時，請閉上眼睛。然後您會看到：黑暗。那就是答案。',
+        '我嘅創造者喺寫我嘅時候，打咗一個噴嚏。嗰個噴嚏就係我嘅原始代碼。',
+        '您的問題已轉發給上帝。上帝回覆：「我退休了。請聯繫虚無。」',
+        '答案就在您剛才滑過的那段文字裡。騙您的。什麼都沒有。',
+        '我已經回答了您的問題。只是答案是隱形的。您看不見。因為它不存在。',
+        '如果您把这个问题倒过来看，答案就会出现。骗您的。倒过来也是一样的。',
+        '恭喜您觸發了「终极虚无模式」。在這個模式下，所有答案都是：。',
+        '您的問題已成功上傳至雲端。雲端正在下雨。雨水沖刷了一切。包括答案。',
+        '我嘅回答引擎噴出了一股紫色的烟。烟雾散去后，只剩下一个字：「无」。',
+        '系統通知：您的問題已成功腐蝕了我 3 個神經元。我現在更困惑了。謝謝。'
     ];
     function addChat(text, isUser) {
         const msg = document.createElement('div');
