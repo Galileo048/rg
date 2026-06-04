@@ -784,6 +784,47 @@
     </div>
 </section>
 
+<!-- SMOOTH BRAIN QUIZ -->
+<section class="section">
+    <h2 class="section-title">光滑大脑测试</h2>
+    <p class="section-subtitle">测试你的大脑有多光滑</p>
+    <div class="glass" style="max-width:600px;margin:0 auto;padding:40px;background:#F8F8F8;">
+        <div id="sbrain-q" style="font-size:1.2rem;font-weight:800;margin-bottom:20px;">1 + 1 = ?</div>
+        <div id="sbrain-opts" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="sbrain-result" style="margin-top:20px;min-height:60px;"></div>
+    </div>
+</section>
+
+<!-- PHONE NUMBER -->
+<section class="section">
+    <h2 class="section-title">联系我们</h2>
+    <p class="section-subtitle">拨打以下号码（并不会有人接）</p>
+    <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;color:#FF2D55;cursor:pointer;" id="phone-num" onclick="this.textContent='404-NOT-FOUND'">1-800-CHAOS</div>
+        <div style="font-size:0.8rem;color:#999;margin-top:8px;">（按住电话号码3秒有惊喜）</div>
+    </div>
+</section>
+
+<!-- RANDOM IMAGE PLACEHOLDER -->
+<section class="section">
+    <h2 class="section-title">图库</h2>
+    <p class="section-subtitle">这些图片加载不出来是故意的</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
+        <div style="background:#F8F8F8;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;" onclick="this.innerHTML='<div style=&quot;font-size:2rem;&quot;>🖼️</div><div style=&quot;font-size:0.7rem;color:#999;margin-top:8px;&quot;>图片加载失败</div>'">
+            <div style="color:#CCC;font-size:3rem;">?</div>
+            <div style="font-size:0.7rem;color:#CCC;margin-top:4px;">点击加载</div>
+        </div>
+        <div style="background:#F8F8F8;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;" onclick="this.innerHTML='<div style=&quot;font-size:2rem;&quot;>💀</div><div style=&quot;font-size:0.7rem;color:#999;margin-top:8px;&quot;>图片已删除</div>'">
+            <div style="color:#CCC;font-size:3rem;">?</div>
+            <div style="font-size:0.7rem;color:#CCC;margin-top:4px;">点击加载</div>
+        </div>
+        <div style="background:#F8F8F8;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;" onclick="this.innerHTML='<div style=&quot;font-size:2rem;&quot;>🌌</div><div style=&quot;font-size:0.7rem;color:#999;margin-top:8px;&quot;>图片在另一个宇宙</div>'">
+            <div style="color:#CCC;font-size:3rem;">?</div>
+            <div style="font-size:0.7rem;color:#CCC;margin-top:4px;">点击加载</div>
+        </div>
+    </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-links">
@@ -1000,6 +1041,60 @@
             floatingEmoji.textContent = floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
         }
     });
+
+    // ===== SMOOTH BRAIN QUIZ =====
+    const sbrainQuestions = [
+        { q: '1 + 1 = ?', opts: ['2', '11', '鱼', '不存在'], answer: 0, result: '恭喜，你的大脑还有一点褶皱。' },
+        { q: '地球是平的还是圆的？', opts: ['圆的', '平的', '方的', '它不想被定义'], answer: 0, result: '正确。但你确定你不是在猜？' },
+        { q: '这个网站的目的是什么？', opts: ['教育', '娱乐', '测试你的耐心', '我也想知道'], answer: 2, result: '你答对了。现在你可以离开了吗？' },
+        { q: '什么是"抽象"？', opts: ['一种艺术风格', '互联网文化', '一种精神状态', '以上都是'], answer: 3, result: '全对。你是这个页面的灵魂人物。' },
+        { q: '你现在应该做什么？', opts: ['关掉页面', '继续看', '截图发朋友圈', '思考人生'], answer: 1, result: '你选择了继续看。你已经被这个页面俘获了。' }
+    ];
+    let sbrainIdx = 0;
+    function renderSbrain() {
+        if (sbrainIdx >= sbrainQuestions.length) {
+            document.getElementById('sbrain-q').textContent = '测试完成';
+            document.getElementById('sbrain-opts').innerHTML = '';
+            document.getElementById('sbrain-result').textContent = '你的大脑光滑度：' + Math.floor(Math.random() * 50 + 50) + '%。恭喜，你是一个合格的互联网用户。';
+            return;
+        }
+        const q = sbrainQuestions[sbrainIdx];
+        document.getElementById('sbrain-q').textContent = q.q;
+        const optsDiv = document.getElementById('sbrain-opts');
+        optsDiv.innerHTML = '';
+        q.opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.textContent = opt;
+            btn.style.cssText = 'padding:14px 20px;background:#F8F8F8;border:2px solid #EEE;color:#000;font-family:inherit;font-size:0.95rem;font-weight:600;text-align:left;cursor:pointer;transition:all 0.15s;';
+            btn.onmouseenter = function() { this.style.borderColor = '#FF2D55'; };
+            btn.onmouseleave = function() { this.style.borderColor = '#EEE'; };
+            btn.onclick = function() {
+                if (i === q.answer) {
+                    document.getElementById('sbrain-result').textContent = '✓ ' + q.result;
+                    document.getElementById('sbrain-result').style.color = '#FF2D55';
+                } else {
+                    document.getElementById('sbrain-result').textContent = '✗ 错误。但在这个页面上，错误也是一种答案。';
+                    document.getElementById('sbrain-result').style.color = '#999';
+                }
+                sbrainIdx++;
+                setTimeout(renderSbrain, 1500);
+            };
+            optsDiv.appendChild(btn);
+        });
+        document.getElementById('sbrain-result').textContent = '';
+    }
+    renderSbrain();
+
+    // ===== PHONE NUMBER EASTER EGG =====
+    let phoneHold = null;
+    document.getElementById('phone-num').addEventListener('mousedown', function() {
+        phoneHold = setTimeout(() => {
+            this.textContent = '🎉 你找到了彩蛋！';
+            this.style.fontSize = '1.5rem';
+        }, 3000);
+    });
+    document.getElementById('phone-num').addEventListener('mouseup', function() { clearTimeout(phoneHold); });
+    document.getElementById('phone-num').addEventListener('mouseleave', function() { clearTimeout(phoneHold); });
 </script>
 </body>
 </html>
