@@ -856,6 +856,77 @@
                 formMsg.classList.remove('show');
             }, 3000);
         });
+
+        // ===== SCROLL EFFECTS =====
+        let lastScrollY = 0;
+        let ticking = false;
+
+        const scrollEffects = [
+            // 效果0: 背景色随机切换
+            function() {
+                const colors = ['#FF0000', '#0000FF', '#FFFF00', '#000000'];
+                document.body.style.backgroundColor =
+                    colors[Math.floor(Math.random() * colors.length)];
+                setTimeout(() => {
+                    document.body.style.backgroundColor = '';
+                }, 2000);
+            },
+            // 效果1: 所有h2元素随机偏移
+            function() {
+                const h2s = document.querySelectorAll('h2');
+                h2s.forEach(h2 => {
+                    const offset = Math.floor(Math.random() * 40 - 20);
+                    h2.style.transform = `translateX(${offset}px)`;
+                });
+                setTimeout(() => {
+                    document.querySelectorAll('h2').forEach(h2 => {
+                        h2.style.transform = '';
+                    });
+                }, 1500);
+            },
+            // 效果2: 随机位置插入大emoji
+            function() {
+                const emojis = ['🎉', '💀', '🤡', '👻', '🔥', '💀', '🌈', '🦄'];
+                const emoji = document.createElement('div');
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.cssText = `
+                    position: fixed;
+                    top: ${Math.random() * 80 + 10}%;
+                    left: ${Math.random() * 80 + 10}%;
+                    font-size: 80px;
+                    z-index: 9999;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 2000);
+            },
+            // 效果3: body filter invert
+            function() {
+                document.body.style.filter = 'invert(1)';
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                }, 1500);
+            }
+        ];
+
+        let effectIndex = 0;
+
+        function onScroll() {
+            lastScrollY = window.scrollY;
+
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    if (lastScrollY > 500) {
+                        effectIndex = (effectIndex + 1) % scrollEffects.length;
+                        scrollEffects[effectIndex]();
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
     </script>
 </body>
 </html>
