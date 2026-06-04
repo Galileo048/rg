@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON CHAOS — Luxury Abstraction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #E8D5A3;
+            --dark: #0A0A0A;
+            --darker: #050505;
+            --cream: #F5F0E8;
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-strong: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--darker);
+            color: #FFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        /* ===== GLASS MIXIN ===== */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .glass-strong {
+            background: var(--glass-strong);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== NAV ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            padding: 10px 24px;
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            font-size: 0.7rem !important;
+            letter-spacing: 0.15em !important;
+            transition: all 0.3s !important;
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--dark) !important; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 50%, rgba(201, 169, 110, 0.05) 0%, transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(3deg) scale(1.05); }
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            padding: 8px 20px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.4);
+            max-width: 480px;
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+            font-weight: 200;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .btn-primary {
+            padding: 16px 40px;
+            background: var(--gold);
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-ghost {
+            padding: 16px 40px;
+            background: transparent;
+            color: rgba(255,255,255,0.6);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.15);
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto;
+            opacity: 0.4;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+        .section-desc {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.4);
+            max-width: 500px;
+            margin-bottom: 60px;
+            font-weight: 200;
+        }
+
+        /* ===== PRODUCT SHOWCASE ===== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 3/4;
+        }
+        .product-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .product-bg { transform: scale(1.08); }
+        .product-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+        .product-tag {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .product-price {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 300;
+        }
+        .product-card::after {
+            content: 'VIEW';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s;
+        }
+        .product-card:hover::after { opacity: 1; transform: translateY(0); }
+
+        /* ===== STORYTELLING ===== */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .story-visual {
+            aspect-ratio: 4/5;
+            position: relative;
+            overflow: hidden;
+        }
+        .story-visual-inner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+        }
+        .story-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255,255,255,0.03);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .story-text {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.8;
+            font-weight: 200;
+        }
+
+        /* ===== VALUES ===== */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+        }
+        .value-card {
+            padding: 40px 24px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .value-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .value-card:hover::before { opacity: 1; }
+        .value-card:hover { background: var(--glass-strong); }
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .value-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .value-desc {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+            line-height: 1.6;
+            font-weight: 200;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+        .testimonial-card {
+            padding: 40px 30px;
+            transition: all 0.4s;
+        }
+        .testimonial-card:hover { background: var(--glass); }
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: rgba(255,255,255,0.7);
+        }
+        .testimonial-author {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+        }
+        .testimonial-role {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.25);
+            margin-top: 4px;
+        }
+
+        /* ===== MEMBERSHIP CTA ===== */
+        .cta-section {
+            padding: 160px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.08) 0%, transparent 60%);
+        }
+        .cta-glass {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 80px 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+            z-index: 1;
+        }
+        .cta-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            padding: 8px 20px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            margin-bottom: 32px;
+        }
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+        .cta-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 40px;
+            font-weight: 200;
+        }
+        .cta-perks {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .cta-perk {
+            text-align: center;
+        }
+        .cta-perk-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .cta-perk-label {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+        .cta-input-row {
+            display: flex;
+            gap: 0;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .cta-input {
+            flex: 1;
+            padding: 14px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-right: none;
+            color: #FFF;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 300;
+            outline: none;
+        }
+        .cta-input::placeholder { color: rgba(255,255,255,0.2); }
+        .cta-input:focus { border-color: var(--gold); }
+        .cta-submit {
+            padding: 14px 28px;
+            background: var(--gold);
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cta-submit:hover { background: var(--gold-light); }
+        .cta-note {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.2);
+            margin-top: 16px;
+        }
+
+        /* ===== MARQUEE ===== */
+        .luxury-marquee {
+            padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .luxury-marquee-inner {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: rgba(255,255,255,0.15);
+            animation: lmarquee 30s linear infinite;
+        }
+        .luxury-marquee-inner span { color: var(--gold); margin: 0 40px; }
+        @keyframes lmarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 60px 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .footer-desc {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.25);
+            line-height: 1.7;
+            max-width: 300px;
+            font-weight: 200;
+        }
+        .footer-col h4 {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 16px;
+        }
+        .footer-col a {
+            display: block;
+            text-decoration: none;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            font-weight: 300;
+            padding: 4px 0;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.15);
+        }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { text-decoration: none; color: rgba(255,255,255,0.15); transition: color 0.3s; }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ===== DESIGN NOTE ===== */
+        .design-note {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 20px;
+            max-width: 260px;
+            z-index: 200;
+            font-size: 0.72rem;
+        }
+        .design-note h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .design-note ul { list-style: none; }
+        .design-note ul li {
+            padding: 2px 0;
+            color: rgba(255,255,255,0.35);
+            font-weight: 300;
+        }
+        .design-note ul li::before {
+            content: "/ ";
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .product-grid { grid-template-columns: 1fr 1fr; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .story-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+            .cta-perks { flex-direction: column; gap: 20px; }
+        }
+        @media (max-width: 600px) {
+            .navbar { padding: 16px 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 100px 20px 80px; }
+            .section { padding: 80px 20px; }
+            .product-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr; }
+            .cta-glass { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+    <div class="logo">MAISON CHAOS</div>
+    <ul class="nav-links">
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="index.html" class="nav-cta">Exit Luxury</a></li>
+    </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">Est. 2024 — Exclusive Collection</div>
+    <h1>The Art of<br><em>Beautiful</em> Chaos</h1>
+    <p class="hero-sub">Where luxury meets absurdity. A curated experience for those who appreciate the finer things in beautiful disorder.</p>
+    <div class="hero-actions">
+        <button class="btn-primary">Explore Collection</button>
+        <button class="btn-ghost">Our Story</button>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="luxury-marquee">
+    <div class="luxury-marquee-inner">
+        CRAFTED WITH PURPOSE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEYOND ORDINARY <span>◈</span> ABSTRACT LUXURY <span>◈</span> TIMELESS DESIGN <span>◈</span>
+        CRAFTED WITH PURPOSE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEYOND ORDINARY <span>◈</span> ABSTRACT LUXURY <span>◈</span> TIMELESS DESIGN <span>◈</span>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="collection">
+    <div class="section-label">The Collection</div>
+    <h2 class="section-title">Curated Pieces</h2>
+    <p class="section-desc">Each piece tells a story of chaos refined into elegance. Limited editions, unlimited absurdity.</p>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">Limited Edition</div>
+                <div class="product-name">The Existential Watch</div>
+                <div class="product-price">$ 12,800</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #2d1b3d 0%, #1a1a2e 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">Artisan Crafted</div>
+                <div class="product-name">Void Perfume</div>
+                <div class="product-price">$ 4,200</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #1a2a1a 0%, #0a1a0a 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">Signature</div>
+                <div class="product-name">Chaos Clutch</div>
+                <div class="product-price">$ 8,500</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #2a1a1a 0%, #1a0a0a 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">New Arrival</div>
+                <div class="product-name">Absurdity Ring</div>
+                <div class="product-price">$ 6,900</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">Exclusive</div>
+                <div class="product-name">Nihilist Necklace</div>
+                <div class="product-price">$ 15,600</div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-bg" style="background: linear-gradient(135deg, #1f1a2e 0%, #0f0a1e 100%);"></div>
+            <div class="product-overlay glass">
+                <div class="product-tag">Collector's Item</div>
+                <div class="product-name">Philosopher's Frame</div>
+                <div class="product-price">$ 3,400</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STORYTELLING -->
+<section class="section" id="story">
+    <div class="section-label">Our Story</div>
+    <div class="story-grid">
+        <div>
+            <div class="story-num">01</div>
+            <h3 class="story-title">Born from Disorder</h3>
+            <p class="story-text">In 2024, a designer looked at the chaos of the internet and saw not noise, but potential. MAISON CHAOS was founded on a single belief: the most beautiful things emerge from the most unpredictable circumstances.</p>
+        </div>
+        <div class="story-visual glass-strong">
+            <div class="story-visual-inner">◆</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+    <div class="story-grid" style="direction: rtl;">
+        <div style="direction: ltr;">
+            <div class="story-num">02</div>
+            <h3 class="story-title">Refined Absurdity</h3>
+            <p class="story-text">Every piece in our collection undergoes a rigorous process: first, we embrace the chaos. Then, we distill it. The result is luxury that speaks to those who understand that meaning is what you make of it.</p>
+        </div>
+        <div class="story-visual glass-strong" style="direction: ltr;">
+            <div class="story-visual-inner">◇</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section">
+    <div class="story-grid">
+        <div>
+            <div class="story-num">03</div>
+            <h3 class="story-title">Your Invitation</h3>
+            <p class="story-text">We don't mass produce. We don't compromise. Each piece is made for someone who sees the world differently — someone who finds beauty in the breakdown and elegance in the unexpected.</p>
+        </div>
+        <div class="story-visual glass-strong">
+            <div class="story-visual-inner">○</div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" id="values">
+    <div class="section-label">Brand Values</div>
+    <h2 class="section-title">What We Stand For</h2>
+    <p class="section-desc">Principles that guide every stitch, every pixel, every moment of beautiful chaos.</p>
+    <div class="values-grid">
+        <div class="value-card glass">
+            <span class="value-icon">◆</span>
+            <div class="value-title">Craftsmanship</div>
+            <div class="value-desc">Every detail obsessively considered. Every flaw intentionally placed.</div>
+        </div>
+        <div class="value-card glass">
+            <span class="value-icon">◇</span>
+            <div class="value-title">Exclusivity</div>
+            <div class="value-desc">Not for everyone. And that's exactly the point.</div>
+        </div>
+        <div class="value-card glass">
+            <span class="value-icon">○</span>
+            <div class="value-title">Sustainability</div>
+            <div class="value-desc">Beautiful things should last. Especially beautiful chaos.</div>
+        </div>
+        <div class="value-card glass">
+            <span class="value-icon">△</span>
+            <div class="value-title">Innovation</div>
+            <div class="value-desc">Breaking rules with precision since 2024.</div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">What They Say</h2>
+    <p class="section-desc">Voices from those who understand the language of luxury chaos.</p>
+    <div class="testimonial-grid">
+        <div class="testimonial-card glass">
+            <div class="testimonial-quote">"I bought the Existential Watch. Now I question time itself. Worth every penny."</div>
+            <div class="testimonial-author">Alexandra Chen</div>
+            <div class="testimonial-role">Art Director, Tokyo</div>
+        </div>
+        <div class="testimonial-card glass">
+            <div class="testimonial-quote">"The Void Perfume smells like nothing. And yet, it smells like everything I've ever wanted."</div>
+            <div class="testimonial-author">Marcus Webb</div>
+            <div class="testimonial-role">Philosopher, Berlin</div>
+        </div>
+        <div class="testimonial-card glass">
+            <div class="testimonial-quote">"My friends say I'm crazy for spending this much. But they don't understand the art of beautiful chaos."</div>
+            <div class="testimonial-author">Yuki Tanaka</div>
+            <div class="testimonial-role">Collector, Singapore</div>
+        </div>
+    </div>
+</section>
+
+<!-- MEMBERSHIP CTA -->
+<section class="cta-section" id="membership">
+    <div class="cta-glass">
+        <div class="cta-badge">Exclusive Access</div>
+        <h2 class="cta-title">Join the Inner Circle</h2>
+        <p class="cta-desc">Members receive early access, limited editions, and invitations to private events. Because chaos is better shared.</p>
+        <div class="cta-perks">
+            <div class="cta-perk">
+                <div class="cta-perk-num">24h</div>
+                <div class="cta-perk-label">Early Access</div>
+            </div>
+            <div class="cta-perk">
+                <div class="cta-perk-num">∞</div>
+                <div class="cta-perk-label">Possibilities</div>
+            </div>
+            <div class="cta-perk">
+                <div class="cta-perk-num">0</div>
+                <div class="cta-perk-label">Regrets</div>
+            </div>
+        </div>
+        <div class="cta-input-row">
+            <input type="email" class="cta-input" id="cta-email" placeholder="Enter your email">
+            <button class="cta-submit" id="cta-submit">Request</button>
+        </div>
+        <div class="cta-note">By requesting, you agree to embrace beautiful chaos.</div>
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="luxury-marquee">
+    <div class="luxury-marquee-inner">
+        MAISON CHAOS <span>◈</span> LUXURY REDEFINED <span>◈</span> ABSTRACT ELEGANCE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEAUTIFUL DISORDER <span>◈</span>
+        MAISON CHAOS <span>◈</span> LUXURY REDEFINED <span>◈</span> ABSTRACT ELEGANCE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEAUTIFUL DISORDER <span>◈</span>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">MAISON CHAOS</div>
+            <div class="footer-desc">Where luxury meets absurdity. A curated experience for those who appreciate the finer things in beautiful disorder.</div>
+        </div>
+        <div class="footer-col">
+            <h4>Collection</h4>
+            <a href="#">Watches</a>
+            <a href="#">Fragrances</a>
+            <a href="#">Accessories</a>
+            <a href="#">Art</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+            <a href="#">Returns</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div>© 2024 MAISON CHAOS. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="index.html">Exit to Chaos</a>
+            <a href="minimal.html">Minimal Escape</a>
+        </div>
+    </div>
+</footer>
+
+<!-- DESIGN NOTE -->
+<div class="design-note">
+    <h4>Liquid Glass</h4>
+    <ul>
+        <li>backdrop-filter: blur(40px)</li>
+        <li>rgba backgrounds for depth</li>
+        <li>Playfair Display serif</li>
+        <li>Gold accent #C9A96E</li>
+        <li>Glass morphism cards</li>
+    </ul>
+</div>
+
+<script>
+    // ===== CTA FORM =====
+    const ctaSubmit = document.getElementById('cta-submit');
+    const ctaEmail = document.getElementById('cta-email');
+
+    ctaSubmit.addEventListener('click', function() {
+        const email = ctaEmail.value.trim();
+        if (!email) {
+            alert('Please enter your email. Or don\'t. We respect your chaos.');
+            return;
+        }
+        if (!email.includes('@')) {
+            alert('That doesn\'t look like an email. But then again, what IS an email?');
+            return;
+        }
+        ctaSubmit.textContent = 'WELCOME ✓';
+        ctaSubmit.style.background = '#2d8a4e';
+        ctaEmail.value = '';
+        ctaEmail.placeholder = 'You\'re in. Beautiful chaos awaits.';
+        ctaEmail.disabled = true;
+    });
+
+    // ===== PRODUCT HOVER EFFECT =====
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.querySelector('.product-overlay').style.background = 'rgba(0,0,0,0.8)';
+        });
+        card.addEventListener('mouseleave', function() {
+            this.querySelector('.product-overlay').style.background = '';
+        });
+    });
+
+    // ===== SCROLL REVEAL =====
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section-title, .section-desc, .product-card, .value-card, .testimonial-card, .story-num, .story-title, .story-text').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s, transform 0.8s';
+        observer.observe(el);
+    });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // ===== HERO BUTTONS =====
+    document.querySelector('.hero-actions .btn-primary').addEventListener('click', function() {
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.querySelector('.hero-actions .btn-ghost').addEventListener('click', function() {
+        document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ===== PARALLAX GLOW =====
+    document.addEventListener('mousemove', function(e) {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        document.querySelector('.hero::before')
+        document.documentElement.style.setProperty('--mx', x);
+        document.documentElement.style.setProperty('--my', y);
+    });
+</script>
+</body>
+</html>
