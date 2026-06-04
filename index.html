@@ -1226,6 +1226,50 @@
         </div>
     </section>
 
+    <!-- KONAMI CODE HINT -->
+    <section class="section" style="text-align:center;padding:40px;">
+        <div style="font-size:12px;color:#666;letter-spacing:2px;">↑ ↑ ↓ ↓ ← → ← → B A</div>
+        <div style="font-size:11px;color:#999;margin-top:8px;">（试试看会发生什么）</div>
+    </section>
+
+    <!-- LOADING SIMULATION -->
+    <section class="section">
+        <span class="section-title">加载中... // Loading</span>
+        <div style="max-width:600px;">
+            <div style="height:8px;background:#333;margin-bottom:12px;">
+                <div id="fake-load" style="height:100%;background:var(--red);width:0%;transition:width 0.3s;"></div>
+            </div>
+            <div id="fake-load-text" style="font-size:13px;color:#666;">正在初始化混沌引擎...</div>
+        </div>
+    </section>
+
+    <!-- ABSTRACT RANKING -->
+    <section class="section">
+        <span class="section-title">抽象排行榜 // Chaos Ranking</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
+            <div style="border-right:var(--border);border-bottom:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;margin-bottom:4px;">#1 最抽象</div>
+                <div style="font-size:18px;font-weight:900;">这个网站</div>
+                <div style="font-size:12px;color:var(--red);">抽象指数: 9999</div>
+            </div>
+            <div style="border-bottom:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;margin-bottom:4px;">#2</div>
+                <div style="font-size:18px;font-weight:900;">互联网本身</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 8888</div>
+            </div>
+            <div style="border-right:var(--border);padding:20px;">
+                <div style="font-size:12px;color:#666;margin-bottom:4px;">#3</div>
+                <div style="font-size:18px;font-weight:900;">你的浏览器历史</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 7777</div>
+            </div>
+            <div style="padding:20px;">
+                <div style="font-size:12px;color:#666;margin-bottom:4px;">#4</div>
+                <div style="font-size:18px;font-weight:900;">你的朋友圈</div>
+                <div style="font-size:12px;color:#999;">抽象指数: 6666</div>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">CHAOS<span>.</span></div>
@@ -1776,6 +1820,41 @@
         document.getElementById('mirror-btn').addEventListener('click', function() {
             document.body.style.transform = document.body.style.transform === 'scaleX(-1)' ? '' : 'scaleX(-1)';
             this.textContent = this.textContent === '镜像' ? '还原' : '镜像';
+        });
+
+        // ===== FAKE LOADING BAR =====
+        const fakeLoad = document.getElementById('fake-load');
+        const fakeLoadText = document.getElementById('fake-load-text');
+        const loadMsgs = ['正在初始化混沌引擎...','正在加载抽象模块...','正在编译荒诞代码...','正在连接虚空服务器...','正在渲染无意义画面...','正在计算薛定谔的进度条...','即将完成...永远不会...'];
+        let loadProgress = 0;
+        function updateLoad() {
+            loadProgress += Math.random() * 8 + 1;
+            if (loadProgress > 92) loadProgress = 92 - Math.random() * 15;
+            fakeLoad.style.width = loadProgress + '%';
+            fakeLoadText.textContent = loadMsgs[Math.floor(Math.random() * loadMsgs.length)] + ' ' + Math.floor(loadProgress) + '%';
+        }
+        setInterval(updateLoad, 1800);
+
+        // ===== KONAMI CODE =====
+        let konamiSequence = [];
+        const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+        document.addEventListener('keydown', function(e) {
+            konamiSequence.push(e.key);
+            if (konamiSequence.length > 10) konamiSequence.shift();
+            if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
+                for (let i = 0; i < 100; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.textContent = ['🎉','🎊','✨','🌟','💥','🔥'][Math.floor(Math.random()*6)];
+                    confetti.style.cssText = 'position:fixed;top:-20px;left:'+Math.random()*100+'%;font-size:'+Math.floor(Math.random()*20+16)+'px;z-index:99999;pointer-events:none;';
+                    document.body.appendChild(confetti);
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: 'translateY(110vh) rotate(' + Math.random()*720 + 'deg)', opacity: 0 }
+                    ], { duration: 2000 + Math.random() * 3000, easing: 'ease-out' }).onfinish = () => confetti.remove();
+                }
+                alert('🎉 KONAMI CODE!\n\n你解锁了混沌终极形态！\n\n奖励：一张虚拟奖状\n编号: #' + Math.floor(Math.random()*99999));
+                konamiSequence = [];
+            }
         });
 
         // ===== FOOTER =====
