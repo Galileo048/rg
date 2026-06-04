@@ -133,6 +133,7 @@
         .design-note ul li::before { content: "/ "; color: var(--cyan); font-weight: 700; }
 
         @keyframes glitch { 0% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(2px, -2px); } 100% { transform: translate(0); } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
         @media (max-width: 900px) {
             .hero { grid-template-columns: 1fr; }
@@ -363,6 +364,149 @@
     </div>
 </section>
 
+<!-- ===== 以下為抽象詐騙廣告 ===== -->
+
+<!-- FLASH SALE -->
+<section class="section" style="background:linear-gradient(135deg,rgba(239,68,68,0.1),rgba(245,158,11,0.1));margin:0;max-width:100%;padding:60px 40px;">
+    <div style="max-width:1100px;margin:0 auto;text-align:center;">
+        <div style="display:inline-block;padding:6px 16px;background:rgba(239,68,68,0.15);color:var(--red);border-radius:20px;font-size:0.72rem;font-weight:700;margin-bottom:16px;animation:pulse 1s infinite;">🔥 限时优惠 — 仅剩 00:03:27</div>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:8px;">充值翻倍！充100送1000！</h2>
+        <p style="color:var(--text-sub);margin-bottom:24px;">前100名充值用户可获得10倍收益！错过再等一万年！</p>
+        <div style="display:flex;gap:12px;justify-content:center;">
+            <button onclick="toast('🎉 充值成功！您的100 VOID已变成1000 VOID！（假的）')" style="padding:12px 28px;background:var(--red);color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">立即充值</button>
+            <button onclick="toast('倒计时已重置。又多了3分钟。但优惠还是假的。')" style="padding:12px 28px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">延长优惠</button>
+        </div>
+    </div>
+</section>
+
+<!-- VIP LADDER -->
+<section class="section">
+    <div class="section-label">VIP等级</div>
+    <h2 class="section-title">充值越多，等级越高</h2>
+    <p class="section-desc">等级越高，特权越多。但特权全部都是假的。</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+        <div class="glass" style="padding:24px;text-align:center;border:2px solid transparent;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:8px;">🥉</div>
+            <div style="font-weight:700;margin-bottom:4px;">铜牌韭菜</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">充值 ≥ 0 VOID</div>
+            <div style="font-size:0.65rem;color:var(--green);margin-top:8px;">特权：看广告</div>
+        </div>
+        <div class="glass" style="padding:24px;text-align:center;border:2px solid transparent;transition:all 0.3s;" onmouseover="this.style.borderColor='#C0C0C0'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:8px;">🥈</div>
+            <div style="font-weight:700;margin-bottom:4px;">银牌韭菜</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">充值 ≥ 100 VOID</div>
+            <div style="font-size:0.65rem;color:#C0C0C0;margin-top:8px;">特权：看更多广告</div>
+        </div>
+        <div class="glass" style="padding:24px;text-align:center;border:2px solid transparent;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--cyan)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:8px;">🥇</div>
+            <div style="font-weight:700;margin-bottom:4px;">金牌韭菜</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">充值 ≥ 1000 VOID</div>
+            <div style="font-size:0.65rem;color:var(--cyan);margin-top:8px;">特权：看高清广告</div>
+        </div>
+        <div class="glass" style="padding:24px;text-align:center;border:2px solid transparent;transition:all 0.3s;" onmouseover="this.style.borderColor='var(--red)'" onmouseout="this.style.borderColor='transparent'">
+            <div style="font-size:2rem;margin-bottom:8px;">💎</div>
+            <div style="font-weight:700;margin-bottom:4px;">钻石韭菜</div>
+            <div style="font-size:0.7rem;color:var(--text-sub);">充值 ≥ 10000 VOID</div>
+            <div style="font-size:0.65rem;color:var(--red);margin-top:8px;">特权：被割得更快</div>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTMENT RETURNS -->
+<section class="section" style="background:rgba(16,185,129,0.05);margin:0;max-width:100%;">
+    <div style="max-width:1100px;margin:0 auto;">
+        <div class="section-label" style="color:var(--green);">投资回报</div>
+        <h2 class="section-title">今日收益</h2>
+        <p style="color:var(--text-sub);margin-bottom:32px;">实时显示你的投资回报（数字是随机生成的）。</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+            <div class="glass" style="padding:30px;text-align:center;">
+                <div style="font-size:0.7rem;color:var(--text-sub);margin-bottom:8px;">BTC 存款收益</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--green);" id="fake-btc">+0.00%</div>
+                <div style="font-size:0.6rem;color:var(--text-sub);margin-top:4px;">年化收益率</div>
+            </div>
+            <div class="glass" style="padding:30px;text-align:center;">
+                <div style="font-size:0.7rem;color:var(--text-sub);margin-bottom:8px;">VOID 流动性挖矿</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--green);" id="fake-void">+0.00%</div>
+                <div style="font-size:0.6rem;color:var(--text-sub);margin-top:4px;">每日收益</div>
+            </div>
+            <div class="glass" style="padding:30px;text-align:center;">
+                <div style="font-size:0.7rem;color:var(--text-sub);margin-bottom:8px;">质押奖励</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--green);" id="fake-stake">+0.00%</div>
+                <div style="font-size:0.6rem;color:var(--text-sub);margin-top:4px;">预计回报</div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:24px;">
+            <button onclick="toast('💡 小贴士：所有收益都是随机数。包括这个提示。')" style="padding:10px 24px;background:var(--green);color:var(--bg);border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:0.8rem;">查看收益详情</button>
+        </div>
+    </div>
+</section>
+
+<!-- FAKE TESTIMONIALS -->
+<section class="section">
+    <div class="section-label">用户评价</div>
+    <h2 class="section-title">他们都在用</h2>
+    <p class="section-desc">以下评价全部来自真实用户。或者不是。反正你也不知道。</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div class="glass" style="padding:24px;">
+            <div style="font-size:0.85rem;line-height:1.6;margin-bottom:12px;color:rgba(255,255,255,0.7);">「充了100VOID，第二天变成了1000VOID！虽然我不太确定这些VOID能干什么，但我很开心！」</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:32px;height:32px;background:var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;">🐱</div>
+                <div>
+                    <div style="font-size:0.75rem;font-weight:600;">韭菜小明</div>
+                    <div style="font-size:0.65rem;color:var(--text-sub);">金牌韭菜 · 已被割3次</div>
+                </div>
+            </div>
+        </div>
+        <div class="glass" style="padding:24px;">
+            <div style="font-size:0.85rem;line-height:1.6;margin-bottom:12px;color:rgba(255,255,255,0.7);">「虚空链的客服回覆速度很快。虽然他们每次回覆的内容都不一样，而且都没有解决我的问题。」</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:32px;height:32px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;">🐸</div>
+                <div>
+                    <div style="font-size:0.75rem;font-weight:600;">韭菜小红</div>
+                    <div style="font-size:0.65rem;color:var(--text-sub);">银牌韭菜 · 已被割7次</div>
+                </div>
+            </div>
+        </div>
+        <div class="glass" style="padding:24px;">
+            <div style="font-size:0.85rem;line-height:1.6;margin-bottom:12px;color:rgba(255,255,255,0.7);">「我已经把全部身家都充进去了。现在我是钻石韭菜了。虽然我不知道钻石韭菜是什么意思，但我感觉自己很高级。」</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <div style="width:32px;height:32px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;">🤡</div>
+                <div>
+                    <div style="font-size:0.75rem;font-weight:600;">韭菜大佬</div>
+                    <div style="font-size:0.65rem;color:var(--text-sub);">钻石韭菜 · 已被割∞次</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SCAM WHEEL -->
+<section class="section" style="text-align:center;">
+    <div class="section-label">幸运转盘</div>
+    <h2 class="section-title">转一转，赢大奖</h2>
+    <p class="section-desc" style="margin-left:auto;margin-right:auto;">100%中奖！奖品包括：VOID、更多VOID、以及无限VOID。</p>
+    <div style="display:inline-block;position:relative;margin-bottom:24px;">
+        <div id="wheel" style="width:200px;height:200px;border-radius:50%;border:4px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform 3s cubic-bezier(0.17,0.67,0.12,0.99);cursor:pointer;background:conic-gradient(var(--cyan) 0deg 90deg, var(--purple) 90deg 180deg, var(--green) 180deg 270deg, #F59E0B 270deg 360deg);" onclick="spinWheel()">🎰</div>
+        <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid var(--red);"></div>
+    </div>
+    <div id="wheel-result" style="font-size:1rem;font-weight:700;min-height:30px;color:var(--cyan);"></div>
+</section>
+
+<!-- URGENT NOTIFICATION -->
+<div id="scam-popup" style="display:none;position:fixed;bottom:24px;left:24px;right:24px;max-width:400px;background:rgba(9,9,11,0.95);backdrop-filter:blur(20px);border:1px solid var(--red);border-radius:12px;padding:20px;z-index:2000;animation:slideUp 0.3s ease-out;">
+    <div style="display:flex;align-items:flex-start;gap:12px;">
+        <div style="font-size:1.5rem;">🚨</div>
+        <div style="flex:1;">
+            <div style="font-weight:700;margin-bottom:4px;color:var(--red);">紧急通知</div>
+            <div style="font-size:0.82rem;color:var(--text-sub);line-height:1.5;" id="scam-text"></div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+                <button onclick="toast('🎉 已加入！您的VOID即将翻倍！（并不会）');this.closest('#scam-popup').style.display='none'" style="padding:8px 16px;background:var(--red);color:#FFF;border:none;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;">立即参与</button>
+                <button onclick="this.closest('#scam-popup').style.display='none'" style="padding:8px 16px;background:transparent;color:var(--text-sub);border:1px solid rgba(255,255,255,0.1);border-radius:6px;font-size:0.75rem;cursor:pointer;">下次再说</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div>© 2024 虚空链. 保留一切权利（其实没有权利）。</div>
@@ -395,6 +539,59 @@
         t.classList.add('show');
         setTimeout(() => t.classList.remove('show'), 2500);
     }
+
+    // ===== FAKE INVESTMENT RETURNS =====
+    function updateReturns() {
+        document.getElementById('fake-btc').textContent = '+' + (Math.random() * 50 + 5).toFixed(2) + '%';
+        document.getElementById('fake-void').textContent = '+' + (Math.random() * 200 + 10).toFixed(2) + '%';
+        document.getElementById('fake-stake').textContent = '+' + (Math.random() * 100 + 3).toFixed(2) + '%';
+    }
+    setInterval(updateReturns, 2000);
+
+    // ===== LUCKY WHEEL =====
+    const wheelPrizes = ['100 VOID', '1000 VOID', '∞ VOID', '0 VOID', '-100 VOID', '谢谢参与', '再来一次', '你的VOID已丢失'];
+    let spinning = false;
+    function spinWheel() {
+        if (spinning) return;
+        spinning = true;
+        const wheel = document.getElementById('wheel');
+        const result = document.getElementById('wheel-result');
+        const prize = wheelPrizes[Math.floor(Math.random() * wheelPrizes.length)];
+        const spins = 5 + Math.floor(Math.random() * 5);
+        const deg = spins * 360 + Math.floor(Math.random() * 360);
+        wheel.style.transform = 'rotate(' + deg + 'deg)';
+        result.textContent = '旋转中...';
+        setTimeout(() => {
+            result.textContent = '🎉 恭喜你获得了：' + prize;
+            if (prize === '0 VOID' || prize === '-100 VOID' || prize === '谢谢参与' || prize === '你的VOID已丢失') {
+                result.style.color = 'var(--red)';
+            } else {
+                result.style.color = 'var(--green)';
+            }
+            spinning = false;
+            wheel.style.transition = 'none';
+            wheel.style.transform = 'rotate(0deg)';
+            setTimeout(() => { wheel.style.transition = 'transform 3s cubic-bezier(0.17,0.67,0.12,0.99)'; }, 50);
+        }, 3000);
+    }
+
+    // ===== SCAM POPUP =====
+    const scamTexts = [
+        '🔥 恭喜您被选为幸运用户！立即充值可获得100倍收益！',
+        '⚡ 限时福利！今天充值VOID可免费获得一枚NFT！（NFT是一张白图）',
+        '💎 您的钱包余额不足！充值100VOID即可解锁VIP功能！',
+        '🚨 紧急！您的VOID即将过期！立即充值延长有效期！',
+        '🎯 您已获得「钻石韭菜」资格！充值即可领取专属徽章！',
+        '💰 系统检测到您很穷！充值可立即变富！（大概）',
+        '🌟 恭喜！您是第10000位幸运用户！充值立减0.0001VOID！'
+    ];
+    function showScam() {
+        const popup = document.getElementById('scam-popup');
+        document.getElementById('scam-text').textContent = scamTexts[Math.floor(Math.random() * scamTexts.length)];
+        popup.style.display = 'block';
+    }
+    setTimeout(showScam, 5000);
+    setInterval(showScam, 30000);
 
     // ===== WRONG TICKER =====
     const tickerData = [
