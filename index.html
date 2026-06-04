@@ -605,6 +605,60 @@
         <button class="qr-close-btn" id="qr-close-btn">关闭</button>
     </div>
 
+    <!-- MEME WALL -->
+    <section class="section">
+        <span class="section-title">互联网文化遗产 // Internet Heritage</span>
+        <div class="meme-wall">
+            <!-- 科比 -->
+            <div class="meme-card">
+                <span class="meme-emoji">🏀</span>
+                <div class="meme-name">科比·布莱恩特</div>
+                <div class="meme-quote">"你见过凌晨四点的洛杉矶吗？"</div>
+                <div class="meme-hidden">MAMBA OUT 🐍</div>
+            </div>
+
+            <!-- 张雪峰 -->
+            <div class="meme-card">
+                <span class="meme-emoji">📚</span>
+                <div class="meme-name">张雪峰</div>
+                <div class="meme-quote">"你如果不好好上学，你就只能上北大。"</div>
+                <div class="meme-hidden">这句是我编的 🎓</div>
+            </div>
+
+            <!-- 孙笑川 -->
+            <div class="meme-card">
+                <span class="meme-emoji">🐕</span>
+                <div class="meme-name">孙笑川</div>
+                <div class="meme-quote">"带带弟弟，带带弟弟。"</div>
+                <div class="meme-hidden">狗头保命 🐶</div>
+            </div>
+
+            <!-- 周杰伦 -->
+            <div class="meme-card">
+                <span class="meme-emoji">🎤</span>
+                <div class="meme-name">周杰伦</div>
+                <div class="meme-quote">"哎呦，不错哦。"</div>
+                <div class="meme-hidden">但这个网站不不错 🎵</div>
+            </div>
+
+            <!-- 李云龙 -->
+            <div class="meme-card">
+                <span class="meme-emoji">⚔️</span>
+                <div class="meme-name">李云龙</div>
+                <div class="meme-quote">"二营长，你他娘的意大利炮呢？"</div>
+                <div class="meme-hidden">开炮！💥</div>
+            </div>
+
+            <!-- 达芬奇 -->
+            <div class="meme-card">
+                <span class="meme-emoji">🎨</span>
+                <div class="meme-name">达芬奇</div>
+                <div class="meme-quote">"Simplicity is the ultimate sophistication."</div>
+                <div class="meme-hidden">这个网站显然不懂这句话 🤷</div>
+            </div>
+        </div>
+    </section>
+
     <script>
         // ===== HERO SECTION =====
         const heroSubtitles = [
@@ -703,6 +757,17 @@
             qrCode.querySelector('.qr-pattern').style.background =
                 'repeating-conic-gradient(#999 0% 25%, #ccc 0% 50%) 50% / 20px 20px';
             qrCode.querySelector('.qr-pattern').style.opacity = '0.5';
+        });
+
+        // ===== MEME WALL =====
+        const memeCards = document.querySelectorAll('.meme-card');
+        memeCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 500);
+            });
         });
     </script>
 </body>
