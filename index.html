@@ -577,6 +577,34 @@
         <button class="hero-btn" id="hero-btn">进入混沌 →</button>
     </section>
 
+    <!-- QR CODE -->
+    <section class="qr-section" id="qr">
+        <div class="qr-left">
+            <span class="section-title">捐款通道</span>
+            <h2 class="qr-title">扫码支持<br>站长吃饭</h2>
+            <p class="qr-desc">
+                您的每一分钱都将用于购买服务器和咖啡。<br>
+                当然，也可能是奶茶。或者薯片。
+            </p>
+            <p class="qr-desc" style="font-size: 14px; color: #666;">
+                ⚠️ 警告：此二维码可能导致您的财产损失（理论上）
+            </p>
+        </div>
+        <div class="qr-right">
+            <div class="qr-code" id="qr-code">
+                <div class="qr-pattern"></div>
+            </div>
+            <p class="qr-label">扫码付款 // SCAN TO PAY</p>
+        </div>
+    </section>
+
+    <!-- QR RESULT OVERLAY -->
+    <div class="qr-result" id="qr-result">
+        <div class="qr-result-text" id="qr-result-text"></div>
+        <div class="qr-result-sub" id="qr-result-sub"></div>
+        <button class="qr-close-btn" id="qr-close-btn">关闭</button>
+    </div>
+
     <script>
         // ===== HERO SECTION =====
         const heroSubtitles = [
@@ -603,6 +631,78 @@
                 document.body.style.animation = '';
                 alert('你点击了按钮。但什么也不会发生。');
             }, 500);
+        });
+
+        // ===== QR CODE SECTION =====
+        const qrCode = document.getElementById('qr-code');
+        const qrResult = document.getElementById('qr-result');
+        const qrResultText = document.getElementById('qr-result-text');
+        const qrResultSub = document.getElementById('qr-result-sub');
+        const qrCloseBtn = document.getElementById('qr-close-btn');
+
+        const qrOutcomes = [
+            {
+                text: '付款成功！¥0.01',
+                sub: '操作失败：余额不足（你的余额是 ¥0.00）',
+                delay: 1500
+            },
+            {
+                text: '正在处理...',
+                sub: '系统繁忙，请稍后再试（其实永远不会好）',
+                delay: 3000
+            },
+            {
+                text: '恭喜你成为第10000位扫码用户！',
+                sub: '假的。你是第 ' + Math.floor(Math.random() * 100 + 1) + ' 位。',
+                delay: 2000
+            },
+            {
+                text: '⏳',
+                sub: '正在连接银行...连接超时：银行说不认识你',
+                delay: 5000
+            },
+            {
+                text: '你真的扫了？？？',
+                sub: '我是认真的。你真的扫了这个二维码。',
+                delay: 0
+            },
+            {
+                text: '正在验证身份...',
+                sub: '验证失败：系统检测到你不是人类（恭喜）',
+                delay: 4000
+            }
+        ];
+
+        let lastOutcome = -1;
+
+        qrCode.addEventListener('click', function() {
+            let outcome;
+            do {
+                outcome = Math.floor(Math.random() * qrOutcomes.length);
+            } while (outcome === lastOutcome);
+            lastOutcome = outcome;
+
+            const o = qrOutcomes[outcome];
+
+            qrResultText.textContent = o.text;
+            qrResultSub.textContent = '';
+            qrResult.classList.add('show');
+
+            if (o.delay > 0) {
+                setTimeout(() => {
+                    qrResultText.textContent = '❌ ' + o.text;
+                    qrResultSub.textContent = o.sub;
+                }, o.delay);
+            } else {
+                qrResultSub.textContent = o.sub;
+            }
+        });
+
+        qrCloseBtn.addEventListener('click', function() {
+            qrResult.classList.remove('show');
+            qrCode.querySelector('.qr-pattern').style.background =
+                'repeating-conic-gradient(#999 0% 25%, #ccc 0% 50%) 50% / 20px 20px';
+            qrCode.querySelector('.qr-pattern').style.opacity = '0.5';
         });
     </script>
 </body>
