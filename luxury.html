@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAISON CHAOS — Luxury Abstraction</title>
+    <title>丗罖鬻嬄 — 液態玻璃奢侈荒诞</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -13,7 +13,6 @@
             --gold-light: #E8D5A3;
             --dark: #0A0A0A;
             --darker: #050505;
-            --cream: #F5F0E8;
             --glass: rgba(255, 255, 255, 0.06);
             --glass-border: rgba(255, 255, 255, 0.08);
             --glass-strong: rgba(255, 255, 255, 0.12);
@@ -28,14 +27,12 @@
             font-weight: 300;
         }
 
-        /* ===== GLASS MIXIN ===== */
         .glass {
             background: var(--glass);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
         }
-
         .glass-strong {
             background: var(--glass-strong);
             backdrop-filter: blur(40px);
@@ -43,619 +40,190 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        /* ===== NAV ===== */
+        /* NAV */
         .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 20px 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: rgba(5, 5, 5, 0.6);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 40px; display: flex; align-items: center; justify-content: space-between;
+            background: rgba(5, 5, 5, 0.6); backdrop-filter: blur(30px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            font-weight: 900;
-            letter-spacing: 0.15em;
-            color: var(--gold);
-        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; letter-spacing: 0.15em; color: var(--gold); }
         .nav-links { display: flex; gap: 32px; list-style: none; }
         .nav-links a {
-            text-decoration: none;
-            color: rgba(255,255,255,0.5);
-            font-size: 0.75rem;
-            font-weight: 400;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            transition: color 0.3s;
+            text-decoration: none; color: rgba(255,255,255,0.5); font-size: 0.75rem;
+            font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s;
         }
         .nav-links a:hover { color: var(--gold); }
-        .nav-cta {
-            padding: 10px 24px;
-            border: 1px solid var(--gold);
-            color: var(--gold) !important;
-            font-size: 0.7rem !important;
-            letter-spacing: 0.15em !important;
-            transition: all 0.3s !important;
-        }
-        .nav-cta:hover { background: var(--gold); color: var(--dark) !important; }
+        .nav-exit { padding: 10px 24px; border: 1px solid var(--gold); color: var(--gold) !important; font-size: 0.7rem !important; transition: all 0.3s !important; }
+        .nav-exit:hover { background: var(--gold); color: var(--dark) !important; }
 
-        /* ===== HERO ===== */
+        /* HERO */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 120px 40px;
-            position: relative;
-            overflow: hidden;
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 120px 40px; position: relative; overflow: hidden;
         }
         .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
             background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
                         radial-gradient(ellipse at 70% 50%, rgba(201, 169, 110, 0.05) 0%, transparent 50%);
             animation: heroGlow 8s ease-in-out infinite alternate;
         }
-        @keyframes heroGlow {
-            0% { transform: rotate(0deg) scale(1); }
-            100% { transform: rotate(3deg) scale(1.05); }
-        }
+        @keyframes heroGlow { 0% { transform: rotate(0deg) scale(1); } 100% { transform: rotate(3deg) scale(1.05); } }
+
         .hero-badge {
-            display: inline-block;
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 40px;
-            position: relative;
-            z-index: 1;
-            padding: 8px 20px;
-            border: 1px solid rgba(201, 169, 110, 0.3);
+            display: inline-block; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.3em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 40px; position: relative; z-index: 1;
+            padding: 8px 20px; border: 1px solid rgba(201, 169, 110, 0.3);
         }
         .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.02em;
-            margin-bottom: 24px;
-            position: relative;
-            z-index: 1;
+            font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900; line-height: 1; letter-spacing: -0.02em; margin-bottom: 24px; position: relative; z-index: 1;
         }
-        .hero h1 em {
-            font-style: italic;
-            color: var(--gold);
-        }
+        .hero h1 em { font-style: italic; color: var(--gold); }
         .hero-sub {
-            font-size: 1.1rem;
-            color: rgba(255,255,255,0.4);
-            max-width: 480px;
-            margin-bottom: 48px;
-            position: relative;
-            z-index: 1;
-            font-weight: 200;
+            font-size: 1.1rem; color: rgba(255,255,255,0.4); max-width: 480px; margin-bottom: 48px;
+            position: relative; z-index: 1; font-weight: 200; line-height: 1.8;
         }
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            position: relative;
-            z-index: 1;
-        }
+        .hero-actions { display: flex; gap: 16px; position: relative; z-index: 1; }
         .btn-primary {
-            padding: 16px 40px;
-            background: var(--gold);
-            color: var(--dark);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-            transition: all 0.4s;
+            padding: 16px 40px; background: var(--gold); color: var(--dark); font-family: 'Inter', sans-serif;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.4s;
         }
         .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
         .btn-ghost {
-            padding: 16px 40px;
-            background: transparent;
-            color: rgba(255,255,255,0.6);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 400;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            border: 1px solid rgba(255,255,255,0.15);
-            cursor: pointer;
-            transition: all 0.4s;
+            padding: 16px 40px; background: transparent; color: rgba(255,255,255,0.6); font-family: 'Inter', sans-serif;
+            font-size: 0.75rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.4s;
         }
         .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-        /* ===== DIVIDER ===== */
-        .divider {
-            width: 60px;
-            height: 1px;
-            background: var(--gold);
-            margin: 0 auto;
-            opacity: 0.4;
-        }
+        /* DIVIDER */
+        .divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto; opacity: 0.4; }
 
-        /* ===== SECTION ===== */
-        .section {
-            padding: 120px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .section-label {
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 16px;
-        }
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 20px;
-            max-width: 600px;
-        }
-        .section-desc {
-            font-size: 1rem;
-            color: rgba(255,255,255,0.4);
-            max-width: 500px;
-            margin-bottom: 60px;
-            font-weight: 200;
-        }
+        /* SECTION */
+        .section { padding: 120px 40px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; max-width: 600px; }
+        .section-desc { font-size: 1rem; color: rgba(255,255,255,0.4); max-width: 500px; margin-bottom: 60px; font-weight: 200; line-height: 1.8; }
 
-        /* ===== PRODUCT SHOWCASE ===== */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 3px;
-        }
-        .product-card {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            aspect-ratio: 3/4;
-        }
-        .product-bg {
-            position: absolute;
-            inset: 0;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        /* PRODUCT */
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+        .product-card { position: relative; overflow: hidden; cursor: pointer; aspect-ratio: 3/4; }
+        .product-bg { position: absolute; inset: 0; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); background-size: cover; background-position: center; }
         .product-card:hover .product-bg { transform: scale(1.08); }
         .product-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 30px;
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; opacity: 0; transition: opacity 0.4s;
         }
-        .product-tag {
-            font-size: 0.6rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 8px;
-        }
-        .product-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-        .product-price {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.5);
-            font-weight: 300;
-        }
-        .product-card::after {
-            content: 'VIEW';
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            color: var(--gold);
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.4s;
-        }
-        .product-card:hover::after { opacity: 1; transform: translateY(0); }
+        .product-card:hover .product-overlay { opacity: 1; }
+        .product-tag { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+        .product-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+        .product-price { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+        .product-desc { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 6px; line-height: 1.5; }
 
-        /* ===== STORYTELLING ===== */
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-        .story-visual {
-            aspect-ratio: 4/5;
-            position: relative;
-            overflow: hidden;
-        }
-        .story-visual img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .story-visual-inner {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 6rem;
-        }
-        .story-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 8rem;
-            font-weight: 900;
-            color: rgba(255,255,255,0.03);
-            line-height: 1;
-            margin-bottom: 20px;
-        }
-        .story-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-        .story-text {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.4);
-            line-height: 1.8;
-            font-weight: 200;
-        }
+        /* STORY */
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .story-visual { aspect-ratio: 4/5; position: relative; overflow: hidden; }
+        .story-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .story-num { font-family: 'Playfair Display', serif; font-size: 8rem; font-weight: 900; color: rgba(255,255,255,0.03); line-height: 1; margin-bottom: 20px; }
+        .story-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 16px; line-height: 1.2; }
+        .story-text { font-size: 0.95rem; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 200; }
 
-        /* ===== VALUES ===== */
-        .values-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 3px;
-        }
-        .value-card {
-            padding: 40px 24px;
-            text-align: center;
-            transition: all 0.4s;
-            position: relative;
-            overflow: hidden;
-        }
-        .value-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, transparent 50%);
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
+        /* VALUES */
+        .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+        .value-card { padding: 40px 24px; text-align: center; transition: all 0.4s; position: relative; overflow: hidden; }
+        .value-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(201, 169, 110, 0.1) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s; }
         .value-card:hover::before { opacity: 1; }
         .value-card:hover { background: var(--glass-strong); }
-        .value-icon {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            display: block;
-        }
-        .value-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .value-desc {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.35);
-            line-height: 1.6;
-            font-weight: 200;
-        }
+        .value-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
+        .value-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .value-desc { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.6; font-weight: 200; }
 
-        /* ===== TESTIMONIALS ===== */
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 3px;
-        }
-        .testimonial-card {
-            padding: 40px 30px;
-            transition: all 0.4s;
-        }
-        .testimonial-card:hover { background: var(--glass); }
-        .testimonial-quote {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-style: italic;
-            line-height: 1.6;
-            margin-bottom: 24px;
-            color: rgba(255,255,255,0.7);
-        }
-        .testimonial-author {
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            color: var(--gold);
-        }
-        .testimonial-role {
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.25);
-            margin-top: 4px;
-        }
-
-        /* ===== MEMBERSHIP CTA ===== */
-        .cta-section {
-            padding: 160px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.08) 0%, transparent 60%);
-        }
+        /* CTA */
+        .cta-section { padding: 160px 40px; text-align: center; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.08) 0%, transparent 60%); }
         .cta-glass {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 80px 60px;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(40px);
-            -webkit-backdrop-filter: blur(40px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            position: relative;
-            z-index: 1;
+            max-width: 700px; margin: 0 auto; padding: 80px 60px; background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px); border: 1px solid rgba(255, 255, 255, 0.06); position: relative; z-index: 1;
         }
-        .cta-badge {
-            display: inline-block;
-            font-size: 0.6rem;
-            font-weight: 500;
-            letter-spacing: 0.3em;
-            text-transform: uppercase;
-            color: var(--gold);
-            padding: 8px 20px;
-            border: 1px solid rgba(201, 169, 110, 0.3);
-            margin-bottom: 32px;
-        }
-        .cta-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.15;
-        }
-        .cta-desc {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.4);
-            margin-bottom: 40px;
-            font-weight: 200;
-        }
-        .cta-perks {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        .cta-perk {
-            text-align: center;
-        }
-        .cta-perk-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-        }
-        .cta-perk-label {
-            font-size: 0.65rem;
-            color: rgba(255,255,255,0.3);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 4px;
-        }
-        .cta-input-row {
-            display: flex;
-            gap: 0;
-            max-width: 400px;
-            margin: 0 auto;
-        }
+        .cta-badge { display: inline-block; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); padding: 8px 20px; border: 1px solid rgba(201, 169, 110, 0.3); margin-bottom: 32px; }
+        .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 16px; line-height: 1.15; }
+        .cta-desc { font-size: 0.95rem; color: rgba(255,255,255,0.4); margin-bottom: 40px; font-weight: 200; line-height: 1.8; }
+        .cta-perks { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; }
+        .cta-perk { text-align: center; }
+        .cta-perk-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+        .cta-perk-label { font-size: 0.65rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+        .cta-input-row { display: flex; gap: 0; max-width: 400px; margin: 0 auto; }
         .cta-input {
-            flex: 1;
-            padding: 14px 20px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-right: none;
-            color: #FFF;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 300;
-            outline: none;
+            flex: 1; padding: 14px 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-right: none; color: #FFF; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 300; outline: none;
         }
         .cta-input::placeholder { color: rgba(255,255,255,0.2); }
         .cta-input:focus { border-color: var(--gold); }
-        .cta-submit {
-            padding: 14px 28px;
-            background: var(--gold);
-            color: var(--dark);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
+        .cta-submit { padding: 14px 28px; background: var(--gold); color: var(--dark); font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border: none; cursor: pointer; transition: all 0.3s; }
         .cta-submit:hover { background: var(--gold-light); }
-        .cta-note {
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.2);
-            margin-top: 16px;
-        }
+        .cta-note { font-size: 0.7rem; color: rgba(255,255,255,0.2); margin-top: 16px; }
 
-        /* ===== MARQUEE ===== */
-        .luxury-marquee {
-            padding: 24px 0;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .luxury-marquee-inner {
-            display: inline-block;
-            font-family: 'Playfair Display', serif;
-            font-size: 0.8rem;
-            font-weight: 400;
-            letter-spacing: 0.3em;
-            color: rgba(255,255,255,0.15);
-            animation: lmarquee 30s linear infinite;
-        }
+        /* MARQUEE */
+        .luxury-marquee { padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); overflow: hidden; white-space: nowrap; }
+        .luxury-marquee-inner { display: inline-block; font-family: 'Playfair Display', serif; font-size: 0.8rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.15); animation: lmarquee 40s linear infinite; }
         .luxury-marquee-inner span { color: var(--gold); margin: 0 40px; }
-        @keyframes lmarquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+        @keyframes lmarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* ===== FOOTER ===== */
-        .footer {
-            padding: 60px 40px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 40px;
-        }
-        .footer-brand {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 900;
-            letter-spacing: 0.1em;
-            color: var(--gold);
-            margin-bottom: 12px;
-        }
-        .footer-desc {
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.25);
-            line-height: 1.7;
-            max-width: 300px;
-            font-weight: 200;
-        }
-        .footer-col h4 {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.4);
-            margin-bottom: 16px;
-        }
-        .footer-col a {
-            display: block;
-            text-decoration: none;
-            color: rgba(255,255,255,0.2);
-            font-size: 0.8rem;
-            font-weight: 300;
-            padding: 4px 0;
-            transition: color 0.3s;
-        }
+        /* CHAOS SECTION */
+        .chaos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+        .chaos-card { padding: 30px; text-align: center; transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden; }
+        .chaos-card:hover { background: var(--glass-strong); transform: scale(1.02); }
+        .chaos-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .chaos-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+        .chaos-desc { font-size: 0.75rem; color: rgba(255,255,255,0.3); line-height: 1.5; }
+
+        /* COMPLAINT */
+        .complaint-item { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .complaint-text { font-size: 0.9rem; font-weight: 300; margin-bottom: 6px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+        .complaint-who { font-size: 0.7rem; color: var(--gold); }
+
+        /* FOOTER */
+        .footer { padding: 60px 40px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 12px; }
+        .footer-desc { font-size: 0.8rem; color: rgba(255,255,255,0.25); line-height: 1.7; max-width: 300px; font-weight: 200; }
+        .footer-col h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+        .footer-col a { display: block; text-decoration: none; color: rgba(255,255,255,0.2); font-size: 0.8rem; font-weight: 300; padding: 4px 0; transition: color 0.3s; }
         .footer-col a:hover { color: var(--gold); }
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 40px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.15);
-        }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 0.7rem; color: rgba(255,255,255,0.15); }
         .footer-links { display: flex; gap: 24px; }
         .footer-links a { text-decoration: none; color: rgba(255,255,255,0.15); transition: color 0.3s; }
         .footer-links a:hover { color: var(--gold); }
 
-        /* ===== DESIGN NOTE ===== */
+        /* DESIGN NOTE */
         .design-note {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.08);
-            padding: 16px 20px;
-            max-width: 260px;
-            z-index: 200;
-            font-size: 0.72rem;
+            position: fixed; bottom: 20px; right: 20px; background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); padding: 16px 20px;
+            max-width: 260px; z-index: 200; font-size: 0.72rem;
         }
-        .design-note h4 {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--gold);
-            margin-bottom: 6px;
-        }
+        .design-note h4 { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
         .design-note ul { list-style: none; }
-        .design-note ul li {
-            padding: 2px 0;
-            color: rgba(255,255,255,0.35);
-            font-weight: 300;
-        }
-        .design-note ul li::before {
-            content: "/ ";
-            color: var(--gold);
-            font-weight: 600;
-        }
+        .design-note ul li { padding: 2px 0; color: rgba(255,255,255,0.35); font-weight: 300; }
+        .design-note ul li::before { content: "/ "; color: var(--gold); font-weight: 600; }
 
-        /* ===== RESPONSIVE ===== */
+        @keyframes luxSpin { 0% { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); } 50% { transform: rotate(180deg) scale(1.1); filter: hue-rotate(180deg); } 100% { transform: rotate(360deg) scale(1); filter: hue-rotate(360deg); } }
+
         @media (max-width: 900px) {
             .product-grid { grid-template-columns: 1fr 1fr; }
             .values-grid { grid-template-columns: repeat(2, 1fr); }
-            .testimonial-grid { grid-template-columns: 1fr; }
+            .chaos-grid { grid-template-columns: 1fr 1fr; }
             .story-grid { grid-template-columns: 1fr; gap: 40px; }
             .footer-inner { grid-template-columns: 1fr 1fr; }
-            .cta-perks { flex-direction: column; gap: 20px; }
         }
         @media (max-width: 600px) {
             .navbar { padding: 16px 20px; }
             .nav-links { display: none; }
             .hero { padding: 100px 20px 80px; }
             .section { padding: 80px 20px; }
-            .product-grid { grid-template-columns: 1fr; }
-            .values-grid { grid-template-columns: 1fr; }
+            .product-grid, .values-grid, .chaos-grid { grid-template-columns: 1fr; }
             .footer-inner { grid-template-columns: 1fr; }
             .cta-glass { padding: 40px 24px; }
-        }
-
-        @keyframes luxSpin {
-            0% { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); }
-            50% { transform: rotate(180deg) scale(1.1); filter: hue-rotate(180deg); }
-            100% { transform: rotate(360deg) scale(1); filter: hue-rotate(360deg); }
         }
     </style>
 </head>
@@ -663,489 +231,415 @@
 
 <!-- NAV -->
 <header class="navbar">
-    <div class="logo">MAISON CHAOS</div>
+    <div class="logo">丗罖鬻嬄</div>
     <ul class="nav-links">
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#story">Story</a></li>
-        <li><a href="#values">Values</a></li>
-        <li><a href="#membership">Membership</a></li>
-        <li><a href="index.html" class="nav-cta">Exit Luxury</a></li>
+        <li><a href="#collection">彁榊</a></li>
+        <li><a href="#story">軄榊</a></li>
+        <li><a href="#values">榊璅</a></li>
+        <li><a href="#membership">會員</a></li>
+        <li><a href="index.html" class="nav-exit">逃離荒誕</a></li>
     </ul>
 </header>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-badge">Est. 2024 — Exclusive Collection</div>
-    <h1>The Art of<br><em>Beautiful</em> Chaos</h1>
-    <p class="hero-sub">Where luxury meets absurdity. A curated experience for those who appreciate the finer things in beautiful disorder.</p>
+    <div class="hero-badge">Est. 2024 — 彁榊製造局</div>
+    <h1>液態<em>玻璃</em><br>荒诞哲学</h1>
+    <p class="hero-sub">
+        當混沌遇見奢华，當虚無邂逅液態玻璃。<br>
+        伱剛从那個疯狂嘅頁面逃出嚟，<br>
+        而家嚟到呢度。但呢度真嘅更正常咩？<br>
+        〈冇人知〉〈亦冇人想知〉
+    </p>
     <div class="hero-actions">
-        <button class="btn-primary">Explore Collection</button>
-        <button class="btn-ghost">Our Story</button>
+        <button class="btn-primary">探索荒诞</button>
+        <button class="btn-ghost">睇下啦</button>
     </div>
 </section>
 
 <!-- MARQUEE -->
 <div class="luxury-marquee">
     <div class="luxury-marquee-inner">
-        CRAFTED WITH PURPOSE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEYOND ORDINARY <span>◈</span> ABSTRACT LUXURY <span>◈</span> TIMELESS DESIGN <span>◈</span>
-        CRAFTED WITH PURPOSE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEYOND ORDINARY <span>◈</span> ABSTRACT LUXURY <span>◈</span> TIMELESS DESIGN <span>◈</span>
+        液態玻璃 ✦ 荒诞哲学 ✦ 丗罖鬻嬄 ✦ 彁榊製造局 ✦ 液態荒诞 ✦ 玻璃哲学 ✦ 荒诞奢华 ✦ 奢华虚無 ✦
+        液態玻璃 ✦ 荒诞哲学 ✦ 丗罖鬻嬄 ✦ 彁榊製造局 ✦ 液態荒诞 ✦ 玻璃哲学 ✦ 荒诞奢华 ✦ 奢华虚無 ✦
     </div>
 </div>
 
 <!-- PRODUCTS -->
 <section class="section" id="collection">
-    <div class="section-label">The Collection</div>
-    <h2 class="section-title">Curated Pieces</h2>
-    <p class="section-desc">Each piece tells a story of chaos refined into elegance. Limited editions, unlimited absurdity.</p>
+    <div class="section-label">彁榊系列 — 彁榊出品</div>
+    <h2 class="section-title">液態玻璃製品</h2>
+    <p class="section-desc">
+        每一件製品都訴說住混沌提煉成优雅嘅故事。<br>
+        限量發售，限量荒诞，限量無限。
+    </p>
     <div class="product-grid">
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product1.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product1.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">Limited Edition</div>
-                <div class="product-name">The Existential Watch</div>
-                <div class="product-price">$ 12,800</div>
+                <div class="product-tag">限量版 — 售完即逝</div>
+                <div class="product-name">虛無主義腕錶</div>
+                <div class="product-price">$12,800 — 伱唔配知價格</div>
+                <div class="product-desc">戴上佢，伱會開始思考時間嘅意義。然後發現時間本無意義。</div>
             </div>
         </div>
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product2.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product2.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">Artisan Crafted</div>
-                <div class="product-name">Void Perfume</div>
-                <div class="product-price">$ 4,200</div>
+                <div class="product-tag">匠人手作 — 含淚打造</div>
+                <div class="product-name">虚空香水</div>
+                <div class="product-price">$4,200 — 闻起來係咩味？虚無。</div>
+                <div class="product-desc">前調：虚無。中調：荒诞。後調：後悔。留香：永遠唔會散去。</div>
             </div>
         </div>
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product3.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product3.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">Signature</div>
-                <div class="product-name">Chaos Clutch</div>
-                <div class="product-price">$ 8,500</div>
+                <div class="product-tag">經典款 — 混沌出品</div>
+                <div class="product-name">混沌手袋</div>
+                <div class="product-price">$8,500 — 裝得落成個宇宙嘅荒诞</div>
+                <div class="product-desc">打開佢，里面係另一個宇宙。關上佢，宇宙消失。</div>
             </div>
         </div>
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product4.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product4.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">New Arrival</div>
-                <div class="product-name">Absurdity Ring</div>
-                <div class="product-price">$ 6,900</div>
+                <div class="product-tag">新品 — 今日限定</div>
+                <div class="product-name">荒诞戒指</div>
+                <div class="product-price">$6,900 — 戴上佢，世界變得更荒诞</div>
+                <div class="product-desc">戒指中間鑲嵌住一粒無形嘅寶石。佢存在嗎？睇你信唔信。</div>
             </div>
         </div>
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product5.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product5.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">Exclusive</div>
-                <div class="product-name">Nihilist Necklace</div>
-                <div class="product-price">$ 15,600</div>
+                <div class="product-tag">VIP專屬 — 有钱都買唔到</div>
+                <div class="product-name">虚無主義項鏈</div>
+                <div class="product-price">$15,600 — 佩戴即覺醒</div>
+                <div class="product-desc">項鏈上刻住：「一切皆虚無」。但呢句話本身係咪虚無？</div>
             </div>
         </div>
         <div class="product-card">
-            <div class="product-bg" style="background: url('images/product6.jpg') center/cover no-repeat;"></div>
+            <div class="product-bg" style="background-image:url('images/product6.jpg');"></div>
             <div class="product-overlay glass">
-                <div class="product-tag">Collector's Item</div>
-                <div class="product-name">Philosopher's Frame</div>
-                <div class="product-price">$ 3,400</div>
+                <div class="product-tag">收藏級 — 即將絕版</div>
+                <div class="product-name">哲學家相框</div>
+                <div class="product-price">$3,400 — 相框里面係空嘅</div>
+                <div class="product-desc">空嘅相框先係最完美嘅相框。因為佢容納咗一切可能性。</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- STORYTELLING -->
+<!-- CHAOS FEATURES -->
+<section class="section">
+    <div class="section-label">荒诞功能 — 彁榊特權</div>
+    <h2 class="section-title">液態特權</h2>
+    <p class="section-desc">加入會員，獲得以下「特權」。全部都係假嘅。但假嘅先係真嘅。</p>
+    <div class="chaos-grid">
+        <div class="chaos-card glass">
+            <div class="chaos-icon">🪞</div>
+            <div class="chaos-title">鏡中世界通行證</div>
+            <div class="chaos-desc">進入鏡中世界。但鏡中世界嘅你正在睇緊你。</div>
+        </div>
+        <div class="chaos-card glass">
+            <div class="chaos-icon">⏳</div>
+            <div class="chaos-title">時間凍結服務</div>
+            <div class="chaos-desc">凍結你嘅時間。但時間話：「唔好意思，我唔聽你嘅。」</div>
+        </div>
+        <div class="chaos-card glass">
+            <div class="chaos-icon">👻</div>
+            <div class="chaos-title">薛定谔嘅快遞</div>
+            <div class="chaos-desc">快遞既到咗又冇到。打開嘅一刻先知。但打開嘅一刻，快遞又變返未到。</div>
+        </div>
+        <div class="chaos-card glass">
+            <div class="chaos-icon">🔮</div>
+            <div class="chaos-title">預知未來服務</div>
+            <div class="chaos-desc">預知你嘅未來。未來顯示：「系統錯誤。未來不存在。」</div>
+        </div>
+        <div class="chaos-card glass">
+            <div class="chaos-icon">🎭</div>
+            <div class="chaos-title">靈魂升級包</div>
+            <div class="chaos-desc">升級你嘅靈魂。但靈魂話：「我已經係最高級。」</div>
+        </div>
+        <div class="chaos-card glass">
+            <div class="chaos-icon">🫧</div>
+            <div class="chaos-title">液態玻璃SPA</div>
+            <div class="chaos-desc">全身塗滿液態玻璃。出嚟之後你會變成一件藝術品。或者一嚿玻璃。</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STORY 1 -->
 <section class="section" id="story">
-    <div class="section-label">Our Story</div>
+    <div class="section-label">起源 — 荒诞嘅開始</div>
     <div class="story-grid">
         <div>
             <div class="story-num">01</div>
-            <h3 class="story-title">Born from Disorder</h3>
-            <p class="story-text">In 2024, a designer looked at the chaos of the internet and saw not noise, but potential. MAISON CHAOS was founded on a single belief: the most beautiful things emerge from the most unpredictable circumstances.</p>
+            <h3 class="story-title">混沌之中誕生</h3>
+            <p class="story-text">
+                2024年，一個設計師望住互聯網嘅混沌，<br>
+                睇到嘅唔係噪音，而係可能。<br>
+                丗罖鬻嬄就係咁樣誕生：<br>
+                最美麗嘅事物，往往出自最不可預測嘅環境。
+            </p>
         </div>
-        <div class="story-visual glass-strong" style="overflow:hidden;">
-            <img src="images/story1.jpg" alt="Born from Disorder" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="story-visual glass-strong">
+            <img src="images/story1.jpg" alt="起源">
         </div>
     </div>
 </section>
 
 <div class="divider"></div>
 
+<!-- STORY 2 -->
 <section class="section">
-    <div class="story-grid" style="direction: rtl;">
-        <div style="direction: ltr;">
+    <div class="section-label">煉金 — 混沌提煉術</div>
+    <div class="story-grid" style="direction:rtl;">
+        <div style="direction:ltr;">
             <div class="story-num">02</div>
-            <h3 class="story-title">Refined Absurdity</h3>
-            <p class="story-text">Every piece in our collection undergoes a rigorous process: first, we embrace the chaos. Then, we distill it. The result is luxury that speaks to those who understand that meaning is what you make of it.</p>
+            <h3 class="story-title">液態提煉術</h3>
+            <p class="story-text">
+                每一件製品都要經過殘酷嘅工序：<br>
+                首先，擁抱混沌。然後，蒸餾佢。<br>
+                最終呈現嘅，係只有明「意義係你自己赋予嘅」<br>
+                嘅人才能欣賞嘅奢华。
+            </p>
         </div>
-        <div class="story-visual glass-strong" style="direction: ltr;overflow:hidden;">
-            <img src="images/story2.jpg" alt="Refined Absurdity" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="story-visual glass-strong" style="direction:ltr;">
+            <img src="images/story2.jpg" alt="煉金">
         </div>
     </div>
 </section>
 
 <div class="divider"></div>
 
+<!-- STORY 3 -->
 <section class="section">
+    <div class="section-label">邀請 — 來自虛無嘅請帖</div>
     <div class="story-grid">
         <div>
             <div class="story-num">03</div>
-            <h3 class="story-title">Your Invitation</h3>
-            <p class="story-text">We don't mass produce. We don't compromise. Each piece is made for someone who sees the world differently — someone who finds beauty in the breakdown and elegance in the unexpected.</p>
+            <h3 class="story-title">虚無嘅邀請函</h3>
+            <p class="story-text">
+                我哋唔量產。我哋唔妥協。<br>
+                每一件作品都係為咗嗰啲用唔同眼光<br>
+                望世界嘅人而做——<br>
+                嗰啲喺崩壞中睇到美，<br>
+                喺意外中睇到优雅嘅人。
+            </p>
         </div>
-        <div class="story-visual glass-strong" style="overflow:hidden;">
-            <img src="images/story3.jpg" alt="Your Invitation" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        <div class="story-visual glass-strong">
+            <img src="images/story3.jpg" alt="邀請">
         </div>
     </div>
 </section>
 
 <!-- VALUES -->
 <section class="section" id="values">
-    <div class="section-label">Brand Values</div>
-    <h2 class="section-title">What We Stand For</h2>
-    <p class="section-desc">Principles that guide every stitch, every pixel, every moment of beautiful chaos.</p>
+    <div class="section-label">榊璅 — 我哋信奉嘅</div>
+    <h2 class="section-title">液態哲學</h2>
+    <p class="section-desc">每一針每一線，每一個像素，每一個荒诞嘅瞬間，都係我哋嘅信仰。</p>
     <div class="values-grid">
         <div class="value-card glass">
             <span class="value-icon">◆</span>
-            <div class="value-title">Craftsmanship</div>
-            <div class="value-desc">Every detail obsessively considered. Every flaw intentionally placed.</div>
+            <div class="value-title">液態匠心</div>
+            <div class="value-desc">每一個細節都偏執咁考量。每一個缺陷都故意咁擺放。</div>
         </div>
         <div class="value-card glass">
             <span class="value-icon">◇</span>
-            <div class="value-title">Exclusivity</div>
-            <div class="value-desc">Not for everyone. And that's exactly the point.</div>
+            <div class="value-title">排他荒诞</div>
+            <div class="value-desc">唔係所有人都配。而呢個正正就係重點。</div>
         </div>
         <div class="value-card glass">
             <span class="value-icon">○</span>
-            <div class="value-title">Sustainability</div>
-            <div class="value-desc">Beautiful things should last. Especially beautiful chaos.</div>
+            <div class="value-title">可持續虚無</div>
+            <div class="value-desc">美麗嘅事物應該長存。特別係美麗嘅荒诞。</div>
         </div>
         <div class="value-card glass">
             <span class="value-icon">△</span>
-            <div class="value-title">Innovation</div>
-            <div class="value-desc">Breaking rules with precision since 2024.</div>
+            <div class="value-title">液態創新</div>
+            <div class="value-desc">2024年起，用精準打破規則。</div>
         </div>
     </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- COMPLAINTS -->
 <section class="section">
-    <div class="section-label">Testimonials</div>
-    <h2 class="section-title">What They Say</h2>
-    <p class="section-desc">Voices from those who understand the language of luxury chaos.</p>
-    <div class="testimonial-grid">
-        <div class="testimonial-card glass">
-            <div class="testimonial-quote">"I bought the Existential Watch. Now I question time itself. Worth every penny."</div>
-            <div class="testimonial-author">Alexandra Chen</div>
-            <div class="testimonial-role">Art Director, Tokyo</div>
+    <div class="section-label">反饋 — VIP嘅抱怨</div>
+    <h2 class="section-title">液態投訴</h2>
+    <p class="section-desc">尊貴嘅客戶分享佢哋嘅感受。每一條投訴我哋都好重視（先怪）。</p>
+    <div id="lcomplaint-list">
+        <div class="complaint-item glass">
+            <div class="complaint-text">「我花$12,800買咗虛無主義腕錶，結果佢令我思考時間嘅意義。我要退貨。」</div>
+            <div class="complaint-who">— 一位後悔嘅哲學家</div>
         </div>
-        <div class="testimonial-card glass">
-            <div class="testimonial-quote">"The Void Perfume smells like nothing. And yet, it smells like everything I've ever wanted."</div>
-            <div class="testimonial-author">Marcus Webb</div>
-            <div class="testimonial-role">Philosopher, Berlin</div>
+        <div class="complaint-item glass">
+            <div class="complaint-text">「虚空香水聞起嚟咩味都冇。呢個正正就係佢嘅美妙之處。但我唔想要美妙，我想要味道。」</div>
+            <div class="complaint-who">— 糾結嘅香水愛好者</div>
         </div>
-        <div class="testimonial-card glass">
-            <div class="testimonial-quote">"My friends say I'm crazy for spending this much. But they don't understand the art of beautiful chaos."</div>
-            <div class="testimonial-author">Yuki Tanaka</div>
-            <div class="testimonial-role">Collector, Singapore</div>
+        <div class="complaint-item glass">
+            <div class="complaint-text">「客服話我嘅訂單正在『穿越虚無』。已經3個月了。我嘅手錶呢？虚無話佢仲未准备好。」</div>
+            <div class="complaint-who">— 等緊嘅VIP</div>
         </div>
+    </div>
+    <div style="display:flex;gap:0;margin-top:16px;">
+        <input type="text" id="lcomplaint-input" placeholder="用优雅嘅方式抱怨..." style="flex:1;padding:12px 16px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);border-right:none;color:#FFF;font-family:inherit;font-size:0.85rem;outline:none;">
+        <button id="lcomplaint-btn" style="padding:12px 20px;background:var(--gold);color:var(--dark);border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">提交</button>
     </div>
 </section>
 
 <!-- MEMBERSHIP CTA -->
 <section class="cta-section" id="membership">
     <div class="cta-glass">
-        <div class="cta-badge">Exclusive Access</div>
-        <h2 class="cta-title">Join the Inner Circle</h2>
-        <p class="cta-desc">Members receive early access, limited editions, and invitations to private events. Because chaos is better shared.</p>
+        <div class="cta-badge">專屬通道 — 有錢都入唔到</div>
+        <h2 class="cta-title">加入液態內圈</h2>
+        <p class="cta-desc">
+            會員可獲得搶先體驗、限量發售、<br>
+            同埋私人活動邀請。因為荒诞係值得分享嘅。<br>
+            <span style="color:var(--gold);">（其實咩都冇。但你唔知。）</span>
+        </p>
         <div class="cta-perks">
             <div class="cta-perk">
                 <div class="cta-perk-num">24h</div>
-                <div class="cta-perk-label">Early Access</div>
+                <div class="cta-perk-label">搶先體驗（假嘅）</div>
             </div>
             <div class="cta-perk">
                 <div class="cta-perk-num">∞</div>
-                <div class="cta-perk-label">Possibilities</div>
+                <div class="cta-perk-label">可能性（都係假嘅）</div>
             </div>
             <div class="cta-perk">
                 <div class="cta-perk-num">0</div>
-                <div class="cta-perk-label">Regrets</div>
+                <div class="cta-perk-label">後悔（真嘅）</div>
             </div>
         </div>
         <div class="cta-input-row">
-            <input type="email" class="cta-input" id="cta-email" placeholder="Enter your email">
-            <button class="cta-submit" id="cta-submit">Request</button>
+            <input type="email" class="cta-input" id="cta-email" placeholder="輸入你嘅邮箱（反正冇人會睇）">
+            <button class="cta-submit" id="cta-submit">申請</button>
         </div>
-        <div class="cta-note">By requesting, you agree to embrace beautiful chaos.</div>
+        <div class="cta-note">提交即代表你願意擁抱液態荒诞。（其實係咪都冇所謂。）</div>
     </div>
 </section>
 
 <!-- MARQUEE -->
 <div class="luxury-marquee">
     <div class="luxury-marquee-inner">
-        MAISON CHAOS <span>◈</span> LUXURY REDEFINED <span>◈</span> ABSTRACT ELEGANCE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEAUTIFUL DISORDER <span>◈</span>
-        MAISON CHAOS <span>◈</span> LUXURY REDEFINED <span>◈</span> ABSTRACT ELEGANCE <span>◈</span> EXCLUSIVELY YOURS <span>◈</span> BEAUTIFUL DISORDER <span>◈</span>
+        丗罖鬻嬄 ✦ 液態玻璃 ✦ 荒诞哲学 ✦ 彁榊製造局 ✦ 虚無主義 ✦ 混沌奢华 ✦ 玻璃荒诞 ✦ 奢华虚無 ✦
+        丗罖鬻嬄 ✦ 液態玻璃 ✦ 荒诞哲学 ✦ 彁榊製造局 ✦ 虚無主義 ✦ 混沌奢华 ✦ 玻璃荒诞 ✦ 奢华虚無 ✦
     </div>
 </div>
-
-<!-- ===== 以下为抽象恶搞新增内容 ===== -->
-
-<!-- ABSTRACT PRODUCTS -->
-<section class="section">
-    <div class="section-label">Exclusive Absurdity</div>
-    <h2 class="section-title">Limited Chaos Edition</h2>
-    <p class="section-desc">Items so exclusive, even we don't know what they are.</p>
-    <div class="product-grid">
-        <div class="product-card">
-            <div class="product-bg" style="background: url('images/chaos1.jpg') center/cover no-repeat;"></div>
-            <div class="product-overlay glass">
-                <div class="product-tag" style="color:#ff006e;">SOLD OUT (假的)</div>
-                <div class="product-name">薛定谔的手表</div>
-                <div class="product-price">$ ∞ (你不配知道价格)</div>
-            </div>
-        </div>
-        <div class="product-card">
-            <div class="product-bg" style="background: url('images/chaos2.jpg') center/cover no-repeat;"></div>
-            <div class="product-overlay glass">
-                <div class="product-tag" style="color:#3a86ff;">COMING SOON (永远不会)</div>
-                <div class="product-name">空气香水</div>
-                <div class="product-price">$ 0.01 (含泪亏损)</div>
-            </div>
-        </div>
-        <div class="product-card">
-            <div class="product-bg" style="background: url('images/chaos3.jpg') center/cover no-repeat;"></div>
-            <div class="product-overlay glass">
-                <div class="product-tag" style="color:#fb5607;">PRE-ORDER (已取消)</div>
-                <div class="product-name">哲学家的内裤</div>
-                <div class="product-price">$ 42 (生命的意义)</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- LUXURY QUIZ -->
-<section class="section">
-    <div class="section-label">Personality</div>
-    <h2 class="section-title">What's Your Chaos Level?</h2>
-    <p class="section-desc">A sophisticated test for sophisticated people.</p>
-    <div class="glass-strong" style="padding:40px;max-width:600px;">
-        <div id="lquiz-q" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;margin-bottom:24px;">你愿意为一个"不存在"的产品付多少钱？</div>
-        <div id="lquiz-opts" style="display:flex;flex-direction:column;gap:8px;">
-            <button class="lquiz-opt" data-result="pure">$0 — 我很理性</button>
-            <button class="lquiz-opt" data-result="curious">$1 — 好奇心</button>
-            <button class="lquiz-opt" data-result="absurd">$100 — 我不在乎钱</button>
-            <button class="lquiz-opt" data-result="chaos">$1,000,000 — 我就是混沌本身</button>
-        </div>
-        <div id="lquiz-result" style="margin-top:24px;font-size:0.9rem;color:var(--gold);min-height:60px;"></div>
-    </div>
-</section>
-
-<!-- COUNTDOWN -->
-<section class="section">
-    <div class="section-label">Coming Soon</div>
-    <h2 class="section-title">The Drop</h2>
-    <p class="section-desc">Something exclusive is coming. Or not. We haven't decided yet.</p>
-    <div class="glass-strong" style="padding:40px;text-align:center;max-width:500px;margin:0 auto;">
-        <div style="display:flex;gap:16px;justify-content:center;margin-bottom:20px;">
-            <div style="text-align:center;">
-                <div id="count-d" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
-                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Days</div>
-            </div>
-            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
-            <div style="text-align:center;">
-                <div id="count-h" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
-                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Hours</div>
-            </div>
-            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
-            <div style="text-align:center;">
-                <div id="count-m" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
-                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Mins</div>
-            </div>
-            <div style="font-size:3rem;color:rgba(255,255,255,0.1);">:</div>
-            <div style="text-align:center;">
-                <div id="count-s" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">00</div>
-                <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.1em;">Secs</div>
-            </div>
-        </div>
-        <div style="font-size:0.75rem;color:rgba(255,255,255,0.2);" id="count-msg">加载中...</div>
-    </div>
-</section>
-
-<!-- CONCIERGE CHAT -->
-<section class="section">
-    <div class="section-label">Concierge</div>
-    <h2 class="section-title">Private Concierge</h2>
-    <p class="section-desc">Our AI concierge is ready to assist you with absolutely nothing.</p>
-    <div class="glass-strong" style="max-width:500px;">
-        <div id="chat-area" style="height:250px;overflow-y:auto;padding:20px;">
-            <div style="margin-bottom:12px;">
-                <div style="font-size:0.6rem;color:var(--gold);margin-bottom:4px;">CONCIERGE</div>
-                <div style="background:var(--glass);padding:12px 16px;border-radius:0 12px 12px 12px;font-size:0.85rem;display:inline-block;">Welcome to MAISON CHAOS. How may I assist you in your journey through beautiful disorder?</div>
-            </div>
-        </div>
-        <div style="display:flex;border-top:1px solid rgba(255,255,255,0.05);">
-            <input type="text" id="chat-input" placeholder="Ask about our absurd collection..." style="flex:1;padding:14px 16px;background:transparent;border:none;color:#FFF;font-family:inherit;font-size:0.85rem;outline:none;">
-            <button id="chat-send" style="padding:14px 20px;background:var(--gold);color:var(--dark);border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">Send</button>
-        </div>
-    </div>
-</section>
-
-<!-- LUXURY COMPLAINTS -->
-<section class="section">
-    <div class="section-label">Feedback</div>
-    <h2 class="section-title">VIP Complaints</h2>
-    <p class="section-desc">Our valued clients share their thoughts. We value every complaint.</p>
-    <div id="lcomplaint-list">
-        <div class="glass" style="padding:20px;margin-bottom:3px;">
-            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"我花$12,800买了存在主义手表，结果它让我思考时间的意义。我要退货。"</div>
-            <div style="font-size:0.7rem;color:var(--gold);">— 一位后悔的哲学家</div>
-        </div>
-        <div class="glass" style="padding:20px;margin-bottom:3px;">
-            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"空气香水闻起来什么都没有。这正是它的美妙之处。但我不想要美妙，我想要味道。"</div>
-            <div style="font-size:0.7rem;color:var(--gold);">— 纠结的香水爱好者</div>
-        </div>
-        <div class="glass" style="padding:20px;margin-bottom:3px;">
-            <div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"客服说我的订单正在'穿越虚无'。已经3个月了。"</div>
-            <div style="font-size:0.7rem;color:var(--gold);">— 等待中的VIP</div>
-        </div>
-    </div>
-    <div style="display:flex;gap:0;margin-top:16px;">
-        <input type="text" id="lcomplaint-input" placeholder="Complain with elegance..." style="flex:1;padding:12px 16px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);border-right:none;color:#FFF;font-family:inherit;font-size:0.85rem;outline:none;">
-        <button id="lcomplaint-btn" style="padding:12px 20px;background:var(--gold);color:var(--dark);border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;">Submit</button>
-    </div>
-</section>
-
-<!-- SECRET AUCTION -->
-<section class="section">
-    <div class="section-label">Auction</div>
-    <h2 class="section-title">Silent Auction</h2>
-    <p class="section-desc">Bid on items that may or may not exist. Highest bidder wins nothing.</p>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;">
-        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
-            <div style="font-size:2rem;margin-bottom:12px;">🪞</div>
-            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">镜中世界</div>
-            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$1,200</div>
-            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
-        </div>
-        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
-            <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
-            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">冻结的时间</div>
-            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$3,400</div>
-            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
-        </div>
-        <div class="glass" style="padding:30px;text-align:center;cursor:pointer;" onclick="this.querySelector('.abid').textContent='$' + (parseInt(this.querySelector('.abid').textContent.replace('$','').replace(',','')) + Math.floor(Math.random()*500+100)).toLocaleString()">
-            <div style="font-size:2rem;margin-bottom:12px;">👻</div>
-            <div style="font-size:0.9rem;font-weight:700;margin-bottom:4px;">薛定谔的猫</div>
-            <div class="abid" style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);">$∞</div>
-            <div style="font-size:0.6rem;color:rgba(255,255,255,0.2);margin-top:4px;">点击出价</div>
-        </div>
-    </div>
-</section>
-
-<!-- CLICK COUNTER -->
-<section class="section" style="text-align:center;">
-    <div class="section-label">Engagement</div>
-    <h2 class="section-title">Your Luxury Engagement</h2>
-    <div style="display:flex;gap:40px;justify-content:center;margin-top:40px;">
-        <div>
-            <div id="lux-clicks" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0</div>
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Clicks</div>
-        </div>
-        <div>
-            <div id="lux-scrolls" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0</div>
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Scrolls</div>
-        </div>
-        <div>
-            <div id="lux-time" style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);">0s</div>
-            <div style="font-size:0.65rem;color:rgba(255,255,255,0.25);text-transform:uppercase;letter-spacing:0.1em;">Time Wasted</div>
-        </div>
-    </div>
-</section>
-
-<!-- HIDDEN EASTER EGG -->
-<section class="section" id="secret" style="display:none;">
-    <div class="glass-strong" style="padding:60px;text-align:center;">
-        <div style="font-size:4rem;margin-bottom:20px;">🎉</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:12px;">You Found It!</h2>
-        <p style="color:rgba(255,255,255,0.4);font-weight:200;">你找到了隐藏的彩蛋。但奖励是什么？无。这就是奢侈的真谛。</p>
-        <div style="margin-top:24px;font-size:0.75rem;color:var(--gold);">SECRET CODE: CHAOS-IS-LUXURY-42</div>
-    </div>
-</section>
 
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-inner">
         <div>
-            <div class="footer-brand">MAISON CHAOS</div>
-            <div class="footer-desc">Where luxury meets absurdity. A curated experience for those who appreciate the finer things in beautiful disorder.</div>
+            <div class="footer-brand">丗罖鬻嬄</div>
+            <div class="footer-desc">液態玻璃奢侈荒诞品牌。為嗰啲欣賞混沌中优雅嘅人而生。或者為嗰啲覺得自己欣賞嘅人而生。反正差唔多。</div>
         </div>
         <div class="footer-col">
-            <h4>Collection</h4>
-            <a href="#">Watches</a>
-            <a href="#">Fragrances</a>
-            <a href="#">Accessories</a>
-            <a href="#">Art</a>
+            <h4>彁榊系列</h4>
+            <a href="#">腕錶</a>
+            <a href="#">香水</a>
+            <a href="#">手袋</a>
+            <a href="#">首飾</a>
         </div>
         <div class="footer-col">
-            <h4>Company</h4>
-            <a href="#">About</a>
-            <a href="#">Careers</a>
-            <a href="#">Press</a>
-            <a href="#">Contact</a>
+            <h4>關於我哋</h4>
+            <a href="#">起源</a>
+            <a href="#">招聘（冇人要）</a>
+            <a href="#">媒體（冇人報）</a>
+            <a href="#">聯絡（冇人覆）</a>
         </div>
         <div class="footer-col">
-            <h4>Legal</h4>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Cookies</a>
-            <a href="#">Returns</a>
+            <h4>法律</h4>
+            <a href="#">私隱（冇人睇）</a>
+            <a href="#">條款（冇人讀）</a>
+            <a href="#">退貨（冇得退）</a>
+            <a href="#">投訴（冇人理）</a>
         </div>
     </div>
     <div class="footer-bottom">
-        <div>© 2024 MAISON CHAOS. All rights reserved.</div>
+        <div>© 2024 丗罖鬻嬄. 保留一切權利（其實冇權利可言）。</div>
         <div class="footer-links">
-            <a href="index.html">Exit to Chaos</a>
-            <a href="minimal.html">Minimal Escape</a>
+            <a href="index.html">逃離荒诞</a>
+            <a href="minimal.html">極簡避難所</a>
         </div>
     </div>
 </footer>
 
 <!-- DESIGN NOTE -->
 <div class="design-note">
-    <h4>Liquid Glass</h4>
+    <h4>液態玻璃設計</h4>
     <ul>
         <li>backdrop-filter: blur(40px)</li>
-        <li>rgba backgrounds for depth</li>
-        <li>Playfair Display serif</li>
-        <li>Gold accent #C9A96E</li>
-        <li>Glass morphism cards</li>
+        <li>Playfair Display 禮服字體</li>
+        <li>金色 #C9A96E 貫穿</li>
+        <li>玻璃態卡片</li>
+        <li>火星文內容</li>
     </ul>
 </div>
 
 <script>
-    // ===== CTA FORM =====
-    const ctaSubmit = document.getElementById('cta-submit');
-    const ctaEmail = document.getElementById('cta-email');
-
-    ctaSubmit.addEventListener('click', function() {
-        const email = ctaEmail.value.trim();
-        if (!email) {
-            alert('Please enter your email. Or don\'t. We respect your chaos.');
-            return;
-        }
-        if (!email.includes('@')) {
-            alert('That doesn\'t look like an email. But then again, what IS an email?');
-            return;
-        }
-        ctaSubmit.textContent = 'WELCOME ✓';
-        ctaSubmit.style.background = '#2d8a4e';
-        ctaEmail.value = '';
-        ctaEmail.placeholder = 'You\'re in. Beautiful chaos awaits.';
-        ctaEmail.disabled = true;
+    // ===== CTA =====
+    document.getElementById('cta-submit').addEventListener('click', function() {
+        const email = document.getElementById('cta-email').value.trim();
+        if (!email) { alert('請輸入邮箱。或者唔輸入。我哋尊重你嘅混沌。'); return; }
+        if (!email.includes('@')) { alert('呢個唔似邮箱。但係咩先似邮箱呢？'); return; }
+        this.textContent = '已加入 ✓';
+        this.style.background = '#2d8a4e';
+        document.getElementById('cta-email').value = '';
+        document.getElementById('cta-email').placeholder = '伱已經加入。液態荒诞等緊伱。';
+        document.getElementById('cta-email').disabled = true;
     });
 
-    // ===== PRODUCT HOVER EFFECT =====
-    document.querySelectorAll('.product-card').forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.querySelector('.product-overlay').style.background = 'rgba(0,0,0,0.8)';
-        });
-        card.addEventListener('mouseleave', function() {
-            this.querySelector('.product-overlay').style.background = '';
+    // ===== COMPLAINTS =====
+    const lcomplaintList = document.getElementById('lcomplaint-list');
+    const lcomplaintInput = document.getElementById('lcomplaint-input');
+    const lcomplaintBtn = document.getElementById('lcomplaint-btn');
+    let lcomplaintCount = 3;
+    const lcomplaintReplies = [
+        '多謝你嘅反饋。我哋已經將佢歸檔為「重要廢話」。',
+        '你嘅投訴已經收到，並以最高規格嘅冷漠對待。',
+        '我哋真誠咁道歉。開玩笑嘅。我哋唔做呢啲。',
+        '你嘅反饋好有價值。可惜我哋已經搞唔見咗。',
+        '訊息收到。我哋嘅零人團隊正在處理。',
+        '我哋感謝你嘅惠顧。你嘅投訴編號係 #' + Math.floor(Math.random() * 9999) + '。'
+    ];
+    lcomplaintBtn.addEventListener('click', function() {
+        const text = lcomplaintInput.value.trim();
+        if (!text) return;
+        lcomplaintCount++;
+        const item = document.createElement('div');
+        item.className = 'complaint-item glass';
+        item.innerHTML = '<div class="complaint-text">「' + text.replace(/</g, '&lt;') + '」</div><div class="complaint-who">— 匿名VIP #' + lcomplaintCount.toString().padStart(4, '0') + '</div>';
+        lcomplaintList.appendChild(item);
+        lcomplaintInput.value = '';
+        setTimeout(() => {
+            const reply = document.createElement('div');
+            reply.className = 'complaint-item glass';
+            reply.style.borderLeft = '2px solid var(--gold)';
+            reply.innerHTML = '<div class="complaint-text" style="color:var(--gold);">🤖 ' + lcomplaintReplies[Math.floor(Math.random() * lcomplaintReplies.length)] + '</div><div class="complaint-who">— 系統（AI管家）</div>';
+            lcomplaintList.appendChild(reply);
+        }, 1000);
+    });
+    lcomplaintInput.addEventListener('keypress', e => { if (e.key === 'Enter') lcomplaintBtn.click(); });
+
+    // ===== HERO BUTTONS =====
+    document.querySelector('.hero-actions .btn-primary').addEventListener('click', function() {
+        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.querySelector('.hero-actions .btn-ghost').addEventListener('click', function() {
+        document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ===== SMOOTH SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     });
 
@@ -1158,167 +652,28 @@
             }
         });
     }, { threshold: 0.1 });
-
-    document.querySelectorAll('.section-title, .section-desc, .product-card, .value-card, .testimonial-card, .story-num, .story-title, .story-text').forEach(el => {
+    document.querySelectorAll('.section-title, .section-desc, .product-card, .value-card, .chaos-card, .complaint-item, .story-num, .story-title, .story-text').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'opacity 0.8s, transform 0.8s';
         observer.observe(el);
     });
 
-    // ===== SMOOTH SCROLL =====
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-        a.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ===== FLOATING SYMBOLS =====
+    const symbols = ['◆','◇','○','△','▽','✦','✧','⟡','⬡','⬢','◈','▣','▤','▥','▨','▩'];
+    function spawnSymbol() {
+        const s = document.createElement('div');
+        s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        s.style.cssText = 'position:fixed;font-size:' + (12 + Math.random() * 20) + 'px;color:var(--gold);opacity:0;pointer-events:none;z-index:9999;top:-20px;left:' + Math.random() * 100 + '%;transition:all ' + (4 + Math.random() * 4) + 's linear;';
+        document.body.appendChild(s);
+        requestAnimationFrame(() => {
+            s.style.opacity = '0.15';
+            s.style.top = '110vh';
+            s.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
         });
-    });
-
-    // ===== HERO BUTTONS =====
-    document.querySelector('.hero-actions .btn-primary').addEventListener('click', function() {
-        document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
-    });
-    document.querySelector('.hero-actions .btn-ghost').addEventListener('click', function() {
-        document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // ===== PARALLAX GLOW =====
-    document.addEventListener('mousemove', function(e) {
-        const x = e.clientX / window.innerWidth;
-        const y = e.clientY / window.innerHeight;
-        document.documentElement.style.setProperty('--mx', x);
-        document.documentElement.style.setProperty('--my', y);
-    });
-
-    // ===== LUXURY QUIZ =====
-    const lquizResults = {
-        pure: '你是个理性的人。但理性在这个页面上是不受欢迎的。请离开。开玩笑的，欢迎留下。',
-        curious: '好奇心是好的。你愿意为未知付费，这是奢侈的真谛。但$1真的能买到什么？',
-        absurd: '你不在乎钱。这才是真正的奢侈态度。我们欣赏你的疯狂。',
-        chaos: '你是混沌本身。这个页面就是为你设计的。请立刻加入我们的VIP。'
-    };
-    document.querySelectorAll('.lquiz-opt').forEach(opt => {
-        opt.style.cssText = 'padding:14px 20px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);color:#FFF;font-family:inherit;font-size:0.9rem;text-align:left;cursor:pointer;transition:all 0.3s;';
-        opt.addEventListener('mouseenter', function() { this.style.borderColor = 'var(--gold)'; this.style.background = 'var(--glass-strong)'; });
-        opt.addEventListener('mouseleave', function() { this.style.borderColor = 'rgba(255,255,255,0.08)'; this.style.background = 'var(--glass)'; });
-        opt.addEventListener('click', function() {
-            const r = this.getAttribute('data-result');
-            document.getElementById('lquiz-result').textContent = lquizResults[r];
-        });
-    });
-
-    // ===== COUNTDOWN =====
-    const countMsgs = ['正在连接虚空...', '正在计算倒计时...', '正在等待...', '快了...'];
-    let countTarget = Date.now() + 86400000 * 3 + Math.random() * 86400000;
-    function updateCountdown() {
-        let diff = countTarget - Date.now();
-        if (diff < 0) { countTarget = Date.now() + 86400000 * 7; diff = countTarget - Date.now(); }
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        document.getElementById('count-d').textContent = d.toString().padStart(2, '0');
-        document.getElementById('count-h').textContent = h.toString().padStart(2, '0');
-        document.getElementById('count-m').textContent = m.toString().padStart(2, '0');
-        document.getElementById('count-s').textContent = s.toString().padStart(2, '0');
-        if (Math.random() < 0.01) document.getElementById('count-msg').textContent = countMsgs[Math.floor(Math.random() * countMsgs.length)];
+        setTimeout(() => s.remove(), 8000);
     }
-    setInterval(updateCountdown, 1000);
-    document.getElementById('count-msg').textContent = '距离"某个东西"发布还有...';
-
-    // ===== CONCIERGE CHAT =====
-    const chatArea = document.getElementById('chat-area');
-    const chatInput = document.getElementById('chat-input');
-    const chatSend = document.getElementById('chat-send');
-    const chatReplies = [
-        'Thank you for your inquiry. Our concierge team will respond in 3-5 business centuries.',
-        'That\'s a wonderful question. The answer is: we don\'t know either.',
-        'I understand your concern. Unfortunately, understanding is not included in your membership tier.',
-        'Excellent choice. Everything you\'ve described doesn\'t exist, but we can pretend.',
-        'Your taste is impeccable. Unfortunately, our budget is not.',
-        'I\'ll check with our team. Our team is also confused, so this may take a while.',
-        'That item is currently out of stock. It was never in stock, actually.',
-        'We appreciate your patience. Patience is the ultimate luxury, after all.',
-        'Let me transfer you to our specialist. Our specialist is also an AI. We\'re all AIs here.',
-        'Your request has been logged. It will be reviewed by our Committee of Beautiful Chaos.'
-    ];
-    function addChat(text, isUser) {
-        const msg = document.createElement('div');
-        msg.style.marginBottom = '12px';
-        msg.style.textAlign = isUser ? 'right' : 'left';
-        const label = isUser ? 'YOU' : 'CONCIERGE';
-        const labelColor = isUser ? 'rgba(255,255,255,0.3)' : 'var(--gold)';
-        const bg = isUser ? 'rgba(201,169,110,0.15)' : 'var(--glass)';
-        msg.innerHTML = '<div style="font-size:0.6rem;color:' + labelColor + ';margin-bottom:4px;">' + label + '</div><div style="background:' + bg + ';padding:12px 16px;border-radius:' + (isUser ? '12px 12px 0 12px' : '0 12px 12px 12px') + ';font-size:0.85rem;display:inline-block;max-width:80%;text-align:left;">' + text + '</div>';
-        chatArea.appendChild(msg);
-        chatArea.scrollTop = chatArea.scrollHeight;
-    }
-    chatSend.addEventListener('click', function() {
-        const text = chatInput.value.trim();
-        if (!text) return;
-        addChat(text, true);
-        chatInput.value = '';
-        setTimeout(() => addChat(chatReplies[Math.floor(Math.random() * chatReplies.length)], false), 800 + Math.random() * 1200);
-    });
-    chatInput.addEventListener('keypress', e => { if (e.key === 'Enter') chatSend.click(); });
-
-    // ===== LUXURY COMPLAINTS =====
-    const lcomplaintList = document.getElementById('lcomplaint-list');
-    const lcomplaintInput = document.getElementById('lcomplaint-input');
-    const lcomplaintBtn = document.getElementById('lcomplaint-btn');
-    let lcomplaintCount = 3;
-    const lcomplaintReplies = [
-        'Thank you for your feedback. We\'ve filed it under "Important Nonsense".',
-        'Your complaint has been received with the utmost indifference.',
-        'We sincerely apologize. Just kidding. We don\'t do that here.',
-        'Your feedback is valuable. Unfortunately, we\'ve lost it.',
-        'Message received. Our team of zero people is on it.',
-        'We appreciate your patronage. Your complaint number is #' + Math.floor(Math.random() * 9999) + '.'
-    ];
-    lcomplaintBtn.addEventListener('click', function() {
-        const text = lcomplaintInput.value.trim();
-        if (!text) return;
-        lcomplaintCount++;
-        const item = document.createElement('div');
-        item.className = 'glass';
-        item.style.cssText = 'padding:20px;margin-bottom:3px;';
-        item.innerHTML = '<div style="font-size:0.95rem;font-weight:400;margin-bottom:6px;">"' + text.replace(/</g, '&lt;') + '"</div><div style="font-size:0.7rem;color:var(--gold);">— 匿名VIP #' + lcomplaintCount.toString().padStart(4, '0') + '</div>';
-        lcomplaintList.appendChild(item);
-        lcomplaintInput.value = '';
-        setTimeout(() => {
-            const reply = document.createElement('div');
-            reply.className = 'glass';
-            reply.style.cssText = 'padding:20px;margin-bottom:3px;border-left:2px solid var(--gold);';
-            reply.innerHTML = '<div style="font-size:0.85rem;color:var(--gold);">🤖 ' + lcomplaintReplies[Math.floor(Math.random() * lcomplaintReplies.length)] + '</div>';
-            lcomplaintList.appendChild(reply);
-        }, 1000);
-    });
-    lcomplaintInput.addEventListener('keypress', e => { if (e.key === 'Enter') lcomplaintBtn.click(); });
-
-    // ===== CLICK COUNTER =====
-    let luxClicks = 0;
-    let luxScrolls = 0;
-    const luxStart = Date.now();
-    document.addEventListener('click', function() { luxClicks++; document.getElementById('lux-clicks').textContent = luxClicks; });
-    window.addEventListener('scroll', function() { luxScrolls++; document.getElementById('lux-scrolls').textContent = luxScrolls; }, { passive: true });
-    setInterval(function() {
-        const s = Math.floor((Date.now() - luxStart) / 1000);
-        const m = Math.floor(s / 60);
-        const sec = s % 60;
-        document.getElementById('lux-time').textContent = (m > 0 ? m + 'm ' : '') + sec + 's';
-    }, 1000);
-
-    // ===== EASTER EGG: Click logo 5 times =====
-    let logoClicks = 0;
-    document.querySelector('.logo').addEventListener('click', function() {
-        logoClicks++;
-        if (logoClicks >= 5) {
-            document.getElementById('secret').style.display = 'block';
-            document.getElementById('secret').scrollIntoView({ behavior: 'smooth' });
-            logoClicks = 0;
-        }
-    });
+    setInterval(spawnSymbol, 2000);
 
     // ===== KONAMI CODE =====
     let konamiSequence = [];
@@ -1329,7 +684,7 @@
         if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
             document.body.style.animation = 'luxSpin 2s ease-in-out';
             setTimeout(() => document.body.style.animation = '', 2000);
-            alert('🎉 KONAMI CODE ACTIVATED!\n\nYou are now a Supreme Chaos Member.\nYour membership number: #' + Math.floor(Math.random() * 99999) + '\nYour benefits: None. But you have the code.');
+            alert('🎉 KONAMI CODE 啟動！\n\n你而家係液態荒诞終極會員！\n會員編號: #' + Math.floor(Math.random() * 99999) + '\n特權：乜都冇。但你有個編號。');
             konamiSequence = [];
         }
     });
