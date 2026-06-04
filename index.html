@@ -1148,6 +1148,83 @@
         </div>
     </section>
 
+    <!-- DANMAKU (弹幕) -->
+    <section class="section">
+        <span class="section-title">弹幕墙 // Danmaku Wall</span>
+        <div id="danmaku-area" style="position:relative;height:200px;overflow:hidden;border:var(--border);background:var(--black);">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--white);font-size:14px;opacity:0.3;z-index:0;">弹幕区域</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:0;">
+            <input type="text" id="danmaku-input" placeholder="输入弹幕..." style="flex:1;padding:12px 16px;font-size:16px;font-family:var(--font);border:var(--border);border-right:none;">
+            <button id="danmaku-send" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--red);color:var(--white);border:var(--border);text-transform:uppercase;">发送</button>
+        </div>
+    </section>
+
+    <!-- COLOR SCHEME FLIPPER -->
+    <section class="section">
+        <span class="section-title">配色方案 // Color Chaos</span>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;">
+            <div class="color-cell" style="background:var(--red);color:var(--white);padding:40px 20px;text-align:center;border-right:var(--border);cursor:pointer;" onclick="document.documentElement.style.setProperty('--red','#00FF00')">
+                <div style="font-size:24px;font-weight:900;">红</div>
+                <div style="font-size:12px;opacity:0.7;">点击变绿</div>
+            </div>
+            <div class="color-cell" style="background:var(--blue);color:var(--yellow);padding:40px 20px;text-align:center;border-right:var(--border);cursor:pointer;" onclick="document.documentElement.style.setProperty('--blue','#FF00FF')">
+                <div style="font-size:24px;font-weight:900;">蓝</div>
+                <div style="font-size:12px;opacity:0.7;">点击变紫</div>
+            </div>
+            <div class="color-cell" style="background:var(--yellow);color:var(--black);padding:40px 20px;text-align:center;border-right:var(--border);cursor:pointer;" onclick="document.documentElement.style.setProperty('--yellow','#00FFFF')">
+                <div style="font-size:24px;font-weight:900;">黄</div>
+                <div style="font-size:12px;opacity:0.7;">点击变青</div>
+            </div>
+            <div class="color-cell" style="background:var(--black);color:var(--white);padding:40px 20px;text-align:center;cursor:pointer;" onclick="document.documentElement.style.setProperty('--red','#FF0000');document.documentElement.style.setProperty('--blue','#0000FF');document.documentElement.style.setProperty('--yellow','#FFFF00')">
+                <div style="font-size:24px;font-weight:900;">重置</div>
+                <div style="font-size:12px;opacity:0.7;">恢复原始</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABSTRACT HALL OF FAME -->
+    <section class="section">
+        <span class="section-title">抽象名人堂 // Hall of Fame</span>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0;">
+            <div style="border-right:var(--border);border-bottom:var(--border);padding:30px;text-align:center;background:var(--yellow);">
+                <div style="font-size:64px;">🏆</div>
+                <div style="font-size:18px;font-weight:900;margin:8px 0;">最无意义奖</div>
+                <div style="font-size:13px;color:#666;">获奖者：你（因为你看到了这里）</div>
+            </div>
+            <div style="border-bottom:var(--border);padding:30px;text-align:center;background:var(--black);color:var(--white);">
+                <div style="font-size:64px;">🥇</div>
+                <div style="font-size:18px;font-weight:900;margin:8px 0;">最佳浪费时间奖</div>
+                <div style="font-size:13px;color:#999;">获奖者：还是你</div>
+            </div>
+            <div style="border-right:var(--border);padding:30px;text-align:center;background:var(--red);color:var(--white);">
+                <div style="font-size:64px;">🎖️</div>
+                <div style="font-size:18px;font-weight:900;margin:8px 0;">最佳忍耐力奖</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.7);">获奖者：依然还是你</div>
+            </div>
+            <div style="padding:30px;text-align:center;">
+                <div style="font-size:64px;">💀</div>
+                <div style="font-size:18px;font-weight:900;margin:8px 0;">精神状态奖</div>
+                <div style="font-size:13px;color:#666;">获奖者：站长本人</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RANDOM BUTTONS -->
+    <section class="section">
+        <span class="section-title">无意义按钮 // Useless Buttons</span>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button onclick="this.textContent='已按下'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--white);color:var(--black);border:var(--border);">按我</button>
+            <button onclick="this.style.display='none'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--red);color:var(--white);border:4px solid var(--red);">消失按钮</button>
+            <button onmouseover="this.textContent='别碰我'" onmouseout="this.textContent='碰我'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--blue);color:var(--yellow);border:var(--border);">碰我</button>
+            <button onclick="alert('你赢了！赢了什么？不知道。')" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--yellow);color:var(--black);border:var(--border);">赢</button>
+            <button onclick="document.body.style.transform='rotate('+Math.random()*10+'deg)';setTimeout(()=>document.body.style.transform='',1000)" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--black);color:var(--white);border:var(--border);">地震</button>
+            <button onclick="for(let i=0;i<50;i++){const e=document.createElement('div');e.textContent='🎉';e.style.cssText='position:fixed;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;font-size:24px;z-index:9999;pointer-events:none;';document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--red);color:var(--white);border:4px solid var(--white);">🎉轰炸</button>
+            <button onclick="this.textContent='已过期';this.style.opacity='0.3';this.style.cursor='not-allowed'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--white);color:var(--black);border:var(--border);">已过期按钮</button>
+            <button id="mirror-btn" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--white);color:var(--black);border:var(--border);">镜像</button>
+        </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-brand">CHAOS<span>.</span></div>
@@ -1664,6 +1741,40 @@
                     document.getElementById('counter-4').style.animation = '';
                 }, 300);
             }
+        });
+
+        // ===== DANMAKU =====
+        const danmakuArea = document.getElementById('danmaku-area');
+        const danmakuInput = document.getElementById('danmaku-input');
+        const danmakuSend = document.getElementById('danmaku-send');
+        const danmakuTexts = ['哈哈哈','？？？','抽象','666','笑死','救命','这是什么','我裂开了','绝了','离谱'];
+
+        function spawnDanmaku(text) {
+            const d = document.createElement('div');
+            d.textContent = text || danmakuTexts[Math.floor(Math.random() * danmakuTexts.length)];
+            d.style.cssText = 'position:absolute;white-space:nowrap;color:#' + Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0') + ';font-size:' + (14 + Math.random()*12) + 'px;font-weight:900;top:' + (Math.random()*170+10) + 'px;right:0;z-index:1;';
+            danmakuArea.appendChild(d);
+            const speed = 3000 + Math.random() * 4000;
+            const width = danmakuArea.offsetWidth + d.offsetWidth;
+            d.animate([
+                { transform: 'translateX(0)' },
+                { transform: 'translateX(-' + width + 'px)' }
+            ], { duration: speed, easing: 'linear' }).onfinish = () => d.remove();
+        }
+
+        danmakuSend.addEventListener('click', function() {
+            const text = danmakuInput.value.trim();
+            if (text) { spawnDanmaku(text); danmakuInput.value = ''; }
+        });
+        danmakuInput.addEventListener('keypress', e => { if (e.key === 'Enter') danmakuSend.click(); });
+
+        // 自动弹幕
+        setInterval(() => { if (Math.random() < 0.6) spawnDanmaku(); }, 1500);
+
+        // ===== MIRROR BUTTON =====
+        document.getElementById('mirror-btn').addEventListener('click', function() {
+            document.body.style.transform = document.body.style.transform === 'scaleX(-1)' ? '' : 'scaleX(-1)';
+            this.textContent = this.textContent === '镜像' ? '还原' : '镜像';
         });
 
         // ===== FOOTER =====

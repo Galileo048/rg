@@ -344,6 +344,196 @@
             .hero { padding: 40px 20px 60px; }
             .section { padding: 0 20px 60px; }
             .stat-row { grid-template-columns: repeat(2, 1fr); }
+            .guess-area { flex-direction: column; }
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #F0F0F0;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #FF2D55;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .progress-text {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* ===== GUESS GAME ===== */
+        .guess-area {
+            display: flex;
+            gap: 3px;
+        }
+        .guess-card {
+            flex: 1;
+            background: #F8F8F8;
+            padding: 40px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 150ms;
+            border-left: 3px solid transparent;
+        }
+        .guess-card:hover {
+            background: #000;
+            color: #FFF;
+            border-left-color: #FF2D55;
+        }
+        .guess-card:hover .guess-sub { color: #999; }
+        .guess-emoji { font-size: 3rem; margin-bottom: 16px; }
+        .guess-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+        .guess-sub { font-size: 0.85rem; color: #999; }
+
+        /* ===== QUOTE CAROUSEL ===== */
+        .carousel {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 0;
+        }
+        .carousel-quote {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            min-height: 100px;
+            color: #000;
+        }
+        .carousel-author {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 24px;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            background: #DDD;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 150ms;
+            border: none;
+        }
+        .carousel-dot.active { background: #FF2D55; transform: scale(1.3); }
+
+        /* ===== EASTER EGG ===== */
+        .egg-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+        }
+        .egg-cell {
+            aspect-ratio: 1;
+            background: #F8F8F8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 150ms;
+        }
+        .egg-cell:hover { background: #FF2D55; transform: scale(1.1); }
+        .egg-cell.revealed { background: #000; color: #FFF; }
+
+        /* ===== FLOATING EMOJI ===== */
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s;
+            opacity: 0.7;
+        }
+
+        /* ===== CONFESSION BOOTH ===== */
+        .confession-list {
+            max-width: 600px;
+        }
+        .confession-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #EEE;
+        }
+        .confession-item:last-child { border-bottom: none; }
+        .confession-text {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .confession-who {
+            font-size: 0.75rem;
+            color: #CCC;
+        }
+        .confession-input-row {
+            display: flex;
+            gap: 0;
+            margin-top: 16px;
+        }
+        .confession-input {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            border: 1px solid #EEE;
+            border-right: none;
+            border-radius: 50px 0 0 50px;
+            outline: none;
+        }
+        .confession-input:focus { border-color: #FF2D55; }
+        .confession-btn {
+            padding: 12px 24px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            background: #000;
+            color: #FFF;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .confession-btn:hover { background: #FF2D55; }
+
+        /* ===== MOOD PICKER ===== */
+        .mood-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .mood-btn {
+            font-size: 3rem;
+            cursor: pointer;
+            transition: transform 150ms;
+            background: none;
+            border: 3px solid transparent;
+            padding: 8px 12px;
+            border-radius: 12px;
+        }
+        .mood-btn:hover { transform: scale(1.3); border-color: #FF2D55; }
+        .mood-btn.selected { border-color: #FF2D55; background: #FFF0F3; }
+        .mood-result {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #999;
+            min-height: 30px;
         }
     </style>
 </head>
@@ -502,6 +692,97 @@
     </div>
 </section>
 
+<!-- PROGRESS BAR -->
+<section class="section">
+    <h2 class="section-title">进度条</h2>
+    <p class="section-subtitle">永远不会完成的事情</p>
+    <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">正在加载人生的意义... 0%</div>
+    </div>
+</section>
+
+<!-- GUESS GAME -->
+<section class="section">
+    <h2 class="section-title">猜猜这是什么</h2>
+    <p class="section-subtitle">其实答案不重要</p>
+    <div class="guess-area">
+        <div class="guess-card">
+            <div class="guess-emoji">🪞</div>
+            <div class="guess-title">镜子</div>
+            <div class="guess-sub">你看到了什么？</div>
+        </div>
+        <div class="guess-card">
+            <div class="guess-emoji">🕳️</div>
+            <div class="guess-title">黑洞</div>
+            <div class="guess-sub">还是你的人生？</div>
+        </div>
+        <div class="guess-card">
+            <div class="guess-emoji">🧊</div>
+            <div class="guess-title">冰块</div>
+            <div class="guess-sub">正在融化</div>
+        </div>
+        <div class="guess-card">
+            <div class="guess-emoji">🎯</div>
+            <div class="guess-title">靶心</div>
+            <div class="guess-sub">你射中了什么？</div>
+        </div>
+    </div>
+</section>
+
+<!-- QUOTE CAROUSEL -->
+<section class="section">
+    <h2 class="section-title">轮播名言</h2>
+    <p class="section-subtitle">自动播放，无法暂停</p>
+    <div class="carousel">
+        <div class="carousel-quote" id="carousel-quote"></div>
+        <div class="carousel-author" id="carousel-author"></div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+</section>
+
+<!-- MOOD PICKER -->
+<section class="section">
+    <h2 class="section-title">你现在的心情</h2>
+    <p class="section-subtitle">选择一个emoji，看看会发生什么</p>
+    <div class="mood-row" id="mood-row">
+        <button class="mood-btn" data-mood="happy">😊</button>
+        <button class="mood-btn" data-mood="confused">😵‍💫</button>
+        <button class="mood-btn" data-mood="angry">🤬</button>
+        <button class="mood-btn" data-mood="sad">🥲</button>
+        <button class="mood-btn" data-mood="chaos">🤡</button>
+        <button class="mood-btn" data-mood="zen">🧘</button>
+    </div>
+    <div class="mood-result" id="mood-result"></div>
+</section>
+
+<!-- EASTER EGG GRID -->
+<section class="section">
+    <h2 class="section-title">彩蛋矩阵</h2>
+    <p class="section-subtitle">点击格子，寻找隐藏的彩蛋</p>
+    <div class="egg-grid" id="egg-grid"></div>
+</section>
+
+<!-- CONFESSION BOOTH -->
+<section class="section">
+    <h2 class="section-title">告解室</h2>
+    <p class="section-subtitle">匿名说出你的秘密（反正没人看）</p>
+    <div class="confession-list" id="confession-list">
+        <div class="confession-item">
+            <div class="confession-text">我其实看不懂这个页面在干什么</div>
+            <div class="confession-who">— 匿名 #001</div>
+        </div>
+        <div class="confession-item">
+            <div class="confession-text">我已经在这个网站上花了30分钟了</div>
+            <div class="confession-who">— 后悔的访客</div>
+        </div>
+    </div>
+    <div class="confession-input-row">
+        <input type="text" class="confession-input" id="confession-input" placeholder="说出你的秘密...">
+        <button class="confession-btn" id="confession-btn">告解</button>
+    </div>
+</section>
+
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-links">
@@ -571,6 +852,151 @@
         card.addEventListener('mouseleave', function() {
             this.style.transform = '';
         });
+    });
+
+    // ===== PROGRESS BAR =====
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const progressMsgs = [
+        '正在加载人生的意义...',
+        '正在思考存在的价值...',
+        '正在连接宇宙服务器...',
+        '正在下载哲学包...',
+        '正在编译你的命运...',
+        '正在初始化虚无模块...',
+        '正在等待永远不会来的响应...',
+        '正在计算薛定谔的猫...',
+        '正在渲染下一个加载画面...',
+        '正在验证你是否真的在乎...'
+    ];
+    let progress = 0;
+
+    function updateProgress() {
+        progress += Math.random() * 3 + 0.5;
+        if (progress > 95) progress = 95 - Math.random() * 10;
+        progressFill.style.width = progress + '%';
+        const msg = progressMsgs[Math.floor(Math.random() * progressMsgs.length)];
+        progressText.textContent = msg + ' ' + Math.floor(progress) + '%';
+    }
+    setInterval(updateProgress, 2000);
+
+    // ===== QUOTE CAROUSEL =====
+    const carouselQuotes = [
+        { text: '你不能控制风向，但你可以调整风帆。但这个页面没有风。', author: '— 不存在的智者' },
+        { text: '简约是复杂的终极形式。但这个页面的简约是懒惰的终极形式。', author: '— 达芬奇（大概）' },
+        { text: '每一块空白都在诉说着什么。但你听不到，因为你正在看手机。', author: '— 白色空间' },
+        { text: '真正的美不需要解释。但这个页面需要。', author: '— 设计师本人' },
+        { text: 'less is more。但在这个页面上，less 就是 less。', author: '— 极简主义的失败者' }
+    ];
+    let carouselIdx = 0;
+    const carouselQuote = document.getElementById('carousel-quote');
+    const carouselAuthor = document.getElementById('carousel-author');
+    const carouselDots = document.getElementById('carousel-dots');
+
+    carouselQuotes.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => { carouselIdx = i; updateCarousel(); });
+        carouselDots.appendChild(dot);
+    });
+
+    function updateCarousel() {
+        const q = carouselQuotes[carouselIdx];
+        carouselQuote.textContent = '「' + q.text + '」';
+        carouselAuthor.textContent = q.author;
+        document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+            d.classList.toggle('active', i === carouselIdx);
+        });
+    }
+    updateCarousel();
+    setInterval(() => { carouselIdx = (carouselIdx + 1) % carouselQuotes.length; updateCarousel(); }, 5000);
+
+    // ===== MOOD PICKER =====
+    const moodMessages = {
+      happy: '开心？你确定你不是在假装开心？',
+      confused: '困惑是正常的。如果你不困惑，说明你还没看懂。',
+      angry: '愤怒源于无力感。但你可以选择关掉这个页面。',
+      sad: '悲伤是暂时的。但这个页面是永恒的（大概）。',
+      chaos: '你选择了混乱。你是这个页面的灵魂伴侣。',
+      zen: '禅意？在这个页面上？你在开玩笑吧。'
+    };
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            const mood = this.getAttribute('data-mood');
+            document.getElementById('mood-result').textContent = moodMessages[mood];
+        });
+    });
+
+    // ===== EASTER EGG GRID =====
+    const eggGrid = document.getElementById('egg-grid');
+    const eggEmojis = ['🎉','💀','🤡','👻','🔥','🌈','🦄','💎','🎭','🎪','🪐','🌙','⭐','🎵','🔮','🪄','🧿','🎲','🎯','🧊'];
+    const eggSecrets = ['你找到了！但奖励是什么？无。','恭喜你，你是第' + Math.floor(Math.random()*999+1) + '个找到的人。','这个彩蛋其实什么也不是。','你赢了！赢了什么？不知道。','真棒。现在你的人生完整了吗？'];
+    const eggPositions = [3, 7, 12, 16, 19];
+
+    for (let i = 0; i < 20; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'egg-cell';
+        cell.textContent = '?';
+        cell.addEventListener('click', function() {
+            if (eggPositions.includes(i)) {
+                this.textContent = '🏆';
+                this.classList.add('revealed');
+                this.title = eggSecrets[eggPositions.indexOf(i)];
+                alert(eggSecrets[eggPositions.indexOf(i)]);
+            } else {
+                this.textContent = eggEmojis[i % eggEmojis.length];
+                setTimeout(() => { this.textContent = '?'; }, 1000);
+            }
+        });
+        eggGrid.appendChild(cell);
+    }
+
+    // ===== CONFESSION BOOTH =====
+    const confessionList = document.getElementById('confession-list');
+    const confessionInput = document.getElementById('confession-input');
+    const confessionBtn = document.getElementById('confession-btn');
+    let confessionCount = 2;
+    const confessionReplies = [
+        '已记录。已遗忘。', '你的秘密是安全的（因为没人在乎）。',
+        '系统已加密你的秘密。加密密码是：123456。',
+        '感谢告解。愿虚无与你同在。',
+        '已存入区块链。永远无法删除（但也没人想看）。',
+        '你的秘密已被宇宙吸收。宇宙表示：哦。'
+    ];
+
+    confessionBtn.addEventListener('click', function() {
+        const text = confessionInput.value.trim();
+        if (!text) return;
+        confessionCount++;
+        const item = document.createElement('div');
+        item.className = 'confession-item';
+        item.innerHTML = '<div class="confession-text">' + text.replace(/</g, '&lt;') + '</div><div class="confession-who">— 匿名 #' + confessionCount.toString().padStart(3, '0') + '</div>';
+        confessionList.appendChild(item);
+        confessionInput.value = '';
+        setTimeout(() => {
+            const reply = document.createElement('div');
+            reply.className = 'confession-item';
+            reply.innerHTML = '<div class="confession-text" style="color:#FF2D55;">🤖 ' + confessionReplies[Math.floor(Math.random() * confessionReplies.length)] + '</div><div class="confession-who">— 系统</div>';
+            confessionList.appendChild(reply);
+        }, 800);
+    });
+    confessionInput.addEventListener('keypress', e => { if (e.key === 'Enter') confessionBtn.click(); });
+
+    // ===== FLOATING EMOJI =====
+    const floatingEmoji = document.createElement('div');
+    floatingEmoji.className = 'floating-emoji';
+    floatingEmoji.textContent = '✨';
+    document.body.appendChild(floatingEmoji);
+
+    const floatingEmojis = ['✨','💫','⭐','🌟','💥','🔥','❄️','🫧','🪄','🎭'];
+    document.addEventListener('mousemove', function(e) {
+        floatingEmoji.style.left = (e.clientX + 16) + 'px';
+        floatingEmoji.style.top = (e.clientY + 16) + 'px';
+        if (Math.random() < 0.05) {
+            floatingEmoji.textContent = floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+        }
     });
 </script>
 </body>
