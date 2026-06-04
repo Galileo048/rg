@@ -555,8 +555,55 @@
         </div>
     </noscript>
 
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="nav-brand">CHAOS<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#qr">捐款</a></li>
+            <li><a href="#meme">梗图</a></li>
+            <li><a href="#errors">错误</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <h1 class="hero-title">
+            <span class="red">欢迎</span><br>
+            <span class="blue">来到</span><br>
+            <span class="yellow">我的网站</span>
+        </h1>
+        <p class="hero-subtitle" id="hero-subtitle">你来错地方了</p>
+        <button class="hero-btn" id="hero-btn">进入混沌 →</button>
+    </section>
+
     <script>
-        // JavaScript will be added in subsequent tasks
+        // ===== HERO SECTION =====
+        const heroSubtitles = [
+            '你来错地方了',
+            '请立即关闭',
+            '你确定要继续吗？',
+            '这里没有你想要的东西',
+            '回头是岸',
+            '你已经无法离开了',
+            '继续滚动？你确定？',
+            '前方高能预警'
+        ];
+
+        const heroSubtitle = document.getElementById('hero-subtitle');
+        const heroBtn = document.getElementById('hero-btn');
+
+        // 随机选择副标题
+        heroSubtitle.textContent = heroSubtitles[Math.floor(Math.random() * heroSubtitles.length)];
+
+        // 按钮点击效果 — 全屏闪烁
+        heroBtn.addEventListener('click', function() {
+            document.body.style.animation = 'flicker 0.1s ease-in-out 5';
+            setTimeout(() => {
+                document.body.style.animation = '';
+                alert('你点击了按钮。但什么也不会发生。');
+            }, 500);
+        });
     </script>
 </body>
 </html>
