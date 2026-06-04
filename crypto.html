@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚空链 — 混沌加密货币</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --cyan: #06B6D4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --green: #10B981;
+            --red: #EF4444;
+            --bg: #09090B;
+            --card: rgba(255,255,255,0.03);
+            --card-border: rgba(255,255,255,0.06);
+            --text: #FAFAFA;
+            --text-sub: #71717A;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: hidden; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* GLASS */
+        .glass { background: var(--card); backdrop-filter: blur(20px); border: 1px solid var(--card-border); }
+        .glass-strong { background: rgba(255,255,255,0.06); backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.1); }
+
+        /* NAV */
+        .nav { position: sticky; top: 0; z-index: 100; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; background: rgba(9,9,11,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, var(--cyan), #8B5CF6); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-sub); font-size: 0.82rem; font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--cyan); }
+        .nav-cta { padding: 10px 24px; background: var(--cyan); color: var(--bg) !important; border-radius: 8px; font-weight: 700 !important; transition: all 0.2s !important; }
+        .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(6,182,212,0.3); }
+        .nav-pages { display: flex; gap: 8px; margin-left: 20px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.06); }
+        .nav-pages a { font-size: 0.7rem; color: var(--text-sub); text-decoration: none; padding: 4px 8px; border-radius: 4px; transition: all 0.2s; }
+        .nav-pages a:hover { background: var(--cyan-glow); color: var(--cyan); }
+
+        /* HERO */
+        .hero { padding: 100px 40px 60px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--cyan-glow); color: var(--cyan); border-radius: 20px; font-size: 0.72rem; font-weight: 600; margin-bottom: 20px; border: 1px solid rgba(6,182,212,0.2); }
+        .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 16px; }
+        .hero h1 span { color: var(--cyan); }
+        .hero-sub { font-size: 1rem; color: var(--text-sub); margin-bottom: 32px; line-height: 1.7; }
+        .hero-actions { display: flex; gap: 12px; }
+        .btn-cyan { padding: 14px 32px; background: var(--cyan); color: var(--bg); border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .btn-cyan:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,182,212,0.3); }
+        .btn-ghost { padding: 14px 32px; background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+        /* CHART PREVIEW */
+        .chart-card { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+        .chart-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--cyan), #8B5CF6); }
+        .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .chart-pair { font-weight: 700; font-size: 1.1rem; }
+        .chart-price { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; }
+        .chart-change { font-size: 0.85rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+        .chart-change.up { color: var(--green); background: rgba(16,185,129,0.1); }
+        .chart-change.down { color: var(--red); background: rgba(239,68,68,0.1); }
+        .chart-area { height: 200px; position: relative; margin-bottom: 16px; }
+        .chart-canvas { width: 100%; height: 100%; }
+        .chart-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .chart-stat { text-align: center; }
+        .chart-stat-label { font-size: 0.65rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; }
+        .chart-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+
+        /* SECTION */
+        .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+        .section-label { font-size: 0.7rem; font-weight: 600; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+        .section-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+        .section-desc { color: var(--text-sub); font-size: 0.95rem; margin-bottom: 40px; max-width: 500px; }
+
+        /* SECURITY CARDS */
+        .security-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .security-card { padding: 28px; border-radius: 12px; transition: all 0.3s; cursor: default; position: relative; overflow: hidden; }
+        .security-card:hover { transform: translateY(-4px); border-color: rgba(6,182,212,0.3); box-shadow: 0 8px 30px rgba(6,182,212,0.1); }
+        .security-icon { font-size: 1.8rem; margin-bottom: 16px; }
+        .security-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+        .security-card p { font-size: 0.82rem; color: var(--text-sub); line-height: 1.6; }
+        .security-badge { position: absolute; top: 16px; right: 16px; font-size: 0.6rem; padding: 3px 8px; border-radius: 4px; background: rgba(16,185,129,0.1); color: var(--green); font-weight: 600; }
+
+        /* WALLET */
+        .wallet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .wallet-card { padding: 24px; border-radius: 12px; text-align: center; transition: all 0.3s; cursor: pointer; }
+        .wallet-card:hover { transform: translateY(-4px); border-color: rgba(6,182,212,0.3); }
+        .wallet-icon { font-size: 2rem; margin-bottom: 12px; }
+        .wallet-name { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+        .wallet-status { font-size: 0.7rem; font-weight: 600; }
+        .wallet-status.connected { color: var(--green); }
+        .wallet-status.pending { color: #F59E0B; }
+        .wallet-status.error { color: var(--red); }
+
+        /* TRUST */
+        .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .trust-card { padding: 28px; border-radius: 12px; text-align: center; }
+        .trust-num { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--cyan); line-height: 1; margin-bottom: 4px; }
+        .trust-label { font-size: 0.7rem; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; }
+        .trust-sub { font-size: 0.6rem; color: rgba(255,255,255,0.15); margin-top: 4px; }
+
+        /* PRICE TICKER */
+        .ticker { padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); overflow: hidden; white-space: nowrap; margin-bottom: 0; }
+        .ticker-inner { display: inline-flex; gap: 40px; animation: ticker 20s linear infinite; }
+        .ticker-item { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+        .ticker-pair { font-weight: 600; }
+        .ticker-price { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+        .ticker-change { font-size: 0.72rem; font-weight: 600; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* CTA */
+        .cta { padding: 100px 40px; text-align: center; }
+        .cta-box { max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(139,92,246,0.1) 100%); border: 1px solid rgba(6,182,212,0.2); border-radius: 20px; padding: 60px 40px; position: relative; overflow: hidden; }
+        .cta-box::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%); }
+        .cta-box h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; position: relative; }
+        .cta-box p { color: var(--text-sub); margin-bottom: 32px; position: relative; }
+        .cta-btn { padding: 14px 36px; background: var(--cyan); color: var(--bg); border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; position: relative; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,182,212,0.3); }
+
+        /* FOOTER */
+        .footer { padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-sub); }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { color: var(--text-sub); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--cyan); }
+
+        /* DESIGN NOTE */
+        .design-note { position: fixed; bottom: 20px; right: 20px; background: rgba(255,255,255,0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); padding: 16px 20px; max-width: 260px; z-index: 200; font-size: 0.72rem; border-radius: 12px; }
+        .design-note h4 { font-size: 0.85rem; font-weight: 700; color: var(--cyan); margin-bottom: 6px; }
+        .design-note ul { list-style: none; }
+        .design-note ul li { padding: 2px 0; color: var(--text-sub); }
+        .design-note ul li::before { content: "/ "; color: var(--cyan); font-weight: 700; }
+
+        @keyframes glitch { 0% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(2px, -2px); } 100% { transform: translate(0); } }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .security-grid { grid-template-columns: 1fr; }
+            .wallet-grid { grid-template-columns: repeat(2, 1fr); }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .nav-links, .nav-pages { display: none; }
+            .hero { padding: 80px 20px 40px; }
+            .section { padding: 60px 20px; }
+            .wallet-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+    <div style="display:flex;align-items:center;">
+        <div class="logo">
+            <div class="logo-icon">⛓</div>
+            虚空链
+        </div>
+        <div class="nav-pages">
+            <a href="index.html">混沌</a>
+            <a href="minimal.html">極簡</a>
+            <a href="luxury.html">奢華</a>
+            <a href="ai.html">AI</a>
+        </div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#security">安全</a></li>
+        <li><a href="#wallet">钱包</a></li>
+        <li><a href="#charts">行情</a></li>
+        <li><a href="#" class="nav-cta">開始交易</a></li>
+    </ul>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-inner" id="ticker-inner"></div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <div class="hero-badge">● 主网已上线</div>
+        <h1>在<span>虚無</span>中<br>安全交易</h1>
+        <p class="hero-sub">
+            一个不存在的区块链。交易不存在的代币。保护不存在的资产。<br>
+            但安全性是真的。（先怪）
+        </p>
+        <div class="hero-actions">
+            <button class="btn-cyan" onclick="alert('🎉 歡迎加入虚空链！\n\n您的錢包地址：0x' + Math.random().toString(16).slice(2,14) + '\n初始餘額：∞ ETH\n但這些都不存在。')">開始交易</button>
+            <button class="btn-ghost" onclick="document.getElementById('charts').scrollIntoView({behavior:'smooth'})">查看行情</button>
+        </div>
+    </div>
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <div class="chart-pair">VOID / ETH</div>
+                <div class="chart-price" id="hero-price">$0.00</div>
+            </div>
+            <div class="chart-change up" id="hero-change">+0.00%</div>
+        </div>
+        <div class="chart-area">
+            <canvas class="chart-canvas" id="hero-chart"></canvas>
+        </div>
+        <div class="chart-stats">
+            <div class="chart-stat">
+                <div class="chart-stat-label">24h Volume</div>
+                <div class="chart-stat-value" id="hero-vol">$0</div>
+            </div>
+            <div class="chart-stat">
+                <div class="chart-stat-label">Market Cap</div>
+                <div class="chart-stat-value">$∞</div>
+            </div>
+            <div class="chart-stat">
+                <div class="chart-stat-label">Liquidity</div>
+                <div class="chart-stat-value" id="hero-liq">$0</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECURITY -->
+<section class="section" id="security">
+    <div class="section-label">安全保障</div>
+    <h2 class="section-title">多层防护</h2>
+    <p class="section-desc">以下安全功能全部都存在。或者不存在。你无法验证。因为验证本身就不安全。</p>
+    <div class="security-grid">
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">🔐</div>
+            <h3>量子加密</h3>
+            <p>使用量子计算机进行加密。但量子计算机也不存在。所以你的资产是双重安全的。</p>
+        </div>
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">🛡️</div>
+            <h3>虚空防火墙</h3>
+            <p>防火墙由虚无构建。黑客无法攻破虚无。因为虚无什么都不是。</p>
+        </div>
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">🧬</div>
+            <h3>液态签名</h3>
+            <p>每笔交易都需要液态签名。签名会流动、变形、最终消失。很安全。</p>
+        </div>
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">🌊</div>
+            <h3>混沌共识</h3>
+            <p>网络节点通过混沌算法达成共识。共识结果：没有共识。这就是共识。</p>
+        </div>
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">🔮</div>
+            <h3>预言机守护</h3>
+            <p>预言机会预测所有可能的攻击。然后告诉你：攻击不会发生。因为一切都是虚无的。</p>
+        </div>
+        <div class="security-card glass">
+            <div class="security-badge">ACTIVE</div>
+            <div class="security-icon">⚡</div>
+            <h3>闪电验证</h3>
+            <p>交易验证速度：0.0001秒。但验证结果：交易不存在。所以不需要验证。</p>
+        </div>
+    </div>
+</section>
+
+<!-- WALLET -->
+<section class="section" id="wallet">
+    <div class="section-label">钱包集成</div>
+    <h2 class="section-title">连接你的钱包</h2>
+    <p class="section-desc">以下钱包全部可以连接。连接后你会得到：什么都没有。但连接本身就是一种体验。</p>
+    <div class="wallet-grid">
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='已连接 ✓';this.querySelector('.wallet-status').className='wallet-status connected';this.querySelector('.wallet-status').style.animation='glitch 0.3s'">
+            <div class="wallet-icon">🦊</div>
+            <div class="wallet-name">MetaMask</div>
+            <div class="wallet-status pending">点击连接</div>
+        </div>
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接失败';this.querySelector('.wallet-status').className='wallet-status error';alert('連接失敗！MetaMask回覆：「我不認識這個鏈。」')">
+            <div class="wallet-icon">🐺</div>
+            <div class="wallet-name">Phantom</div>
+            <div class="wallet-status pending">点击连接</div>
+        </div>
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='已连接 ✓';this.querySelector('.wallet-status').className='wallet-status connected'">
+            <div class="wallet-icon">💙</div>
+            <div class="wallet-name">Trust Wallet</div>
+            <div class="wallet-status pending">点击连接</div>
+        </div>
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接中... 100年';this.querySelector('.wallet-status').className='wallet-status pending'">
+            <div class="wallet-icon">🌈</div>
+            <div class="wallet-name">Rainbow</div>
+            <div class="wallet-status pending">点击连接</div>
+        </div>
+    </div>
+</section>
+
+<!-- CHARTS -->
+<section class="section" id="charts">
+    <div class="section-label">实时行情</div>
+    <h2 class="section-title">价格走势</h2>
+    <p class="section-desc">以下图表显示实时价格。价格是随机生成的。所以它是真实的。或者不是。</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
+        <div class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-pair">VOID / BTC</div>
+                    <div class="chart-price mono" id="chart1-price">$0.00</div>
+                </div>
+                <div class="chart-change up" id="chart1-change">+0.00%</div>
+            </div>
+            <div class="chart-area"><canvas class="chart-canvas" id="chart1"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-pair">CHAOS / USDT</div>
+                    <div class="chart-price mono" id="chart2-price">$0.00</div>
+                </div>
+                <div class="chart-change down" id="chart2-change">-0.00%</div>
+            </div>
+            <div class="chart-area"><canvas class="chart-canvas" id="chart2"></canvas></div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST -->
+<section class="section">
+    <div class="section-label">信任指标</div>
+    <h2 class="section-title">数据透明</h2>
+    <p class="section-desc">以下数据全部经过审计。审计方：虚无。审计结果：数据存在。或者不存在。</p>
+    <div class="trust-grid">
+        <div class="trust-card glass">
+            <div class="trust-num" id="trust-tvl">$0</div>
+            <div class="trust-label">总锁仓量</div>
+            <div class="trust-sub">（锁在虚无中）</div>
+        </div>
+        <div class="trust-card glass">
+            <div class="trust-num" id="trust-users">0</div>
+            <div class="trust-label">活跃用户</div>
+            <div class="trust-sub">（或者都是机器人）</div>
+        </div>
+        <div class="trust-card glass">
+            <div class="trust-num">0</div>
+            <div class="trust-label">安全事故</div>
+            <div class="trust-sub">（因为没有东西可以黑）</div>
+        </div>
+        <div class="trust-card glass">
+            <div class="trust-num">100%</div>
+            <div class="trust-label">正常运行</div>
+            <div class="trust-sub">（其实从没运行过）</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="cta-box">
+        <h2>准备好进入虚空了吗？</h2>
+        <p>零手续费。零确认时间。零存在感。</p>
+        <button class="cta-btn" onclick="alert('🎉 欢迎加入虚空链！\n\n您的钱包地址：0x' + Math.random().toString(16).slice(2,14) + '\n初始余额：∞ VOID\n\n但这些都不存在。\n就像你的资产一样。')">立即开始 →</button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div>© 2024 虚空链. 保留一切权利（其实没有权利）。</div>
+    <div class="footer-links">
+        <a href="index.html">混沌</a>
+        <a href="minimal.html">极简</a>
+        <a href="luxury.html">奢华</a>
+        <a href="ai.html">AI</a>
+    </div>
+</footer>
+
+<!-- DESIGN NOTE -->
+<div class="design-note">
+    <h4>Dark Fintech</h4>
+    <ul>
+        <li>Glassmorphism 玻璃态</li>
+        <li>实时图表动画</li>
+        <li>错误交互逻辑</li>
+        <li>JetBrains Mono</li>
+        <li>虚空链主题</li>
+    </ul>
+</div>
+
+<script>
+    // ===== WRONG TICKER =====
+    const tickerData = [
+      { pair: 'VOID/ETH', price: 0, change: 0 },
+      { pair: 'CHAOS/BTC', price: 0, change: 0 },
+      { pair: 'NULL/USDT', price: 0, change: 0 },
+      { pair: 'VOID/USD', price: 0, change: 0 },
+      { pair: 'NAN/ETH', price: 0, change: 0 },
+      { pair: '∞/BTC', price: 0, change: 0 },
+    ];
+    function renderTicker() {
+      const el = document.getElementById('ticker-inner');
+      el.innerHTML = '';
+      const items = [...tickerData, ...tickerData];
+      items.forEach(t => {
+        t.price = Math.random() * 1000;
+        t.change = (Math.random() - 0.5) * 20;
+        const color = t.change >= 0 ? 'var(--green)' : 'var(--red)';
+        const sign = t.change >= 0 ? '+' : '';
+        el.innerHTML += '<div class="ticker-item"><span class="ticker-pair">' + t.pair + '</span><span class="ticker-price" style="color:' + color + '">$' + t.price.toFixed(2) + '</span><span class="ticker-change" style="color:' + color + '">' + sign + t.change.toFixed(2) + '%</span></div>';
+      });
+    }
+    renderTicker();
+    setInterval(renderTicker, 3000);
+
+    // ===== WRONG CHART DRAWING =====
+    function drawWrongChart(canvasId, color) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = canvas.offsetHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // 生成随机但"像"价格走势的数据
+      const points = [];
+      let y = h / 2;
+      for (let x = 0; x < w; x += 3) {
+        y += (Math.random() - 0.5) * 20;
+        y = Math.max(20, Math.min(h - 20, y));
+        points.push({ x, y });
+      }
+
+      // 渐变填充
+      const gradient = ctx.createLinearGradient(0, 0, 0, h);
+      gradient.addColorStop(0, color + '30');
+      gradient.addColorStop(1, color + '00');
+
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // 线条
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // ===== WRONG PRICE UPDATES =====
+    function updatePrices() {
+      // Hero chart - 价格是随机的
+      const heroPrice = Math.random() * 1000;
+      const heroChange = (Math.random() - 0.5) * 20;
+      document.getElementById('hero-price').textContent = '$' + heroPrice.toFixed(2);
+      const hc = document.getElementById('hero-change');
+      hc.textContent = (heroChange >= 0 ? '+' : '') + heroChange.toFixed(2) + '%';
+      hc.className = 'chart-change ' + (heroChange >= 0 ? 'up' : 'down');
+      document.getElementById('hero-vol').textContent = '$' + (Math.random() * 1000000).toFixed(0);
+      document.getElementById('hero-liq').textContent = '$' + (Math.random() * 500000).toFixed(0);
+
+      // Chart 1
+      const c1p = Math.random() * 50000;
+      document.getElementById('chart1-price').textContent = '$' + c1p.toFixed(2);
+      const c1c = (Math.random() - 0.5) * 10;
+      const c1e = document.getElementById('chart1-change');
+      c1e.textContent = (c1c >= 0 ? '+' : '') + c1c.toFixed(2) + '%';
+      c1e.className = 'chart-change ' + (c1c >= 0 ? 'up' : 'down');
+
+      // Chart 2
+      const c2p = Math.random() * 100;
+      document.getElementById('chart2-price').textContent = '$' + c2p.toFixed(2);
+      const c2c = (Math.random() - 0.5) * 15;
+      const c2e = document.getElementById('chart2-change');
+      c2e.textContent = (c2c >= 0 ? '+' : '') + c2c.toFixed(2) + '%';
+      c2e.className = 'chart-change ' + (c2c >= 0 ? 'up' : 'down');
+
+      // Trust
+      document.getElementById('trust-tvl').textContent = '$' + (Math.random() * 10000000).toFixed(0);
+      document.getElementById('trust-users').textContent = Math.floor(Math.random() * 10000);
+
+      drawWrongChart('hero-chart', '#06B6D4');
+      drawWrongChart('chart1', '#06B6D4');
+      drawWrongChart('chart2', '#EF4444');
+    }
+    updatePrices();
+    setInterval(updatePrices, 2000);
+
+    // ===== WRONG WALLET CONNECTION =====
+    // MetaMask connects but shows wrong balance
+    // Phantom fails with absurd error
+    // Trust Wallet connects but to wrong network
+    // Rainbow takes forever
+
+    // ===== KONAMI CODE =====
+    let konamiSequence = [];
+    const konamiCode = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    document.addEventListener('keydown', function(e) {
+        konamiSequence.push(e.key);
+        if (konamiSequence.length > 10) konamiSequence.shift();
+        if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
+            document.body.style.animation = 'glitch 0.5s ease-in-out 3';
+            alert('🎉 KONAMI CODE！\n\n虚空链终极模式已激活！\n\n你的钱包现在有：∞ VOID\n但这些VOID会自动变成：0 VOID\n然后又变回：∞ VOID\n\n这就是区块链的本质。');
+            konamiSequence = [];
+        }
+    });
+</script>
+</body>
+</html>
