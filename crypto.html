@@ -147,9 +147,42 @@
             .section { padding: 60px 20px; }
             .wallet-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
         }
-        /* TOAST */
-        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(9,9,11,0.95); backdrop-filter: blur(20px); color: var(--cyan); padding: 14px 28px; border-radius: 10px; border: 1px solid var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        /* 通知样式1：全屏闪烁 */
+        .notify-flash { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        .notify-flash-bg { position: absolute; inset: 0; animation: flashBg 0.8s ease-out forwards; }
+        @keyframes flashBg { 0% { background: rgba(239,68,68,0.8); } 50% { background: rgba(6,182,212,0.8); } 100% { background: transparent; } }
+        .notify-flash-text { position: relative; font-size: clamp(1.5rem,4vw,3rem); font-weight: 900; text-align: center; color: #FFF; text-shadow: 0 0 40px rgba(0,0,0,0.5); animation: flashText 0.8s ease-out forwards; padding: 20px; }
+        @keyframes flashText { 0% { transform: scale(2); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+
+        /* 通知样式2：弹窗 */
+        .notify-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(0.8); z-index: 10001; background: rgba(9,9,11,0.98); border: 2px solid var(--red); padding: 40px; max-width: 400px; width: 90vw; text-align: center; opacity: 0; transition: all 0.3s; backdrop-filter: blur(20px); }
+        .notify-box.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+        .notify-box h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; color: var(--red); }
+        .notify-box p { font-size: 0.85rem; color: var(--text-sub); margin-bottom: 20px; line-height: 1.6; }
+        .notify-box button { padding: 10px 24px; background: var(--red); color: #FFF; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+        /* 通知样式3：底部弹出 */
+        .notify-banner { position: fixed; bottom: -100px; left: 0; right: 0; z-index: 10000; background: var(--red); color: #FFF; padding: 16px 24px; display: flex; align-items: center; justify-content: center; gap: 16px; transition: bottom 0.4s cubic-bezier(0.34,1.56,0.64,1); font-weight: 700; font-size: 0.9rem; }
+        .notify-banner.show { bottom: 0; }
+        .notify-banner button { padding: 6px 16px; background: #FFF; color: var(--red); border: none; border-radius: 4px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 0.8rem; }
+
+        /* 通知样式4：终端 */
+        .notify-terminal { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 10001; background: #000; border: 2px solid #0F0; padding: 24px; width: 500px; max-width: 90vw; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #0F0; display: none; }
+        .notify-terminal.show { display: block; }
+        .notify-terminal-line { margin-bottom: 4px; }
+        .notify-terminal-input { display: inline-block; width: 8px; height: 14px; background: #0F0; animation: termBlink 1s step-end infinite; vertical-align: text-bottom; }
+        @keyframes termBlink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* 通知样式5：彩纸爆炸 */
+        .confetti-piece { position: fixed; width: 10px; height: 10px; z-index: 10000; pointer-events: none; }
+
+        /* 通知样式6：震动 */
+        .shake-screen { animation: shakeScreen 0.5s ease-in-out; }
+        @keyframes shakeScreen { 0%,100% { transform: translateX(0); } 10% { transform: translateX(-10px) rotate(-1deg); } 20% { transform: translateX(10px) rotate(1deg); } 30% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 50% { transform: translateX(-5px); } 60% { transform: translateX(5px); } 70% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+
+        /* 通知样式7：矩阵雨 */
+        .matrix-col { position: fixed; top: -20px; z-index: 9999; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--green); pointer-events: none; writing-mode: vertical-rl; animation: matrixFall linear forwards; opacity: 0.7; }
+        @keyframes matrixFall { 0% { top: -20px; } 100% { top: 110vh; } }
     </style>
 </head>
 <body>
@@ -191,7 +224,7 @@
             但安全性是真的。（先怪）
         </p>
         <div class="hero-actions">
-            <button class="btn-cyan" onclick="toast('🎉 歡迎加入虚空链！地址：0x' + Math.random().toString(16).slice(2,14) + '。餘額：∞ ETH（不存在）。')">開始交易</button>
+            <button class="btn-cyan" onclick="notifyConfetti();notifyFlash('🎉 歡迎加入虚空链！')">開始交易</button>
             <button class="btn-ghost" onclick="document.getElementById('charts').scrollIntoView({behavior:'smooth'})">查看行情</button>
         </div>
     </div>
@@ -279,7 +312,7 @@
             <div class="wallet-name">MetaMask</div>
             <div class="wallet-status pending">点击连接</div>
         </div>
-        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接失败';this.querySelector('.wallet-status').className='wallet-status error';toast('連接失敗！MetaMask回覆：「我不認識這個鏈。」')">
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接失败';this.querySelector('.wallet-status').className='wallet-status error';notifyBox('連接失敗！MetaMask回覆：「我不認識這個鏈。」')">
             <div class="wallet-icon">🐺</div>
             <div class="wallet-name">Phantom</div>
             <div class="wallet-status pending">点击连接</div>
@@ -360,7 +393,7 @@
     <div class="cta-box">
         <h2>准备好进入虚空了吗？</h2>
         <p>零手续费。零确认时间。零存在感。</p>
-        <button class="cta-btn" onclick="toast('🎉 欢迎加入虚空链！地址：0x' + Math.random().toString(16).slice(2,14) + '。余额：∞ VOID（不存在）。')">立即开始 →</button>
+        <button class="cta-btn" onclick="notifyMatrix();setTimeout(()=>notifyFlash('🎉 欢迎加入虚空链！'),1500)">立即开始 →</button>
     </div>
 </section>
 
@@ -373,8 +406,8 @@
         <h2 style="font-size:2rem;font-weight:800;margin-bottom:8px;">充值翻倍！充100送1000！</h2>
         <p style="color:var(--text-sub);margin-bottom:24px;">前100名充值用户可获得10倍收益！错过再等一万年！</p>
         <div style="display:flex;gap:12px;justify-content:center;">
-            <button onclick="toast('🎉 充值成功！您的100 VOID已变成1000 VOID！（假的）')" style="padding:12px 28px;background:var(--red);color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">立即充值</button>
-            <button onclick="toast('倒计时已重置。又多了3分钟。但优惠还是假的。')" style="padding:12px 28px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">延长优惠</button>
+            <button onclick="notifyConfetti();notifyFlash('🎉 充值成功！')" style="padding:12px 28px;background:var(--red);color:#FFF;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">立即充值</button>
+            <button onclick="notifyShake('倒计时已重置。优惠还是假的。')" style="padding:12px 28px;background:transparent;color:var(--red);border:1px solid var(--red);border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">延长优惠</button>
         </div>
     </div>
 </section>
@@ -436,7 +469,7 @@
             </div>
         </div>
         <div style="text-align:center;margin-top:24px;">
-            <button onclick="toast('💡 小贴士：所有收益都是随机数。包括这个提示。')" style="padding:10px 24px;background:var(--green);color:var(--bg);border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:0.8rem;">查看收益详情</button>
+            <button onclick="notifyTerminal(['scanning wallet...','balance: ∞ VOID','error: balance is a social construct','tip: all returns are random'])" style="padding:10px 24px;background:var(--green);color:var(--bg);border:none;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;font-size:0.8rem;">查看收益详情</button>
         </div>
     </div>
 </section>
@@ -500,7 +533,7 @@
             <div style="font-weight:700;margin-bottom:4px;color:var(--red);">紧急通知</div>
             <div style="font-size:0.82rem;color:var(--text-sub);line-height:1.5;" id="scam-text"></div>
             <div style="display:flex;gap:8px;margin-top:12px;">
-                <button onclick="toast('🎉 已加入！您的VOID即将翻倍！（并不会）');this.closest('#scam-popup').style.display='none'" style="padding:8px 16px;background:var(--red);color:#FFF;border:none;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;">立即参与</button>
+                <button onclick="notifyConfetti();notifyFlash('🎉 已加入！VOID即将翻倍！');this.closest('#scam-popup').style.display='none'" style="padding:8px 16px;background:var(--red);color:#FFF;border:none;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;">立即参与</button>
                 <button onclick="this.closest('#scam-popup').style.display='none'" style="padding:8px 16px;background:transparent;color:var(--text-sub);border:1px solid rgba(255,255,255,0.1);border-radius:6px;font-size:0.75rem;cursor:pointer;">下次再说</button>
             </div>
         </div>
@@ -531,13 +564,108 @@
 </div>
 
 <script>
-    // ===== TOAST =====
-    function toast(msg) {
-        let t = document.querySelector('.toast');
-        if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
-        t.textContent = msg;
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2500);
+    // ===== 通知系统 =====
+    // 样式1：全屏闪烁
+    function notifyFlash(msg) {
+        const el = document.createElement('div');
+        el.className = 'notify-flash';
+        el.innerHTML = '<div class="notify-flash-bg"></div><div class="notify-flash-text">' + msg + '</div>';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+    }
+    // 样式2：弹窗
+    function notifyBox(msg) {
+        const el = document.createElement('div');
+        el.className = 'notify-box';
+        el.innerHTML = '<h3>🚨 警告</h3><p>' + msg + '</p><button onclick="this.closest(\'.notify-box\').remove()">关闭</button>';
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+    }
+    // 样式3：底部横幅
+    function notifyBanner(msg) {
+        const el = document.createElement('div');
+        el.className = 'notify-banner';
+        el.innerHTML = '<span>' + msg + '</span><button onclick="this.parentElement.remove()">关闭</button>';
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 500); }, 4000);
+    }
+    // 样式4：终端
+    function notifyTerminal(lines) {
+        const el = document.createElement('div');
+        el.className = 'notify-terminal';
+        document.body.appendChild(el);
+        el.classList.add('show');
+        let i = 0;
+        function typeLine() {
+            if (i < lines.length) {
+                const line = document.createElement('div');
+                line.className = 'notify-terminal-line';
+                line.textContent = '> ' + lines[i];
+                el.appendChild(line);
+                i++;
+                setTimeout(typeLine, 300 + Math.random() * 500);
+            } else {
+                const cursor = document.createElement('span');
+                cursor.className = 'notify-terminal-input';
+                el.appendChild(cursor);
+                setTimeout(() => el.remove(), 3000);
+            }
+        }
+        typeLine();
+    }
+    // 样式5：彩纸爆炸
+    function notifyConfetti() {
+        const colors = ['#FF0000','#06B6D4','#10B981','#F59E0B','#8B5CF6','#EC4899'];
+        for (let i = 0; i < 80; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = '50vw';
+            piece.style.top = '50vh';
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            piece.style.width = (6 + Math.random() * 10) + 'px';
+            piece.style.height = (6 + Math.random() * 10) + 'px';
+            document.body.appendChild(piece);
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 200 + Math.random() * 400;
+            const dx = Math.cos(angle) * velocity;
+            const dy = Math.sin(angle) * velocity;
+            piece.animate([
+                { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                { transform: 'translate(' + dx + 'px,' + (dy + 300) + 'px) rotate(' + (Math.random()*720) + 'deg)', opacity: 0 }
+            ], { duration: 1000 + Math.random() * 1000, easing: 'cubic-bezier(0.25,0.46,0.45,0.94)' }).onfinish = () => piece.remove();
+        }
+    }
+    // 样式6：震动
+    function notifyShake(msg) {
+        document.body.classList.add('shake-screen');
+        setTimeout(() => document.body.classList.remove('shake-screen'), 500);
+        notifyBanner(msg);
+    }
+    // 样式7：矩阵雨
+    function notifyMatrix() {
+        const chars = '虚空链VOID0123456789ABCDEF虚空链VOID';
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const col = document.createElement('div');
+                col.className = 'matrix-col';
+                col.style.left = Math.random() * 100 + 'vw';
+                col.style.animationDuration = (2 + Math.random() * 3) + 's';
+                let text = '';
+                for (let j = 0; j < 15; j++) text += chars[Math.floor(Math.random() * chars.length)] + ' ';
+                col.textContent = text;
+                document.body.appendChild(col);
+                setTimeout(() => col.remove(), 5000);
+            }, i * 100);
+        }
+    }
+
+    // 随机选择通知样式
+    const notifyStyles = [notifyFlash, notifyBox, notifyBanner, notifyShake];
+    function randomNotify(msg) {
+        const style = notifyStyles[Math.floor(Math.random() * notifyStyles.length)];
+        style(msg);
     }
 
     // ===== FAKE INVESTMENT RETURNS =====
@@ -589,6 +717,8 @@
         const popup = document.getElementById('scam-popup');
         document.getElementById('scam-text').textContent = scamTexts[Math.floor(Math.random() * scamTexts.length)];
         popup.style.display = 'block';
+        document.body.classList.add('shake-screen');
+        setTimeout(() => document.body.classList.remove('shake-screen'), 500);
     }
     setTimeout(showScam, 5000);
     setInterval(showScam, 30000);
@@ -710,7 +840,7 @@
         if (konamiSequence.length > 10) konamiSequence.shift();
         if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
             document.body.style.animation = 'glitch 0.5s ease-in-out 3';
-            toast('🎉 KONAMI CODE！虚空链终极模式已激活！VOID: ∞ → 0 → ∞。');
+            notifyConfetti();notifyFlash('🎉 KONAMI CODE！虚空链终极模式已激活！');
             konamiSequence = [];
         }
     });
