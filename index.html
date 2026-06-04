@@ -716,6 +716,18 @@
         </div>
     </section>
 
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">CHAOS<span>.</span></div>
+        <div class="footer-text">© 1998-2089 Museum of Chaos. ALL RIGHTS RESERVED. (大概)</div>
+        <div class="footer-text">
+            <a href="#hero" style="color: var(--white); text-decoration: none; border-bottom: 2px solid var(--red);">
+                返回顶部（其实会往下滚）
+            </a>
+        </div>
+        <div class="footer-secret">如果你看到了这里，说明你真的很闲。或者你是个很好的人。或者两者都是。</div>
+    </footer>
+
     <script>
         // ===== HERO SECTION =====
         const heroSubtitles = [
@@ -927,6 +939,15 @@
         }
 
         window.addEventListener('scroll', onScroll, { passive: true });
+
+        // ===== FOOTER =====
+        const backToTop = document.querySelector('.footer a[href="#hero"]');
+        if (backToTop) {
+            backToTop.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollBy(0, 500);
+            });
+        }
     </script>
 </body>
 </html>
