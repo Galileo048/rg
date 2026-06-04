@@ -225,6 +225,9 @@
             .footer-inner { grid-template-columns: 1fr; }
             .cta-glass { padding: 40px 24px; }
         }
+        /* TOAST */
+        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(10,10,10,0.95); backdrop-filter: blur(20px); color: var(--gold); padding: 14px 28px; border: 1px solid var(--gold); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 500; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -682,7 +685,7 @@
         <button onclick="this.textContent='已按下'" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:#FFF;border:1px solid rgba(255,255,255,0.1);transition:all 0.3s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">按我</button>
         <button onclick="this.style.display='none'" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--gold);color:var(--dark);border:none;">消失按鈕</button>
         <button onmouseover="this.textContent='別碰我'" onmouseout="this.textContent='碰我'" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:#FFF;border:1px solid rgba(255,255,255,0.1);">碰我</button>
-        <button onclick="alert('伱贏了！贏了咩？唔知。')" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:var(--gold);border:1px solid var(--gold);">贏</button>
+        <button onclick="toast('伱贏了！贏了咩？唔知。')" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:var(--gold);border:1px solid var(--gold);">贏</button>
         <button onclick="document.body.style.transform='rotate('+Math.random()*10+'deg)';setTimeout(()=>document.body.style.transform='',1000)" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:#FFF;border:1px solid rgba(255,255,255,0.1);">地震</button>
         <button onclick="for(let i=0;i<50;i++){const e=document.createElement('div');e.textContent=['🎉','✨','🌟','💎','🔮','🎭'][Math.floor(Math.random()*6)];e.style.cssText='position:fixed;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;font-size:24px;z-index:9999;pointer-events:none;';document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--gold);color:var(--dark);border:none;">🎉轟炸</button>
         <button onclick="this.textContent='已過期';this.style.opacity='0.3';this.style.cursor='not-allowed'" style="padding:14px 28px;font-size:0.8rem;font-weight:600;font-family:inherit;cursor:pointer;background:var(--glass);color:#FFF;border:1px solid rgba(255,255,255,0.1);">已過期按鈕</button>
@@ -799,11 +802,20 @@
 </div>
 
 <script>
+    // ===== TOAST =====
+    function toast(msg) {
+        let t = document.querySelector('.toast');
+        if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
     // ===== CTA =====
     document.getElementById('cta-submit').addEventListener('click', function() {
         const email = document.getElementById('cta-email').value.trim();
-        if (!email) { alert('請輸入邮箱。或者唔輸入。我哋尊重你嘅混沌。'); return; }
-        if (!email.includes('@')) { alert('呢個唔似邮箱。但係咩先似邮箱呢？'); return; }
+        if (!email) { toast('請輸入邮箱。或者唔輸入。我哋尊重你嘅混沌。'); return; }
+        if (!email.includes('@')) { toast('呢個唔似邮箱。但係咩先似邮箱呢？'); return; }
         this.textContent = '已加入 ✓';
         this.style.background = '#2d8a4e';
         document.getElementById('cta-email').value = '';
@@ -994,7 +1006,7 @@
         if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
             document.body.style.animation = 'luxSpin 2s ease-in-out';
             setTimeout(() => document.body.style.animation = '', 2000);
-            alert('🎉 KONAMI CODE 啟動！\n\n你而家係液態荒诞終極會員！\n會員編號: #' + Math.floor(Math.random() * 99999) + '\n特權：乜都冇。但你有個編號。');
+            toast('🎉 KONAMI CODE！會員編號: #' + Math.floor(Math.random() * 99999) + '。特權：乜都冇。');
             konamiSequence = [];
         }
     });

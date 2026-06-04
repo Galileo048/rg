@@ -146,6 +146,9 @@
             .section { padding: 60px 20px; }
             .wallet-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
         }
+        /* TOAST */
+        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(9,9,11,0.95); backdrop-filter: blur(20px); color: var(--cyan); padding: 14px 28px; border-radius: 10px; border: 1px solid var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 700; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -187,7 +190,7 @@
             但安全性是真的。（先怪）
         </p>
         <div class="hero-actions">
-            <button class="btn-cyan" onclick="alert('🎉 歡迎加入虚空链！\n\n您的錢包地址：0x' + Math.random().toString(16).slice(2,14) + '\n初始餘額：∞ ETH\n但這些都不存在。')">開始交易</button>
+            <button class="btn-cyan" onclick="toast('🎉 歡迎加入虚空链！地址：0x' + Math.random().toString(16).slice(2,14) + '。餘額：∞ ETH（不存在）。')">開始交易</button>
             <button class="btn-ghost" onclick="document.getElementById('charts').scrollIntoView({behavior:'smooth'})">查看行情</button>
         </div>
     </div>
@@ -275,7 +278,7 @@
             <div class="wallet-name">MetaMask</div>
             <div class="wallet-status pending">点击连接</div>
         </div>
-        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接失败';this.querySelector('.wallet-status').className='wallet-status error';alert('連接失敗！MetaMask回覆：「我不認識這個鏈。」')">
+        <div class="wallet-card glass" onclick="this.querySelector('.wallet-status').textContent='连接失败';this.querySelector('.wallet-status').className='wallet-status error';toast('連接失敗！MetaMask回覆：「我不認識這個鏈。」')">
             <div class="wallet-icon">🐺</div>
             <div class="wallet-name">Phantom</div>
             <div class="wallet-status pending">点击连接</div>
@@ -356,7 +359,7 @@
     <div class="cta-box">
         <h2>准备好进入虚空了吗？</h2>
         <p>零手续费。零确认时间。零存在感。</p>
-        <button class="cta-btn" onclick="alert('🎉 欢迎加入虚空链！\n\n您的钱包地址：0x' + Math.random().toString(16).slice(2,14) + '\n初始余额：∞ VOID\n\n但这些都不存在。\n就像你的资产一样。')">立即开始 →</button>
+        <button class="cta-btn" onclick="toast('🎉 欢迎加入虚空链！地址：0x' + Math.random().toString(16).slice(2,14) + '。余额：∞ VOID（不存在）。')">立即开始 →</button>
     </div>
 </section>
 
@@ -384,6 +387,15 @@
 </div>
 
 <script>
+    // ===== TOAST =====
+    function toast(msg) {
+        let t = document.querySelector('.toast');
+        if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
     // ===== WRONG TICKER =====
     const tickerData = [
       { pair: 'VOID/ETH', price: 0, change: 0 },
@@ -501,7 +513,7 @@
         if (konamiSequence.length > 10) konamiSequence.shift();
         if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
             document.body.style.animation = 'glitch 0.5s ease-in-out 3';
-            alert('🎉 KONAMI CODE！\n\n虚空链终极模式已激活！\n\n你的钱包现在有：∞ VOID\n但这些VOID会自动变成：0 VOID\n然后又变回：∞ VOID\n\n这就是区块链的本质。');
+            toast('🎉 KONAMI CODE！虚空链终极模式已激活！VOID: ∞ → 0 → ∞。');
             konamiSequence = [];
         }
     });

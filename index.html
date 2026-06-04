@@ -822,6 +822,9 @@
             .qr-code { width: 200px; height: 200px; }
             .qr-pattern { width: 140px; height: 140px; }
         }
+        /* TOAST */
+        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--black); color: var(--white); padding: 16px 28px; border: 4px solid var(--red); font-family: var(--font); font-size: 14px; font-weight: 700; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -961,12 +964,12 @@
             <div class="error-card">
                 <div class="error-code">404</div>
                 <div class="error-msg">页面不存在<br>但你存在，这就够了</div>
-                <button class="error-btn" onclick="alert('这是另一个错误页面')">返回首页</button>
+                <button class="error-btn" onclick="toast('这是另一个错误页面')">返回首页</button>
             </div>
             <div class="error-card">
                 <div class="error-code">500</div>
                 <div class="error-msg">服务器内部错误<br>其实服务器也不想工作</div>
-                <button class="error-btn" onclick="alert('服务器正在摸鱼')">重试</button>
+                <button class="error-btn" onclick="toast('服务器正在摸鱼')">重试</button>
             </div>
             <div class="error-card">
                 <div class="error-code">彩蛋</div>
@@ -1220,7 +1223,7 @@
             <button onclick="this.textContent='已按下'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--white);color:var(--black);border:var(--border);">按我</button>
             <button onclick="this.style.display='none'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--red);color:var(--white);border:4px solid var(--red);">消失按钮</button>
             <button onmouseover="this.textContent='别碰我'" onmouseout="this.textContent='碰我'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--blue);color:var(--yellow);border:var(--border);">碰我</button>
-            <button onclick="alert('你赢了！赢了什么？不知道。')" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--yellow);color:var(--black);border:var(--border);">赢</button>
+            <button onclick="toast('你赢了！赢了什么？不知道。')" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--yellow);color:var(--black);border:var(--border);">赢</button>
             <button onclick="document.body.style.transform='rotate('+Math.random()*10+'deg)';setTimeout(()=>document.body.style.transform='',1000)" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--black);color:var(--white);border:var(--border);">地震</button>
             <button onclick="for(let i=0;i<50;i++){const e=document.createElement('div');e.textContent='🎉';e.style.cssText='position:fixed;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;font-size:24px;z-index:9999;pointer-events:none;';document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--red);color:var(--white);border:4px solid var(--white);">🎉轰炸</button>
             <button onclick="this.textContent='已过期';this.style.opacity='0.3';this.style.cursor='not-allowed'" style="padding:12px 24px;font-size:14px;font-weight:900;font-family:var(--font);cursor:pointer;background:var(--white);color:var(--black);border:var(--border);">已过期按钮</button>
@@ -1285,6 +1288,15 @@
     </footer>
 
     <script>
+        // ===== TOAST =====
+        function toast(msg) {
+            let t = document.querySelector('.toast');
+            if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
         // ===== HERO SECTION =====
         const heroSubtitles = [
             '你来错地方了',
@@ -1308,7 +1320,7 @@
             document.body.style.animation = 'flicker 0.1s ease-in-out 5';
             setTimeout(() => {
                 document.body.style.animation = '';
-                alert('你点击了按钮。但什么也不会发生。');
+                toast('你点击了按钮。但什么也不会发生。');
             }, 500);
         });
 
@@ -1854,7 +1866,7 @@
                         { transform: 'translateY(110vh) rotate(' + Math.random()*720 + 'deg)', opacity: 0 }
                     ], { duration: 2000 + Math.random() * 3000, easing: 'ease-out' }).onfinish = () => confetti.remove();
                 }
-                alert('🎉 KONAMI CODE!\n\n你解锁了混沌终极形态！\n\n奖励：一张虚拟奖状\n编号: #' + Math.floor(Math.random()*99999));
+                toast('🎉 KONAMI CODE！你解锁了混沌终极形态！编号: #' + Math.floor(Math.random()*99999));
                 konamiSequence = [];
             }
         });

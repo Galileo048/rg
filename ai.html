@@ -148,6 +148,9 @@
             .hero { padding: 80px 20px 60px; }
             .section { padding: 60px 20px; }
         }
+        /* TOAST */
+        .toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: var(--card); color: var(--text); padding: 14px 28px; border-radius: 10px; border: 1px solid var(--purple); box-shadow: 0 4px 20px rgba(124,58,237,0.2); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     </style>
 </head>
 <body>
@@ -315,7 +318,7 @@
     <div class="cta-box">
         <h2>準備好進入虚無了嗎？</h2>
         <p>免費開始。唔需要信用卡。唔需要理由。唔需要存在。</p>
-        <button class="cta-btn" onclick="alert('🎉 歡迎加入虚無AI！\n\n你的虛無帳號已建立。\n帳號：user_' + Math.floor(Math.random()*99999) + '\n密碼：不存在\n\n請記得你的密碼（雖然它不存在）。')">免費開始 →</button>
+        <button class="cta-btn" onclick="toast('🎉 歡迎加入虚無AI！帳號：user_' + Math.floor(Math.random()*99999) + '。密碼：不存在。')">免費開始 →</button>
     </div>
 </section>
 
@@ -346,6 +349,15 @@
 <div class="floating-dot" id="floating-dot"></div>
 
 <script>
+    // ===== TOAST =====
+    function toast(msg) {
+        let t = document.querySelector('.toast');
+        if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
     // ===== CHAT DEMO =====
     const chatBody = document.getElementById('chat-body');
     const chatInput = document.getElementById('chat-input');
@@ -608,7 +620,7 @@
         konamiSequence.push(e.key);
         if (konamiSequence.length > 10) konamiSequence.shift();
         if (JSON.stringify(konamiSequence) === JSON.stringify(konamiCode)) {
-            alert('🎉 KONAMI CODE！\n\n你解鎖了虚無AI嘅終極模式！\n\n模式：混沌推理\n精度：∞%\n荒诞指數：爆表\n\n但其實咩都冇變。因為一切本來就係虚無嘅。');
+            toast('🎉 KONAMI CODE！虚無AI終極模式已啟動！精度：∞%');
             konamiSequence = [];
         }
     });
